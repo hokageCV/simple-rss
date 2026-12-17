@@ -1,0 +1,5 @@
+<%# Local copies of the same Tom Select 2.4.3 files used by layouts/_cdn. %>
+<% assets = Rails.root.join("test/fixtures/files/tom-select") %>
+<style><%= raw assets.join("tom-select.css").read %></style>
+<script><%= raw assets.join("tom-select.js").read %></script>
+<%= stylesheet_link_tag "tom-select-dark" %>

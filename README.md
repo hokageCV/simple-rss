@@ -77,21 +77,37 @@ Run the test suite with a single command (starts the test Postgres container, pr
 ./bin/test test/controllers/feeds_controller_test.rb:22  # single test
 ```
 
-**Authentication E2E tests**
+### Browser tests
 
-Install Chrome and start Docker with Compose v2. The runner starts PostgreSQL 16
+Run `bundle install`, install Chrome, and start Docker with Compose v2. The runner starts PostgreSQL 16
 on localhost port 5433, waits for it to accept connections, and prepares the
 test database. Rails starts its own web server. No development server or seed
 data is required.
 
 ```sh
-./bin/test test/system/authentication_test.rb  # sign-up and sign-in only
 ./bin/test test/system                         # all browser tests
+./bin/test test/system/feeds_test.rb           # one feature
+./bin/test test/system/folders_test.rb:25      # one example by line number
 ```
 
-Capybara and Selenium drive headless Chrome. The tests verify that successful
-sign-up and sign-in survive a page reload, and that duplicate registration
-and an incorrect password leave the visitor signed out.
+Capybara and Selenium drive headless Chrome. Failure screenshots go to `tmp/screenshots/`.
+
+| System test | Coverage |
+| --- | --- |
+| `authentication_test.rb` | Sign-up, sign-in, rejected credentials, password reset, sidebar and logout |
+| `feeds_test.rb` | Subscribe, edit, validation, fetch latest/all, refresh intervals, share, pause, resume and delete |
+| `folders_test.rb` | Create, rename, add/remove feeds, refresh, mark all read and delete |
+| `articles_test.rb` | Home filtering, create, edit, read status, scrolling, summaries, speech controls and Raindrop saves |
+| `profile_test.rb` | AI settings, summary preferences, OPML import/export, cleanup, refresh and Raindrop connection |
+
+WebMock intercepts outbound Rails requests. The RSS tests parse sample XML
+and save real records in the test database. AI and Raindrop responses are
+simulated; no API keys or external accounts are needed. OAuth coverage starts
+at the callback. Chrome uses a local copy of Tom Select in `test/fixtures/files/`;
+keep it in sync with the version in `app/views/layouts/_cdn.html.erb`.
+
+Run browser tests serially because they share HTTP stubs and browser configuration.
+Avoid running two `./bin/test` commands concurrently against the same database.
 
 The equivalent manual steps, if you prefer to run them separately:
 
