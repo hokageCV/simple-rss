@@ -50,13 +50,13 @@
     "semantic_hash": ""
   },
   "app/controllers/folders_controller.rb": {
-    "mtime": 1781375129.1924613,
-    "ast_hash": "c4357abcea9f3f9695ddd175e5cd49f0",
+    "mtime": 1797543610.9124937,
+    "ast_hash": "0b6bd592ababfd8e4e9bfff148acaf70",
     "semantic_hash": ""
   },
   "app/controllers/home_controller.rb": {
-    "mtime": 1781375122.8476174,
-    "ast_hash": "07eb6336095ac017ac74315ceb37871f",
+    "mtime": 1797543610.9124937,
+    "ast_hash": "9bb4d220e44a2859b380f786311bbe8d",
     "semantic_hash": ""
   },
   "app/controllers/oauth/raindrop_controller.rb": {
@@ -525,8 +525,8 @@
     "semantic_hash": ""
   },
   "test/controllers/home_controller_test.rb": {
-    "mtime": 1788611128.436831,
-    "ast_hash": "695e5bffd02bb8140fc8ce9e168dc3e9",
+    "mtime": 1797543652.0663204,
+    "ast_hash": "b4a1f2448505256069d8f80f6db84719",
     "semantic_hash": ""
   },
   "test/mailers/previews/passwords_mailer_preview.rb": {
@@ -685,13 +685,18 @@
     "semantic_hash": ""
   },
   "test/system/folders_test.rb": {
-    "mtime": 1797542425.0214908,
-    "ast_hash": "7308d1bb77d6508b53e89bcd26977519",
+    "mtime": 1797543688.3151677,
+    "ast_hash": "5eeb958b7da9fbe3b9a53c8fd76a5209",
     "semantic_hash": ""
   },
   "test/system/profile_test.rb": {
     "mtime": 1797542706.7733035,
     "ast_hash": "72e3075fa0f5626ff4bf36d05393cfcb",
+    "semantic_hash": ""
+  },
+  "app/models/article_page.rb": {
+    "mtime": 1797543610.9124937,
+    "ast_hash": "d658a107aa1c3a2858dd752c783dbb4c",
     "semantic_hash": ""
   }
 }

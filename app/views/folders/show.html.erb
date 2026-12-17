@@ -44,8 +44,8 @@
     </div>
   </div>
 
-  <% if @articles.present? %>
+  <% if @article_page.articles.any? %>
     <h2 class="text-2xl mt-10 mb-4">Your Feed</h2>
-    <%= render "articles/mixed_articles", show_author: true, articles: @articles %>
   <% end %>
+  <%= render "articles/article_page", page: @article_page %>
 </div>

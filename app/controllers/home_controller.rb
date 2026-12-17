@@ -2,10 +2,13 @@ class HomeController < ApplicationController
   before_action :set_user
 
   def index
-    @articles = @user.articles
+    articles = @user.articles
       .includes(:feed)
       .where(feeds: { is_paused: false })
-      .unread.recent_first.last_two_weeks
+      .unread.last_two_weeks
+
+    @article_page = ArticlePage.new(articles, before: params[:before])
+    render "articles/page" if turbo_frame_request? && @article_page.after_id
   end
 
   def update_feeds

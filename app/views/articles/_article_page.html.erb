@@ -1,0 +1,7 @@
+<%= render "articles/mixed_articles", show_author: true, articles: page.articles if page.articles.any? %>
+
+<% if page.next_cursor %>
+  <%= turbo_frame_tag "articles_after_#{page.articles.last.id}",
+      src: url_for(only_path: true, before: page.next_cursor),
+      class: "block" %>
+<% end %>

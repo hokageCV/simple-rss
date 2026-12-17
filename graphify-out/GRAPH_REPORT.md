@@ -1,16 +1,16 @@
 # Graph Report - simple-rss  (2026-12-18)
 
 ## Corpus Check
-- 139 files · ~15,964 words
+- 140 files · ~16,239 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 573 nodes · 732 edges · 112 communities (47 shown, 65 thin omitted)
+- 578 nodes · 738 edges · 112 communities (47 shown, 65 thin omitted)
 - Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 71 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `02cf5650`
+- Built from commit: `3807383b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -157,11 +157,11 @@ Cohesion: 0.17
 Nodes (11): command, enabled, type, mcp, grepika, tilth, plugin, $schema (+3 more)
 
 ### Community 63 - "Community 63"
-Cohesion: 0.19
-Nodes (3): e(), le(), t
+Cohesion: 0.12
+Nodes (4): e(), le(), S, t
 
 ## Knowledge Gaps
-- **34 isolated node(s):** `$schema`, `type`, `enabled`, `command`, `type` (+29 more)
+- **33 isolated node(s):** `$schema`, `type`, `enabled`, `command`, `type` (+28 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -169,15 +169,15 @@ Nodes (3): e(), le(), t
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `User` connect `Community 103` to `Community 0`, `Community 1`, `Community 2`, `Community 99`, `Community 6`, `Community 105`, `Community 106`, `Community 107`, `Community 109`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **Why does `Error` connect `Community 0` to `Community 10`, `Community 105`, `Community 2`, `Community 3`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
-- **Why does `ce` connect `Community 15` to `Community 104`, `Community 63`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+- **Why does `ce` connect `Community 15` to `Community 63`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Are the 17 inferred relationships involving `User` (e.g. with `.set_current_user()` and `.matches?()`) actually correct?**
   _`User` has 17 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `type`, `enabled` to the rest of the system?**
-  _34 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _33 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.07058823529411765 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**

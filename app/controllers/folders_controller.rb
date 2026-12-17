@@ -21,7 +21,9 @@ class FoldersController < ApplicationController
   end
 
   def show
-    @articles = @folder.articles.from_active_feeds.unread.recent_first.last_two_weeks.includes(:feed)
+    articles = @folder.articles.from_active_feeds.unread.last_two_weeks.includes(:feed)
+    @article_page = ArticlePage.new(articles, before: params[:before])
+    render "articles/page" if turbo_frame_request? && @article_page.after_id
   end
 
   def edit

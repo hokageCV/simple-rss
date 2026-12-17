@@ -48,6 +48,28 @@ class FoldersTest < ApplicationSystemTestCase
     assert_empty folder.reload.feed_ids
   end
 
+  test "automatically loads the remaining folder articles without scrolling" do
+    folder = @user.folders.create!(name: "Reading List")
+    feed = feeds(:one)
+    folder.feed_folders.create!(feed: feed, user: @user)
+    feed.articles.insert_all!(102.times.map do |index|
+      {
+        user_id: @user.id,
+        title: "Folder article #{index}",
+        url: "https://example.com/folder/#{index}",
+        published_at: (index + 1).minutes.ago
+      }
+    end)
+
+    visit folder_path(folder)
+    assert_link "Folder article 101"
+    assert_link "Folder article 51"
+    assert_link "Folder article 0"
+    assert_no_button "Load more"
+    assert_selector "turbo-frame[src][complete]", visible: :all, count: 2
+    assert_current_path folder_path(folder)
+  end
+
   test "refreshes a folder and shows a new article" do
     url = "https://www.developing.dev/feed"
     title = "New article from folder refresh"

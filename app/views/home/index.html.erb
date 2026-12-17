@@ -10,5 +10,5 @@
       Refresh
     <% end %>
   </div>
-  <%= render 'articles/mixed_articles', show_author: true, articles: @articles if @articles.present? %>
+  <%= render "articles/article_page", page: @article_page %>
 </div>
