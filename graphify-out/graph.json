@@ -200,7 +200,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "application_cable_connection",
-      "community": 1,
+      "community": 106,
       "norm_label": "connection.rb"
     },
     {
@@ -210,7 +210,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "application_cable_connection_connection",
-      "community": 1,
+      "community": 106,
       "norm_label": "connection"
     },
     {
@@ -220,7 +220,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "application_cable_connection_connection_connect",
-      "community": 1,
+      "community": 106,
       "norm_label": ".connect()"
     },
     {
@@ -230,7 +230,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "application_cable_connection_connection_set_current_user",
-      "community": 1,
+      "community": 106,
       "norm_label": ".set_current_user()"
     },
     {
@@ -240,7 +240,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "controllers_application_controller",
-      "community": 1,
+      "community": 109,
       "norm_label": "application_controller.rb"
     },
     {
@@ -250,7 +250,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "controllers_application_controller_applicationcontroller",
-      "community": 1,
+      "community": 109,
       "norm_label": "applicationcontroller"
     },
     {
@@ -260,7 +260,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "controllers_application_controller_applicationcontroller_set_current_attributes",
-      "community": 1,
+      "community": 109,
       "norm_label": ".set_current_attributes()"
     },
     {
@@ -340,7 +340,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "controllers_articles_controller_articlescontroller_toggle_status",
-      "community": 15,
+      "community": 4,
       "norm_label": ".toggle_status()"
     },
     {
@@ -520,7 +520,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "controllers_feeds_controller",
-      "community": 5,
+      "community": 1,
       "norm_label": "feeds_controller.rb"
     },
     {
@@ -530,7 +530,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller",
-      "community": 5,
+      "community": 1,
       "norm_label": "feedscontroller"
     },
     {
@@ -540,7 +540,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_index",
-      "community": 5,
+      "community": 103,
       "norm_label": ".index()"
     },
     {
@@ -550,7 +550,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_share",
-      "community": 5,
+      "community": 1,
       "norm_label": ".share()"
     },
     {
@@ -560,7 +560,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_show",
-      "community": 5,
+      "community": 1,
       "norm_label": ".show()"
     },
     {
@@ -570,7 +570,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_new",
-      "community": 5,
+      "community": 1,
       "norm_label": ".new()"
     },
     {
@@ -580,7 +580,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_edit",
-      "community": 5,
+      "community": 1,
       "norm_label": ".edit()"
     },
     {
@@ -590,7 +590,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_create",
-      "community": 5,
+      "community": 1,
       "norm_label": ".create()"
     },
     {
@@ -600,7 +600,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_update",
-      "community": 5,
+      "community": 1,
       "norm_label": ".update()"
     },
     {
@@ -610,7 +610,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_update_articles",
-      "community": 5,
+      "community": 1,
       "norm_label": ".update_articles()"
     },
     {
@@ -620,7 +620,7 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_toggle_pause",
-      "community": 5,
+      "community": 1,
       "norm_label": ".toggle_pause()"
     },
     {
@@ -630,7 +630,7 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_destroy",
-      "community": 5,
+      "community": 1,
       "norm_label": ".destroy()"
     },
     {
@@ -640,7 +640,7 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_set_feed",
-      "community": 5,
+      "community": 1,
       "norm_label": ".set_feed()"
     },
     {
@@ -650,7 +650,7 @@
       "source_location": "L123",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_feed_params",
-      "community": 5,
+      "community": 1,
       "norm_label": ".feed_params()"
     },
     {
@@ -660,7 +660,7 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_feed_generator",
-      "community": 5,
+      "community": 1,
       "norm_label": ".feed_generator()"
     },
     {
@@ -670,7 +670,7 @@
       "source_location": "L143",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_skip_summarization",
-      "community": 5,
+      "community": 1,
       "norm_label": ".skip_summarization()"
     },
     {
@@ -870,7 +870,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "oauth_raindrop_controller",
-      "community": 1,
+      "community": 105,
       "norm_label": "raindrop_controller.rb"
     },
     {
@@ -880,7 +880,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "oauth_raindrop_controller_raindropcontroller",
-      "community": 1,
+      "community": 105,
       "norm_label": "raindropcontroller"
     },
     {
@@ -890,7 +890,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "oauth_raindrop_controller_raindropcontroller_connect",
-      "community": 1,
+      "community": 105,
       "norm_label": ".connect()"
     },
     {
@@ -900,7 +900,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "oauth_raindrop_controller_raindropcontroller_callback",
-      "community": 1,
+      "community": 105,
       "norm_label": ".callback()"
     },
     {
@@ -910,7 +910,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "oauth_raindrop_controller_raindropcontroller_disconnect",
-      "community": 1,
+      "community": 105,
       "norm_label": ".disconnect()"
     },
     {
@@ -920,7 +920,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "oauth_raindrop_controller_raindropcontroller_authorization_url",
-      "community": 1,
+      "community": 105,
       "norm_label": ".authorization_url()"
     },
     {
@@ -930,7 +930,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "oauth_raindrop_controller_raindropcontroller_exchange_code_for_token",
-      "community": 1,
+      "community": 105,
       "norm_label": ".exchange_code_for_token()"
     },
     {
@@ -1844,6 +1844,16 @@
       "norm_label": "markasread()"
     },
     {
+      "label": "statusTextIsRead()",
+      "file_type": "code",
+      "source_file": "app/javascript/controllers/scroll_tracker_controller.js",
+      "source_location": "L61",
+      "_origin": "ast",
+      "id": "controllers_scroll_tracker_controller_statustextisread",
+      "community": 12,
+      "norm_label": "statustextisread()"
+    },
+    {
       "label": "share_links_controller.js",
       "file_type": "code",
       "source_file": "app/javascript/controllers/share_links_controller.js",
@@ -2040,7 +2050,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_summarize_article_job",
-      "community": 1,
+      "community": 103,
       "norm_label": "summarize_article_job.rb"
     },
     {
@@ -2050,7 +2060,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_summarize_article_job_summarizearticlejob",
-      "community": 1,
+      "community": 103,
       "norm_label": "summarizearticlejob"
     },
     {
@@ -2060,7 +2070,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "jobs_summarize_article_job_summarizearticlejob_perform",
-      "community": 1,
+      "community": 103,
       "norm_label": ".perform()"
     },
     {
@@ -2150,7 +2160,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "models_article",
-      "community": 15,
+      "community": 4,
       "norm_label": "article.rb"
     },
     {
@@ -2160,7 +2170,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "models_article_article",
-      "community": 15,
+      "community": 4,
       "norm_label": "article"
     },
     {
@@ -2170,7 +2180,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "models_article_article_toggle_status",
-      "community": 15,
+      "community": 4,
       "norm_label": ".toggle_status!()"
     },
     {
@@ -2180,7 +2190,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "models_article_article_clear_old_articles",
-      "community": 15,
+      "community": 4,
       "norm_label": ".clear_old_articles()"
     },
     {
@@ -2190,7 +2200,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "models_article_article_is_read",
-      "community": 15,
+      "community": 4,
       "norm_label": ".is_read?()"
     },
     {
@@ -2200,7 +2210,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "models_article_article_mark_as_read",
-      "community": 15,
+      "community": 4,
       "norm_label": ".mark_as_read!()"
     },
     {
@@ -2210,7 +2220,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "models_current",
-      "community": 5,
+      "community": 1,
       "norm_label": "current.rb"
     },
     {
@@ -2220,7 +2230,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "models_current_current",
-      "community": 5,
+      "community": 1,
       "norm_label": "current"
     },
     {
@@ -2340,7 +2350,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "models_user",
-      "community": 1,
+      "community": 103,
       "norm_label": "user.rb"
     },
     {
@@ -2350,7 +2360,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "models_user_user",
-      "community": 1,
+      "community": 103,
       "norm_label": "user"
     },
     {
@@ -2360,7 +2370,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "models_user_user_api_key_config_for",
-      "community": 1,
+      "community": 103,
       "norm_label": ".api_key_config_for()"
     },
     {
@@ -2370,7 +2380,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "models_user_user_build_llm_context",
-      "community": 1,
+      "community": 103,
       "norm_label": ".build_llm_context()"
     },
     {
@@ -2380,7 +2390,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "models_user_user_llm_context",
-      "community": 1,
+      "community": 103,
       "norm_label": ".llm_context()"
     },
     {
@@ -2390,7 +2400,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "models_user_user_ai_configured",
-      "community": 1,
+      "community": 99,
       "norm_label": ".ai_configured?()"
     },
     {
@@ -2400,7 +2410,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "models_user_user_summarize_articles",
-      "community": 1,
+      "community": 103,
       "norm_label": ".summarize_articles?()"
     },
     {
@@ -2410,7 +2420,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "models_user_user_raindrop_connected",
-      "community": 1,
+      "community": 103,
       "norm_label": ".raindrop_connected?()"
     },
     {
@@ -2420,7 +2430,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "models_user_user_admin",
-      "community": 1,
+      "community": 107,
       "norm_label": ".admin?()"
     },
     {
@@ -2860,7 +2870,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "raindrop_exporter",
-      "community": 15,
+      "community": 4,
       "norm_label": "exporter.rb"
     },
     {
@@ -2870,7 +2880,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "raindrop_exporter_exporter",
-      "community": 15,
+      "community": 4,
       "norm_label": "exporter"
     },
     {
@@ -2880,7 +2890,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "raindrop_exporter_exporter_initialize",
-      "community": 15,
+      "community": 4,
       "norm_label": ".initialize()"
     },
     {
@@ -2890,7 +2900,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "raindrop_exporter_exporter_export",
-      "community": 15,
+      "community": 4,
       "norm_label": ".export()"
     },
     {
@@ -2900,7 +2910,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "raindrop_exporter_exporter_client",
-      "community": 15,
+      "community": 4,
       "norm_label": ".client()"
     },
     {
@@ -2910,7 +2920,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "raindrop_exporter_exporter_payload_for",
-      "community": 15,
+      "community": 4,
       "norm_label": ".payload_for()"
     },
     {
@@ -2920,7 +2930,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_save_article_to_raindrop",
-      "community": 15,
+      "community": 4,
       "norm_label": "save_article_to_raindrop.rb"
     },
     {
@@ -2930,7 +2940,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_save_article_to_raindrop_savearticletoraindrop",
-      "community": 15,
+      "community": 4,
       "norm_label": "savearticletoraindrop"
     },
     {
@@ -2940,7 +2950,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "services_save_article_to_raindrop_savearticletoraindrop_initialize",
-      "community": 15,
+      "community": 4,
       "norm_label": ".initialize()"
     },
     {
@@ -2950,7 +2960,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "services_save_article_to_raindrop_savearticletoraindrop_call",
-      "community": 15,
+      "community": 4,
       "norm_label": ".call()"
     },
     {
@@ -2960,7 +2970,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_save_articles_service",
-      "community": 1,
+      "community": 99,
       "norm_label": "save_articles_service.rb"
     },
     {
@@ -2970,7 +2980,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_save_articles_service_savearticlesservice",
-      "community": 1,
+      "community": 99,
       "norm_label": "savearticlesservice"
     },
     {
@@ -2980,7 +2990,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "services_save_articles_service_savearticlesservice_initialize",
-      "community": 1,
+      "community": 99,
       "norm_label": ".initialize()"
     },
     {
@@ -2990,7 +3000,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "services_save_articles_service_savearticlesservice_call",
-      "community": 1,
+      "community": 99,
       "norm_label": ".call()"
     },
     {
@@ -3000,7 +3010,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "services_save_articles_service_savearticlesservice_include_article",
-      "community": 1,
+      "community": 99,
       "norm_label": ".include_article?()"
     },
     {
@@ -3010,7 +3020,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "services_save_articles_service_savearticlesservice_should_summarize_articles",
-      "community": 1,
+      "community": 99,
       "norm_label": ".should_summarize_articles?()"
     },
     {
@@ -3040,7 +3050,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle_initialize",
-      "community": 1,
+      "community": 103,
       "norm_label": ".initialize()"
     },
     {
@@ -3080,7 +3090,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_test_api_key_service",
-      "community": 1,
+      "community": 108,
       "norm_label": "test_api_key_service.rb"
     },
     {
@@ -3090,7 +3100,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_test_api_key_service_testapikeyservice",
-      "community": 1,
+      "community": 108,
       "norm_label": "testapikeyservice"
     },
     {
@@ -3100,7 +3110,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "services_test_api_key_service_testapikeyservice_initialize",
-      "community": 1,
+      "community": 108,
       "norm_label": ".initialize()"
     },
     {
@@ -3110,7 +3120,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "services_test_api_key_service_testapikeyservice_call",
-      "community": 1,
+      "community": 108,
       "norm_label": ".call()"
     },
     {
@@ -4080,7 +4090,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "constraints_admin_constraint",
-      "community": 1,
+      "community": 107,
       "norm_label": "admin_constraint.rb"
     },
     {
@@ -4090,7 +4100,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "constraints_admin_constraint_adminconstraint",
-      "community": 1,
+      "community": 107,
       "norm_label": "adminconstraint"
     },
     {
@@ -4100,7 +4110,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "constraints_admin_constraint_adminconstraint_matches",
-      "community": 1,
+      "community": 107,
       "norm_label": ".matches?()"
     },
     {
@@ -4117,11 +4127,31 @@
       "label": "ApplicationSystemTestCase",
       "file_type": "code",
       "source_file": "test/application_system_test_case.rb",
-      "source_location": "L3",
+      "source_location": "L6",
       "_origin": "ast",
       "id": "test_application_system_test_case_applicationsystemtestcase",
       "community": 65,
       "norm_label": "applicationsystemtestcase"
+    },
+    {
+      "label": ".sign_in_as()",
+      "file_type": "code",
+      "source_file": "test/application_system_test_case.rb",
+      "source_location": "L27",
+      "_origin": "ast",
+      "id": "test_application_system_test_case_applicationsystemtestcase_sign_in_as",
+      "community": 65,
+      "norm_label": ".sign_in_as()"
+    },
+    {
+      "label": ".stub_feed()",
+      "file_type": "code",
+      "source_file": "test/application_system_test_case.rb",
+      "source_location": "L36",
+      "_origin": "ast",
+      "id": "test_application_system_test_case_applicationsystemtestcase_stub_feed",
+      "community": 65,
+      "norm_label": ".stub_feed()"
     },
     {
       "label": "articles_controller_test.rb",
@@ -4224,6 +4254,1156 @@
       "norm_label": ".stub_fetch_and_save_feeds()"
     },
     {
+      "label": "tom-select.js",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "tom_select_tom_select",
+      "community": 63,
+      "norm_label": "tom-select.js"
+    },
+    {
+      "label": "e()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_e",
+      "community": 63,
+      "norm_label": "e()"
+    },
+    {
+      "label": "t",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_t",
+      "community": 63,
+      "norm_label": "t"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_t_constructor",
+      "community": 63,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".on()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_t_on",
+      "community": 63,
+      "norm_label": ".on()"
+    },
+    {
+      "label": ".off()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_t_off",
+      "community": 63,
+      "norm_label": ".off()"
+    },
+    {
+      "label": ".trigger()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L10",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_t_trigger",
+      "community": 15,
+      "norm_label": ".trigger()"
+    },
+    {
+      "label": "S",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L47",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_s",
+      "community": 104,
+      "norm_label": "s"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L51",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_s_constructor",
+      "community": 104,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".add()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L51",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_s_add",
+      "community": 104,
+      "norm_label": ".add()"
+    },
+    {
+      "label": ".last()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L51",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_s_last",
+      "community": 104,
+      "norm_label": ".last()"
+    },
+    {
+      "label": ".length()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L51",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_s_length",
+      "community": 104,
+      "norm_label": ".length()"
+    },
+    {
+      "label": ".clone()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L51",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_s_clone",
+      "community": 104,
+      "norm_label": ".clone()"
+    },
+    {
+      "label": ".tokenize()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L75",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_t_tokenize",
+      "community": 63,
+      "norm_label": ".tokenize()"
+    },
+    {
+      "label": ".getScoreFunction()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L79",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_t_getscorefunction",
+      "community": 63,
+      "norm_label": ".getscorefunction()"
+    },
+    {
+      "label": ".getSortFunction()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L92",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_t_getsortfunction",
+      "community": 63,
+      "norm_label": ".getsortfunction()"
+    },
+    {
+      "label": ".prepareSearch()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L102",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_t_preparesearch",
+      "community": 63,
+      "norm_label": ".preparesearch()"
+    },
+    {
+      "label": ".search()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L106",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_t_search",
+      "community": 63,
+      "norm_label": ".search()"
+    },
+    {
+      "label": "le()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L138",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_le",
+      "community": 63,
+      "norm_label": "le()"
+    },
+    {
+      "label": "ce",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L156",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce",
+      "community": 15,
+      "norm_label": "ce"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L164",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_constructor",
+      "community": 63,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".setup()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L177",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setup",
+      "community": 15,
+      "norm_label": ".setup()"
+    },
+    {
+      "label": ".setupOptions()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setupoptions",
+      "community": 15,
+      "norm_label": ".setupoptions()"
+    },
+    {
+      "label": ".setupTemplates()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setuptemplates",
+      "community": 63,
+      "norm_label": ".setuptemplates()"
+    },
+    {
+      "label": ".setupCallbacks()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L192",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setupcallbacks",
+      "community": 63,
+      "norm_label": ".setupcallbacks()"
+    },
+    {
+      "label": ".sync()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L193",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_sync",
+      "community": 15,
+      "norm_label": ".sync()"
+    },
+    {
+      "label": ".onClick()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L194",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onclick",
+      "community": 15,
+      "norm_label": ".onclick()"
+    },
+    {
+      "label": ".onMouseDown()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L196",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onmousedown",
+      "community": 15,
+      "norm_label": ".onmousedown()"
+    },
+    {
+      "label": ".onChange()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L196",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onchange",
+      "community": 15,
+      "norm_label": ".onchange()"
+    },
+    {
+      "label": ".onPaste()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L196",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onpaste",
+      "community": 15,
+      "norm_label": ".onpaste()"
+    },
+    {
+      "label": ".onKeyPress()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L199",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onkeypress",
+      "community": 15,
+      "norm_label": ".onkeypress()"
+    },
+    {
+      "label": ".onKeyDown()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L201",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onkeydown",
+      "community": 15,
+      "norm_label": ".onkeydown()"
+    },
+    {
+      "label": ".onInput()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L215",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_oninput",
+      "community": 15,
+      "norm_label": ".oninput()"
+    },
+    {
+      "label": ".onOptionHover()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L218",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onoptionhover",
+      "community": 15,
+      "norm_label": ".onoptionhover()"
+    },
+    {
+      "label": ".onFocus()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L218",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onfocus",
+      "community": 15,
+      "norm_label": ".onfocus()"
+    },
+    {
+      "label": ".onBlur()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L220",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onblur",
+      "community": 104,
+      "norm_label": ".onblur()"
+    },
+    {
+      "label": ".onOptionSelect()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L223",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onoptionselect",
+      "community": 15,
+      "norm_label": ".onoptionselect()"
+    },
+    {
+      "label": ".canSelect()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L224",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_canselect",
+      "community": 15,
+      "norm_label": ".canselect()"
+    },
+    {
+      "label": ".onItemSelect()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L224",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_onitemselect",
+      "community": 15,
+      "norm_label": ".onitemselect()"
+    },
+    {
+      "label": ".canLoad()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L225",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_canload",
+      "community": 15,
+      "norm_label": ".canload()"
+    },
+    {
+      "label": ".load()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L225",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_load",
+      "community": 15,
+      "norm_label": ".load()"
+    },
+    {
+      "label": ".loadCallback()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L229",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_loadcallback",
+      "community": 15,
+      "norm_label": ".loadcallback()"
+    },
+    {
+      "label": ".preload()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L230",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_preload",
+      "community": 104,
+      "norm_label": ".preload()"
+    },
+    {
+      "label": ".setTextboxValue()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L231",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_settextboxvalue",
+      "community": 15,
+      "norm_label": ".settextboxvalue()"
+    },
+    {
+      "label": ".getValue()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L232",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_getvalue",
+      "community": 15,
+      "norm_label": ".getvalue()"
+    },
+    {
+      "label": ".setValue()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L232",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setvalue",
+      "community": 15,
+      "norm_label": ".setvalue()"
+    },
+    {
+      "label": ".setMaxItems()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L232",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setmaxitems",
+      "community": 15,
+      "norm_label": ".setmaxitems()"
+    },
+    {
+      "label": ".setActiveItem()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L232",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setactiveitem",
+      "community": 15,
+      "norm_label": ".setactiveitem()"
+    },
+    {
+      "label": ".setActiveItemClass()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L236",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setactiveitemclass",
+      "community": 15,
+      "norm_label": ".setactiveitemclass()"
+    },
+    {
+      "label": ".removeActiveItem()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L237",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_removeactiveitem",
+      "community": 15,
+      "norm_label": ".removeactiveitem()"
+    },
+    {
+      "label": ".clearActiveItems()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L238",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_clearactiveitems",
+      "community": 15,
+      "norm_label": ".clearactiveitems()"
+    },
+    {
+      "label": ".setActiveOption()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L238",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setactiveoption",
+      "community": 15,
+      "norm_label": ".setactiveoption()"
+    },
+    {
+      "label": ".scrollToOption()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L238",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_scrolltooption",
+      "community": 15,
+      "norm_label": ".scrolltooption()"
+    },
+    {
+      "label": ".scroll()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L240",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_scroll",
+      "community": 15,
+      "norm_label": ".scroll()"
+    },
+    {
+      "label": ".clearActiveOption()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L241",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_clearactiveoption",
+      "community": 15,
+      "norm_label": ".clearactiveoption()"
+    },
+    {
+      "label": ".selectAll()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L241",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_selectall",
+      "community": 15,
+      "norm_label": ".selectall()"
+    },
+    {
+      "label": ".inputState()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L244",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_inputstate",
+      "community": 15,
+      "norm_label": ".inputstate()"
+    },
+    {
+      "label": ".inputValue()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L245",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_inputvalue",
+      "community": 15,
+      "norm_label": ".inputvalue()"
+    },
+    {
+      "label": ".focus()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L245",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_focus",
+      "community": 15,
+      "norm_label": ".focus()"
+    },
+    {
+      "label": ".blur()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L246",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_blur",
+      "community": 15,
+      "norm_label": ".blur()"
+    },
+    {
+      "label": ".getScoreFunction()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L246",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_getscorefunction",
+      "community": 15,
+      "norm_label": ".getscorefunction()"
+    },
+    {
+      "label": ".getSearchOptions()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L246",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_getsearchoptions",
+      "community": 15,
+      "norm_label": ".getsearchoptions()"
+    },
+    {
+      "label": ".search()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L247",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_search",
+      "community": 15,
+      "norm_label": ".search()"
+    },
+    {
+      "label": ".refreshOptions()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L250",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_refreshoptions",
+      "community": 15,
+      "norm_label": ".refreshoptions()"
+    },
+    {
+      "label": ".selectable()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L282",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_selectable",
+      "community": 15,
+      "norm_label": ".selectable()"
+    },
+    {
+      "label": ".addOption()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L282",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_addoption",
+      "community": 15,
+      "norm_label": ".addoption()"
+    },
+    {
+      "label": ".addOptions()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L285",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_addoptions",
+      "community": 15,
+      "norm_label": ".addoptions()"
+    },
+    {
+      "label": ".registerOption()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L285",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_registeroption",
+      "community": 15,
+      "norm_label": ".registeroption()"
+    },
+    {
+      "label": ".registerOptionGroup()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L285",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_registeroptiongroup",
+      "community": 15,
+      "norm_label": ".registeroptiongroup()"
+    },
+    {
+      "label": ".addOptionGroup()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L286",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_addoptiongroup",
+      "community": 15,
+      "norm_label": ".addoptiongroup()"
+    },
+    {
+      "label": ".removeOptionGroup()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_removeoptiongroup",
+      "community": 15,
+      "norm_label": ".removeoptiongroup()"
+    },
+    {
+      "label": ".clearOptionGroups()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_clearoptiongroups",
+      "community": 15,
+      "norm_label": ".clearoptiongroups()"
+    },
+    {
+      "label": ".updateOption()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_updateoption",
+      "community": 15,
+      "norm_label": ".updateoption()"
+    },
+    {
+      "label": ".removeOption()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L296",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_removeoption",
+      "community": 15,
+      "norm_label": ".removeoption()"
+    },
+    {
+      "label": ".clearOptions()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L297",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_clearoptions",
+      "community": 15,
+      "norm_label": ".clearoptions()"
+    },
+    {
+      "label": ".clearFilter()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L300",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_clearfilter",
+      "community": 15,
+      "norm_label": ".clearfilter()"
+    },
+    {
+      "label": ".getOption()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L300",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_getoption",
+      "community": 15,
+      "norm_label": ".getoption()"
+    },
+    {
+      "label": ".getAdjacent()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L304",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_getadjacent",
+      "community": 15,
+      "norm_label": ".getadjacent()"
+    },
+    {
+      "label": ".getItem()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L308",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_getitem",
+      "community": 15,
+      "norm_label": ".getitem()"
+    },
+    {
+      "label": ".addItems()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L310",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_additems",
+      "community": 15,
+      "norm_label": ".additems()"
+    },
+    {
+      "label": ".addItem()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L312",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_additem",
+      "community": 15,
+      "norm_label": ".additem()"
+    },
+    {
+      "label": ".removeItem()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L315",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_removeitem",
+      "community": 15,
+      "norm_label": ".removeitem()"
+    },
+    {
+      "label": ".createItem()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L319",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_createitem",
+      "community": 15,
+      "norm_label": ".createitem()"
+    },
+    {
+      "label": ".refreshItems()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L327",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_refreshitems",
+      "community": 15,
+      "norm_label": ".refreshitems()"
+    },
+    {
+      "label": ".refreshState()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L328",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_refreshstate",
+      "community": 15,
+      "norm_label": ".refreshstate()"
+    },
+    {
+      "label": ".refreshValidityState()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L334",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_refreshvaliditystate",
+      "community": 15,
+      "norm_label": ".refreshvaliditystate()"
+    },
+    {
+      "label": ".isFull()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L335",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_isfull",
+      "community": 15,
+      "norm_label": ".isfull()"
+    },
+    {
+      "label": ".updateOriginalInput()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L335",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_updateoriginalinput",
+      "community": 15,
+      "norm_label": ".updateoriginalinput()"
+    },
+    {
+      "label": ".open()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L340",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_open",
+      "community": 15,
+      "norm_label": ".open()"
+    },
+    {
+      "label": ".close()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L341",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_close",
+      "community": 15,
+      "norm_label": ".close()"
+    },
+    {
+      "label": ".positionDropdown()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L342",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_positiondropdown",
+      "community": 15,
+      "norm_label": ".positiondropdown()"
+    },
+    {
+      "label": ".clear()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L343",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_clear",
+      "community": 15,
+      "norm_label": ".clear()"
+    },
+    {
+      "label": ".insertAtCaret()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L345",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_insertatcaret",
+      "community": 15,
+      "norm_label": ".insertatcaret()"
+    },
+    {
+      "label": ".deleteSelection()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L346",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_deleteselection",
+      "community": 15,
+      "norm_label": ".deleteselection()"
+    },
+    {
+      "label": ".shouldDelete()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L354",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_shoulddelete",
+      "community": 15,
+      "norm_label": ".shoulddelete()"
+    },
+    {
+      "label": ".advanceSelection()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L355",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_advanceselection",
+      "community": 15,
+      "norm_label": ".advanceselection()"
+    },
+    {
+      "label": ".moveCaret()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L356",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_movecaret",
+      "community": 15,
+      "norm_label": ".movecaret()"
+    },
+    {
+      "label": ".getLastActive()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L356",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_getlastactive",
+      "community": 15,
+      "norm_label": ".getlastactive()"
+    },
+    {
+      "label": ".setCaret()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setcaret",
+      "community": 15,
+      "norm_label": ".setcaret()"
+    },
+    {
+      "label": ".controlChildren()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_controlchildren",
+      "community": 15,
+      "norm_label": ".controlchildren()"
+    },
+    {
+      "label": ".lock()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_lock",
+      "community": 15,
+      "norm_label": ".lock()"
+    },
+    {
+      "label": ".unlock()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_unlock",
+      "community": 15,
+      "norm_label": ".unlock()"
+    },
+    {
+      "label": ".setLocked()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setlocked",
+      "community": 15,
+      "norm_label": ".setlocked()"
+    },
+    {
+      "label": ".disable()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_disable",
+      "community": 15,
+      "norm_label": ".disable()"
+    },
+    {
+      "label": ".enable()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_enable",
+      "community": 15,
+      "norm_label": ".enable()"
+    },
+    {
+      "label": ".setDisabled()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setdisabled",
+      "community": 15,
+      "norm_label": ".setdisabled()"
+    },
+    {
+      "label": ".setReadOnly()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_setreadonly",
+      "community": 15,
+      "norm_label": ".setreadonly()"
+    },
+    {
+      "label": ".destroy()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_destroy",
+      "community": 63,
+      "norm_label": ".destroy()"
+    },
+    {
+      "label": ".render()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L360",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_render",
+      "community": 15,
+      "norm_label": ".render()"
+    },
+    {
+      "label": ".clearCache()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L367",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_clearcache",
+      "community": 15,
+      "norm_label": ".clearcache()"
+    },
+    {
+      "label": ".uncacheValue()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L367",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_uncachevalue",
+      "community": 15,
+      "norm_label": ".uncachevalue()"
+    },
+    {
+      "label": ".canCreate()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L368",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_cancreate",
+      "community": 15,
+      "norm_label": ".cancreate()"
+    },
+    {
+      "label": ".hook()",
+      "file_type": "code",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L368",
+      "_origin": "ast",
+      "id": "tom_select_tom_select_ce_hook",
+      "community": 15,
+      "norm_label": ".hook()"
+    },
+    {
+      "label": "articles_helper_test.rb",
+      "file_type": "code",
+      "source_file": "test/helpers/articles_helper_test.rb",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "helpers_articles_helper_test",
+      "community": 102,
+      "norm_label": "articles_helper_test.rb"
+    },
+    {
+      "label": "ArticlesHelperTest",
+      "file_type": "code",
+      "source_file": "test/helpers/articles_helper_test.rb",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "helpers_articles_helper_test_articleshelpertest",
+      "community": 102,
+      "norm_label": "articleshelpertest"
+    },
+    {
       "label": "passwords_mailer_preview.rb",
       "file_type": "code",
       "source_file": "test/mailers/previews/passwords_mailer_preview.rb",
@@ -4320,7 +5500,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "system_articles_test",
-      "community": 63,
+      "community": 8,
       "norm_label": "articles_test.rb"
     },
     {
@@ -4330,8 +5510,128 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "system_articles_test_articlestest",
-      "community": 63,
+      "community": 8,
       "norm_label": "articlestest"
+    },
+    {
+      "label": ".article_selector()",
+      "file_type": "code",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L221",
+      "_origin": "ast",
+      "id": "system_articles_test_articlestest_article_selector",
+      "community": 8,
+      "norm_label": ".article_selector()"
+    },
+    {
+      "label": ".assert_article_status()",
+      "file_type": "code",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L225",
+      "_origin": "ast",
+      "id": "system_articles_test_articlestest_assert_article_status",
+      "community": 8,
+      "norm_label": ".assert_article_status()"
+    },
+    {
+      "label": ".give_article_long_content()",
+      "file_type": "code",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L229",
+      "_origin": "ast",
+      "id": "system_articles_test_articlestest_give_article_long_content",
+      "community": 8,
+      "norm_label": ".give_article_long_content()"
+    },
+    {
+      "label": ".create_article()",
+      "file_type": "code",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L233",
+      "_origin": "ast",
+      "id": "system_articles_test_articlestest_create_article",
+      "community": 8,
+      "norm_label": ".create_article()"
+    },
+    {
+      "label": ".stub_raindrop()",
+      "file_type": "code",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L243",
+      "_origin": "ast",
+      "id": "system_articles_test_articlestest_stub_raindrop",
+      "community": 8,
+      "norm_label": ".stub_raindrop()"
+    },
+    {
+      "label": ".wait_for_controller()",
+      "file_type": "code",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L250",
+      "_origin": "ast",
+      "id": "system_articles_test_articlestest_wait_for_controller",
+      "community": 8,
+      "norm_label": ".wait_for_controller()"
+    },
+    {
+      "label": "authentication_test.rb",
+      "file_type": "code",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "system_authentication_test",
+      "community": 5,
+      "norm_label": "authentication_test.rb"
+    },
+    {
+      "label": "AuthenticationTest",
+      "file_type": "code",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "system_authentication_test_authenticationtest",
+      "community": 5,
+      "norm_label": "authenticationtest"
+    },
+    {
+      "label": ".register()",
+      "file_type": "code",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L61",
+      "_origin": "ast",
+      "id": "system_authentication_test_authenticationtest_register",
+      "community": 5,
+      "norm_label": ".register()"
+    },
+    {
+      "label": ".sign_in_with()",
+      "file_type": "code",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L70",
+      "_origin": "ast",
+      "id": "system_authentication_test_authenticationtest_sign_in_with",
+      "community": 5,
+      "norm_label": ".sign_in_with()"
+    },
+    {
+      "label": ".assert_signed_in_as()",
+      "file_type": "code",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L77",
+      "_origin": "ast",
+      "id": "system_authentication_test_authenticationtest_assert_signed_in_as",
+      "community": 5,
+      "norm_label": ".assert_signed_in_as()"
+    },
+    {
+      "label": ".assert_signed_out()",
+      "file_type": "code",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L85",
+      "_origin": "ast",
+      "id": "system_authentication_test_authenticationtest_assert_signed_out",
+      "community": 5,
+      "norm_label": ".assert_signed_out()"
     },
     {
       "label": "feeds_test.rb",
@@ -4352,6 +5652,46 @@
       "id": "system_feeds_test_feedstest",
       "community": 64,
       "norm_label": "feedstest"
+    },
+    {
+      "label": "folders_test.rb",
+      "file_type": "code",
+      "source_file": "test/system/folders_test.rb",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "system_folders_test",
+      "community": 110,
+      "norm_label": "folders_test.rb"
+    },
+    {
+      "label": "FoldersTest",
+      "file_type": "code",
+      "source_file": "test/system/folders_test.rb",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "system_folders_test_folderstest",
+      "community": 110,
+      "norm_label": "folderstest"
+    },
+    {
+      "label": "profile_test.rb",
+      "file_type": "code",
+      "source_file": "test/system/profile_test.rb",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "system_profile_test",
+      "community": 111,
+      "norm_label": "profile_test.rb"
+    },
+    {
+      "label": "ProfileTest",
+      "file_type": "code",
+      "source_file": "test/system/profile_test.rb",
+      "source_location": "L4",
+      "_origin": "ast",
+      "id": "system_profile_test_profiletest",
+      "community": 111,
+      "norm_label": "profiletest"
     },
     {
       "label": "test_helper.rb",
@@ -5214,9 +6554,9 @@
       "source_file": "app/controllers/feeds_controller.rb",
       "source_location": "L146",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "controllers_feeds_controller_feedscontroller_skip_summarization",
-      "target": "controllers_feeds_controller_feedscontroller_new",
-      "confidence_score": 1.0
+      "target": "controllers_feeds_controller_feedscontroller_new"
     },
     {
       "relation": "calls",
@@ -6688,6 +8028,27 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "app/javascript/controllers/scroll_tracker_controller.js",
+      "source_location": "L61",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "controllers_scroll_tracker_controller",
+      "target": "controllers_scroll_tracker_controller_statustextisread"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/javascript/controllers/scroll_tracker_controller.js",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "controllers_scroll_tracker_controller_markasread",
+      "target": "controllers_scroll_tracker_controller_statustextisread"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "app/javascript/controllers/share_links_controller.js",
       "source_location": "L6",
       "weight": 1.0,
@@ -7066,6 +8427,39 @@
       "target": "models_current_current"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L238",
+      "weight": 1.0,
+      "source": "system_articles_test_articlestest_create_article",
+      "target": "models_current_current"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L244",
+      "weight": 1.0,
+      "source": "system_articles_test_articlestest_stub_raindrop",
+      "target": "models_current_current"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "test/application_system_test_case.rb",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "test_application_system_test_case_applicationsystemtestcase_stub_feed",
+      "target": "models_current_current"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/models/external_account.rb",
@@ -7094,6 +8488,17 @@
       "confidence_score": 1.0,
       "source": "models_feed_feed",
       "target": "models_feed_feed_should_fetch"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L235",
+      "weight": 1.0,
+      "source": "system_articles_test_articlestest_create_article",
+      "target": "models_feed_feed"
     },
     {
       "relation": "contains",
@@ -8603,6 +10008,26 @@
       "target": "test_application_system_test_case_applicationsystemtestcase"
     },
     {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/application_system_test_case.rb",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "test_application_system_test_case_applicationsystemtestcase",
+      "target": "test_application_system_test_case_applicationsystemtestcase_sign_in_as",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/application_system_test_case.rb",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "test_application_system_test_case_applicationsystemtestcase",
+      "target": "test_application_system_test_case_applicationsystemtestcase_stub_feed",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "test/controllers/articles_controller_test.rb",
@@ -8665,6 +10090,3028 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L156",
+      "weight": 1.0,
+      "source": "tom_select_tom_select",
+      "target": "tom_select_tom_select_ce",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "tom_select_tom_select",
+      "target": "tom_select_tom_select_e",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L138",
+      "weight": 1.0,
+      "source": "tom_select_tom_select",
+      "target": "tom_select_tom_select_le",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "tom_select_tom_select",
+      "target": "tom_select_tom_select_s",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L73",
+      "weight": 1.0,
+      "source": "tom_select_tom_select",
+      "target": "tom_select_tom_select_t",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L102",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t_getsortfunction",
+      "target": "tom_select_tom_select_e"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t_off",
+      "target": "tom_select_tom_select_e",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t_on",
+      "target": "tom_select_tom_select_e",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t_trigger",
+      "target": "tom_select_tom_select_e",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L321",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_createitem",
+      "target": "tom_select_tom_select_t",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t",
+      "target": "tom_select_tom_select_t_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L80",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t",
+      "target": "tom_select_tom_select_t_getscorefunction",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L93",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t",
+      "target": "tom_select_tom_select_t_getsortfunction",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t",
+      "target": "tom_select_tom_select_t_off",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t",
+      "target": "tom_select_tom_select_t_on",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L102",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t",
+      "target": "tom_select_tom_select_t_preparesearch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t",
+      "target": "tom_select_tom_select_t_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t",
+      "target": "tom_select_tom_select_t_tokenize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_t_on",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L193",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setupcallbacks",
+      "target": "tom_select_tom_select_t_on",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L360",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_destroy",
+      "target": "tom_select_tom_select_t_off",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L285",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_addoption",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_addoptiongroup",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L345",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_clear",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_clearoptiongroups",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L300",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_clearoptions",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L342",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_close",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L360",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_destroy",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L230",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_loadcallback",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L220",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onfocus",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L218",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_oninput",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L341",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_open",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L319",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeitem",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L297",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeoption",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeoptiongroup",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L237",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setactiveitemclass",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L340",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_updateoriginalinput",
+      "target": "tom_select_tom_select_t_trigger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L223",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onblur",
+      "target": "tom_select_tom_select_s"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_s",
+      "target": "tom_select_tom_select_s_add",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_s",
+      "target": "tom_select_tom_select_s_clone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_s",
+      "target": "tom_select_tom_select_s_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_s",
+      "target": "tom_select_tom_select_s_last",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_s",
+      "target": "tom_select_tom_select_s_length",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L231",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_preload",
+      "target": "tom_select_tom_select_s_add",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L269",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshoptions",
+      "target": "tom_select_tom_select_s_add",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_s_clone",
+      "target": "tom_select_tom_select_s_add",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t_preparesearch",
+      "target": "tom_select_tom_select_t_tokenize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L79",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t_getscorefunction",
+      "target": "tom_select_tom_select_t_preparesearch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L92",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t_getsortfunction",
+      "target": "tom_select_tom_select_t_preparesearch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L107",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_t_search",
+      "target": "tom_select_tom_select_t_preparesearch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L169",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_constructor",
+      "target": "tom_select_tom_select_le",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L193",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_sync",
+      "target": "tom_select_tom_select_le",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L312",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_additem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L310",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_additems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L282",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_addoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L286",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_addoptiongroup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L285",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_addoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L355",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_advanceselection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L246",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_blur",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L368",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_cancreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L225",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_canload",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L224",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_canselect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L343",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_clear",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L238",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_clearactiveitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L241",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_clearactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L367",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_clearcache",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L300",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_clearfilter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_clearoptiongroups",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L297",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_clearoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L341",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_close",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L164",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_controlchildren",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L319",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_createitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L346",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_deleteselection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_destroy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_disable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_enable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L245",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_focus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L304",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_getadjacent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L308",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_getitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L356",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_getlastactive",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L300",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_getoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L246",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_getscorefunction",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L246",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_getsearchoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L232",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_getvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L368",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_hook",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L244",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_inputstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L245",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_inputvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L345",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_insertatcaret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L335",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_isfull",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L225",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_load",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L229",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_loadcallback",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_lock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L356",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_movecaret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L220",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onblur",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L196",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onchange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onclick",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L218",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onfocus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L217",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_oninput",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L224",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onitemselect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L201",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onkeydown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L199",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onkeypress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L196",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onmousedown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L218",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onoptionhover",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L223",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onoptionselect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L196",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_onpaste",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L340",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_open",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L342",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_positiondropdown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L230",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_preload",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L327",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_refreshitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L250",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_refreshoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L328",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_refreshstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L334",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_refreshvaliditystate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L285",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_registeroption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L285",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_registeroptiongroup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L237",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_removeactiveitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L315",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_removeitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L296",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_removeoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_removeoptiongroup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L365",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_render",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L240",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_scroll",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L238",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_scrolltooption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L247",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L282",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_selectable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L241",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_selectall",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L232",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setactiveitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L236",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setactiveitemclass",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L238",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setcaret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setdisabled",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setlocked",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L232",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setmaxitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setreadonly",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L231",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_settextboxvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L177",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L192",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setupcallbacks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setupoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setuptemplates",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L232",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_setvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L354",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_shoulddelete",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L193",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_sync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L367",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_uncachevalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_unlock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_updateoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L335",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce",
+      "target": "tom_select_tom_select_ce_updateoriginalinput",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L177",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_constructor",
+      "target": "tom_select_tom_select_ce_setup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L172",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_constructor",
+      "target": "tom_select_tom_select_ce_setupcallbacks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L172",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_constructor",
+      "target": "tom_select_tom_select_ce_setuptemplates",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_ce_close",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_ce_disable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_ce_enable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_ce_inputstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_ce_preload",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_ce_refreshitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_ce_setreadonly",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_ce_sync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setup",
+      "target": "tom_select_tom_select_ce_updateoriginalinput",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L230",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_loadcallback",
+      "target": "tom_select_tom_select_ce_setupoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setupoptions",
+      "target": "tom_select_tom_select_ce_addoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_sync",
+      "target": "tom_select_tom_select_ce_setupoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_sync",
+      "target": "tom_select_tom_select_ce_setvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L196",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onclick",
+      "target": "tom_select_tom_select_ce_blur",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L195",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onclick",
+      "target": "tom_select_tom_select_ce_clearactiveitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L195",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onclick",
+      "target": "tom_select_tom_select_ce_focus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L201",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeypress",
+      "target": "tom_select_tom_select_ce_createitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L212",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeydown",
+      "target": "tom_select_tom_select_ce_advanceselection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L211",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeydown",
+      "target": "tom_select_tom_select_ce_canselect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L205",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeydown",
+      "target": "tom_select_tom_select_ce_clearactiveitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L205",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeydown",
+      "target": "tom_select_tom_select_ce_close",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L211",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeydown",
+      "target": "tom_select_tom_select_ce_createitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L215",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeydown",
+      "target": "tom_select_tom_select_ce_deleteselection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L207",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeydown",
+      "target": "tom_select_tom_select_ce_getadjacent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L211",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeydown",
+      "target": "tom_select_tom_select_ce_onoptionselect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L203",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeydown",
+      "target": "tom_select_tom_select_ce_selectall",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L208",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onkeydown",
+      "target": "tom_select_tom_select_ce_setactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L216",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_oninput",
+      "target": "tom_select_tom_select_ce_inputvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L218",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_oninput",
+      "target": "tom_select_tom_select_ce_load",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L218",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_oninput",
+      "target": "tom_select_tom_select_ce_refreshoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L218",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onoptionhover",
+      "target": "tom_select_tom_select_ce_setactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L219",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onfocus",
+      "target": "tom_select_tom_select_ce_blur",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L220",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onfocus",
+      "target": "tom_select_tom_select_ce_inputstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L220",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onfocus",
+      "target": "tom_select_tom_select_ce_preload",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L220",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onfocus",
+      "target": "tom_select_tom_select_ce_refreshoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L220",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onfocus",
+      "target": "tom_select_tom_select_ce_refreshstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L246",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_blur",
+      "target": "tom_select_tom_select_ce_onblur",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L223",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onblur",
+      "target": "tom_select_tom_select_ce_createitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L224",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onoptionselect",
+      "target": "tom_select_tom_select_ce_additem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L224",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onoptionselect",
+      "target": "tom_select_tom_select_ce_close",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L224",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onoptionselect",
+      "target": "tom_select_tom_select_ce_createitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L224",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onoptionselect",
+      "target": "tom_select_tom_select_ce_setactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L225",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_onitemselect",
+      "target": "tom_select_tom_select_ce_setactiveitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L226",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_load",
+      "target": "tom_select_tom_select_ce_canload",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L231",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_preload",
+      "target": "tom_select_tom_select_ce_load",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L230",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_loadcallback",
+      "target": "tom_select_tom_select_ce_clearactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L230",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_loadcallback",
+      "target": "tom_select_tom_select_ce_refreshoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L342",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_close",
+      "target": "tom_select_tom_select_ce_settextboxvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L245",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_inputstate",
+      "target": "tom_select_tom_select_ce_settextboxvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L339",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_updateoriginalinput",
+      "target": "tom_select_tom_select_ce_getvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L232",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setmaxitems",
+      "target": "tom_select_tom_select_ce_refreshstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L233",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setactiveitem",
+      "target": "tom_select_tom_select_ce_clearactiveitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L236",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setactiveitem",
+      "target": "tom_select_tom_select_ce_focus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L234",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setactiveitem",
+      "target": "tom_select_tom_select_ce_getlastactive",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L233",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setactiveitem",
+      "target": "tom_select_tom_select_ce_inputstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L235",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setactiveitem",
+      "target": "tom_select_tom_select_ce_removeactiveitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L234",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setactiveitem",
+      "target": "tom_select_tom_select_ce_setactiveitemclass",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L356",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_advanceselection",
+      "target": "tom_select_tom_select_ce_setactiveitemclass",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L356",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_advanceselection",
+      "target": "tom_select_tom_select_ce_removeactiveitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L282",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshoptions",
+      "target": "tom_select_tom_select_ce_setactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L238",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setactiveoption",
+      "target": "tom_select_tom_select_ce_clearactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L238",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setactiveoption",
+      "target": "tom_select_tom_select_ce_scrolltooption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L296",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_updateoption",
+      "target": "tom_select_tom_select_ce_setactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L282",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshoptions",
+      "target": "tom_select_tom_select_ce_scrolltooption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L240",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_scrolltooption",
+      "target": "tom_select_tom_select_ce_scroll",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L342",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_close",
+      "target": "tom_select_tom_select_ce_clearactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L282",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshoptions",
+      "target": "tom_select_tom_select_ce_clearactiveoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L244",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_selectall",
+      "target": "tom_select_tom_select_ce_close",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L243",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_selectall",
+      "target": "tom_select_tom_select_ce_controlchildren",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L244",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_selectall",
+      "target": "tom_select_tom_select_ce_inputstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L345",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_clear",
+      "target": "tom_select_tom_select_ce_inputstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L342",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_close",
+      "target": "tom_select_tom_select_ce_inputstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L354",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_deleteselection",
+      "target": "tom_select_tom_select_ce_inputstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L356",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_advanceselection",
+      "target": "tom_select_tom_select_ce_inputvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L321",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_createitem",
+      "target": "tom_select_tom_select_ce_inputvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L352",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_deleteselection",
+      "target": "tom_select_tom_select_ce_inputvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L252",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshoptions",
+      "target": "tom_select_tom_select_ce_inputvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L341",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_open",
+      "target": "tom_select_tom_select_ce_focus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L246",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_getscorefunction",
+      "target": "tom_select_tom_select_ce_getsearchoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L247",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_search",
+      "target": "tom_select_tom_select_ce_getsearchoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L254",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshoptions",
+      "target": "tom_select_tom_select_ce_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L354",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_deleteselection",
+      "target": "tom_select_tom_select_ce_refreshoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L280",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshoptions",
+      "target": "tom_select_tom_select_ce_cancreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L282",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshoptions",
+      "target": "tom_select_tom_select_ce_close",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L264",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshoptions",
+      "target": "tom_select_tom_select_ce_getoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L281",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshoptions",
+      "target": "tom_select_tom_select_ce_selectable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L283",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_addoption",
+      "target": "tom_select_tom_select_ce_addoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L285",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_registeroption",
+      "target": "tom_select_tom_select_ce_addoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_addoptiongroup",
+      "target": "tom_select_tom_select_ce_registeroptiongroup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeoptiongroup",
+      "target": "tom_select_tom_select_ce_clearcache",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L287",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_clearoptiongroups",
+      "target": "tom_select_tom_select_ce_clearcache",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L294",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_updateoption",
+      "target": "tom_select_tom_select_ce_getitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L294",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_updateoption",
+      "target": "tom_select_tom_select_ce_getoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L295",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_updateoption",
+      "target": "tom_select_tom_select_ce_uncachevalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L319",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeitem",
+      "target": "tom_select_tom_select_ce_removeoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L297",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeoption",
+      "target": "tom_select_tom_select_ce_uncachevalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L298",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_clearoptions",
+      "target": "tom_select_tom_select_ce_clearcache",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L367",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_uncachevalue",
+      "target": "tom_select_tom_select_ce_getoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L356",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_advanceselection",
+      "target": "tom_select_tom_select_ce_getadjacent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L306",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_getadjacent",
+      "target": "tom_select_tom_select_ce_controlchildren",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L316",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeitem",
+      "target": "tom_select_tom_select_ce_getitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L328",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshitems",
+      "target": "tom_select_tom_select_ce_additems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L353",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_deleteselection",
+      "target": "tom_select_tom_select_ce_removeitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L319",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeitem",
+      "target": "tom_select_tom_select_ce_positiondropdown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L319",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeitem",
+      "target": "tom_select_tom_select_ce_refreshstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L319",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeitem",
+      "target": "tom_select_tom_select_ce_setcaret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L319",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_removeitem",
+      "target": "tom_select_tom_select_ce_updateoriginalinput",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L321",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_createitem",
+      "target": "tom_select_tom_select_ce_cancreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L322",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_createitem",
+      "target": "tom_select_tom_select_ce_lock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L328",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshitems",
+      "target": "tom_select_tom_select_ce_refreshstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L328",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshitems",
+      "target": "tom_select_tom_select_ce_updateoriginalinput",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L342",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_close",
+      "target": "tom_select_tom_select_ce_refreshstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L341",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_open",
+      "target": "tom_select_tom_select_ce_refreshstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L330",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshstate",
+      "target": "tom_select_tom_select_ce_isfull",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L329",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_refreshstate",
+      "target": "tom_select_tom_select_ce_refreshvaliditystate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setlocked",
+      "target": "tom_select_tom_select_ce_refreshstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L341",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_open",
+      "target": "tom_select_tom_select_ce_isfull",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L345",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_clear",
+      "target": "tom_select_tom_select_ce_updateoriginalinput",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L341",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_open",
+      "target": "tom_select_tom_select_ce_positiondropdown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_disable",
+      "target": "tom_select_tom_select_ce_close",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L354",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_deleteselection",
+      "target": "tom_select_tom_select_ce_positiondropdown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L344",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_clear",
+      "target": "tom_select_tom_select_ce_controlchildren",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L346",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_insertatcaret",
+      "target": "tom_select_tom_select_ce_setcaret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L350",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_deleteselection",
+      "target": "tom_select_tom_select_ce_controlchildren",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L353",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_deleteselection",
+      "target": "tom_select_tom_select_ce_setcaret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L352",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_deleteselection",
+      "target": "tom_select_tom_select_ce_shoulddelete",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L356",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_advanceselection",
+      "target": "tom_select_tom_select_ce_getlastactive",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L356",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_advanceselection",
+      "target": "tom_select_tom_select_ce_movecaret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_lock",
+      "target": "tom_select_tom_select_ce_setlocked",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_unlock",
+      "target": "tom_select_tom_select_ce_setlocked",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setdisabled",
+      "target": "tom_select_tom_select_ce_setlocked",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_setreadonly",
+      "target": "tom_select_tom_select_ce_setlocked",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_disable",
+      "target": "tom_select_tom_select_ce_setdisabled",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/fixtures/files/tom-select/tom-select.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "tom_select_tom_select_ce_enable",
+      "target": "tom_select_tom_select_ce_setdisabled",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/helpers/articles_helper_test.rb",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "helpers_articles_helper_test",
+      "target": "helpers_articles_helper_test_articleshelpertest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "test/mailers/previews/passwords_mailer_preview.rb",
       "source_location": "L2",
       "weight": 1.0,
@@ -8723,6 +13170,116 @@
       "target": "system_articles_test_articlestest"
     },
     {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L221",
+      "weight": 1.0,
+      "source": "system_articles_test_articlestest",
+      "target": "system_articles_test_articlestest_article_selector",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L225",
+      "weight": 1.0,
+      "source": "system_articles_test_articlestest",
+      "target": "system_articles_test_articlestest_assert_article_status",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L233",
+      "weight": 1.0,
+      "source": "system_articles_test_articlestest",
+      "target": "system_articles_test_articlestest_create_article",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L229",
+      "weight": 1.0,
+      "source": "system_articles_test_articlestest",
+      "target": "system_articles_test_articlestest_give_article_long_content",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L243",
+      "weight": 1.0,
+      "source": "system_articles_test_articlestest",
+      "target": "system_articles_test_articlestest_stub_raindrop",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/articles_test.rb",
+      "source_location": "L250",
+      "weight": 1.0,
+      "source": "system_articles_test_articlestest",
+      "target": "system_articles_test_articlestest_wait_for_controller",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "system_authentication_test",
+      "target": "system_authentication_test_authenticationtest"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L43",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "system_authentication_test_authenticationtest",
+      "target": "system_authentication_test_authenticationtest_assert_signed_in_as"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L51",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "system_authentication_test_authenticationtest",
+      "target": "system_authentication_test_authenticationtest_assert_signed_out"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "system_authentication_test_authenticationtest",
+      "target": "system_authentication_test_authenticationtest_register"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/authentication_test.rb",
+      "source_location": "L36",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "system_authentication_test_authenticationtest",
+      "target": "system_authentication_test_authenticationtest_sign_in_with"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "test/system/feeds_test.rb",
@@ -8731,6 +13288,26 @@
       "confidence_score": 1.0,
       "source": "system_feeds_test",
       "target": "system_feeds_test_feedstest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/folders_test.rb",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "system_folders_test",
+      "target": "system_folders_test_folderstest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/profile_test.rb",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "system_profile_test",
+      "target": "system_profile_test_profiletest",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -8764,5 +13341,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "97d7f020f046fae516c2917500aea34c999866b8"
+  "built_at_commit": "02cf5650a1d490a2e6b16deaddb962d754ac4508"
 }

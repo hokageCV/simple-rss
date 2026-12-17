@@ -1,16 +1,16 @@
-# Graph Report - simple-rss  (2026-09-05)
+# Graph Report - simple-rss  (2026-12-18)
 
 ## Corpus Check
-- 133 files · ~12,096 words
+- 139 files · ~15,964 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 439 nodes · 426 edges · 101 communities (48 shown, 53 thin omitted)
-- Extraction: 85% EXTRACTED · 15% INFERRED · 0% AMBIGUOUS · INFERRED: 65 edges (avg confidence: 0.8)
+- 573 nodes · 732 edges · 112 communities (47 shown, 65 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 71 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `97d7f020`
+- Built from commit: `02cf5650`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -26,6 +26,7 @@
 - [[_COMMUNITY_Community 8|Community 8]]
 - [[_COMMUNITY_Community 9|Community 9]]
 - [[_COMMUNITY_Community 10|Community 10]]
+- [[_COMMUNITY_Community 12|Community 12]]
 - [[_COMMUNITY_Community 13|Community 13]]
 - [[_COMMUNITY_Community 14|Community 14]]
 - [[_COMMUNITY_Community 15|Community 15]]
@@ -77,19 +78,30 @@
 - [[_COMMUNITY_Community 92|Community 92]]
 - [[_COMMUNITY_Community 93|Community 93]]
 - [[_COMMUNITY_Community 97|Community 97]]
+- [[_COMMUNITY_Community 99|Community 99]]
 - [[_COMMUNITY_Community 100|Community 100]]
+- [[_COMMUNITY_Community 102|Community 102]]
+- [[_COMMUNITY_Community 103|Community 103]]
+- [[_COMMUNITY_Community 104|Community 104]]
+- [[_COMMUNITY_Community 105|Community 105]]
+- [[_COMMUNITY_Community 106|Community 106]]
+- [[_COMMUNITY_Community 107|Community 107]]
+- [[_COMMUNITY_Community 108|Community 108]]
+- [[_COMMUNITY_Community 109|Community 109]]
+- [[_COMMUNITY_Community 110|Community 110]]
+- [[_COMMUNITY_Community 111|Community 111]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `User` - 25 edges
-2. `FeedsController` - 15 edges
-3. `ArticlesController` - 14 edges
-4. `FoldersController` - 13 edges
-5. `UsersController` - 13 edges
-6. `Error` - 11 edges
-7. `FetchFeedService` - 10 edges
-8. `Client` - 9 edges
-9. `RaindropController` - 6 edges
-10. `Current` - 6 edges
+1. `ce` - 94 edges
+2. `User` - 25 edges
+3. `FeedsController` - 15 edges
+4. `ArticlesController` - 14 edges
+5. `FoldersController` - 13 edges
+6. `UsersController` - 13 edges
+7. `Error` - 11 edges
+8. `t` - 11 edges
+9. `FetchFeedService` - 10 edges
+10. `Current` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `open_article_in_new_tab?()` --calls--> `Feed`  [INFERRED]
@@ -106,15 +118,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (101 total, 53 thin omitted)
+## Communities (112 total, 65 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.07
 Nodes (9): HomeController, UsersController, ApplicationJob, ApiError, Error, RateLimited, TokenRefreshed, Unauthorized (+1 more)
-
-### Community 1 - "Community 1"
-Cohesion: 0.06
-Nodes (8): Connection, AdminConstraint, ApplicationController, SummarizeArticleJob, User, RaindropController, SaveArticlesService, TestApiKeyService
 
 ### Community 2 - "Community 2"
 Cohesion: 0.13
@@ -124,21 +132,21 @@ Nodes (3): ArticlesController, render_summary(), SummarizeArticle
 Cohesion: 0.10
 Nodes (6): resume_session(), start_new_session_for(), terminate_session(), RegistrationsController, SessionsController, Session
 
+### Community 4 - "Community 4"
+Cohesion: 0.09
+Nodes (4): Article, Client, Exporter, SaveArticleToRaindrop
+
 ### Community 7 - "Community 7"
 Cohesion: 0.27
 Nodes (10): connect(), destroyTomSelect(), destroyTomSelects(), disconnect(), fetchModels(), initTomSelect(), providerChanged(), setTesting() (+2 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.31
-Nodes (8): open_article_in_new_tab?(), render_content(), render_image(), render_youtube_actions(), render_youtube_content(), render_youtube_description(), render_youtube_hero(), Feed
+Cohesion: 0.15
+Nodes (9): open_article_in_new_tab?(), render_content(), render_image(), render_youtube_actions(), render_youtube_content(), render_youtube_description(), render_youtube_hero(), Feed (+1 more)
 
 ### Community 9 - "Community 9"
 Cohesion: 0.32
 Nodes (4): getContent(), startSpeech(), togglePlayPause(), updatePlayPauseButton()
-
-### Community 15 - "Community 15"
-Cohesion: 0.13
-Nodes (3): Article, Exporter, SaveArticleToRaindrop
 
 ### Community 18 - "Community 18"
 Cohesion: 0.50
@@ -148,25 +156,29 @@ Nodes (3): confirmButton, dialog, messageElement
 Cohesion: 0.17
 Nodes (11): command, enabled, type, mcp, grepika, tilth, plugin, $schema (+3 more)
 
+### Community 63 - "Community 63"
+Cohesion: 0.19
+Nodes (3): e(), le(), t
+
 ## Knowledge Gaps
-- **33 isolated node(s):** `$schema`, `type`, `enabled`, `command`, `type` (+28 more)
+- **34 isolated node(s):** `$schema`, `type`, `enabled`, `command`, `type` (+29 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **53 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `Community 1` to `Community 0`, `Community 2`, `Community 5`, `Community 6`?**
-  _High betweenness centrality (0.100) - this node is a cross-community bridge._
-- **Why does `Error` connect `Community 0` to `Community 10`, `Community 1`, `Community 2`, `Community 3`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
-- **Why does `ArticlesController` connect `Community 2` to `Community 15`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Why does `User` connect `Community 103` to `Community 0`, `Community 1`, `Community 2`, `Community 99`, `Community 6`, `Community 105`, `Community 106`, `Community 107`, `Community 109`?**
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+- **Why does `Error` connect `Community 0` to `Community 10`, `Community 105`, `Community 2`, `Community 3`?**
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Why does `ce` connect `Community 15` to `Community 104`, `Community 63`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Are the 17 inferred relationships involving `User` (e.g. with `.set_current_user()` and `.matches?()`) actually correct?**
   _`User` has 17 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `type`, `enabled` to the rest of the system?**
-  _33 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _34 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.07058823529411765 - nodes in this community are weakly interconnected._
-- **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.0641025641025641 - nodes in this community are weakly interconnected._
+- **Should `Community 2` be split into smaller, more focused modules?**
+  _Cohesion score 0.12631578947368421 - nodes in this community are weakly interconnected._
