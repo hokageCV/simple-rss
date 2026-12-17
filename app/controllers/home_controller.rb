@@ -12,16 +12,9 @@ class HomeController < ApplicationController
   end
 
   def update_feeds
-    GC.start
-
-    user_feeds = @user.feeds.active
-    feed_urls = user_feeds.select(&:should_fetch?).pluck(:url)
-
-    FeedManager.fetch_and_save_feeds(feed_urls)
-
-    GC.start
-
-    redirect_to home_index_path
+    result = FeedManager.fetch_and_save_feeds(@user.feeds.active.select(&:should_fetch?))
+    alert = "Failed to update some feeds. Please try again." if result[:failed].any?
+    redirect_to home_index_path, alert: alert
   rescue => e
     Rails.logger.error "🚨 Error updating feeds: #{e.message}"
     redirect_to home_index_path, alert: "Failed to update some feeds. Please try again."

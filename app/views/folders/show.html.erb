@@ -2,6 +2,9 @@
   <% if notice.present? %>
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
   <% end %>
+  <% if alert.present? %>
+    <p role="alert" class="mb-4 text-sm"><%= alert %></p>
+  <% end %>
 
   <div class="flex flex-col gap-3 mb-6">
     <h2 class="text-3xl"><%= @folder.name %></h2>

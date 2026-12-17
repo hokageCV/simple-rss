@@ -10,5 +10,8 @@
       Refresh
     <% end %>
   </div>
+  <% if alert.present? %>
+    <p role="alert" class="mb-4 text-sm"><%= alert %></p>
+  <% end %>
   <%= render "articles/article_page", page: @article_page %>
 </div>

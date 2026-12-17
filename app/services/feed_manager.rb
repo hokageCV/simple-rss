@@ -1,4 +1,6 @@
 class FeedManager
+  MAX_PARALLEL_FETCHES = 4
+
   def self.fetch_feeds(feed_urls)
     all_feeds_data = []
     failed_feeds = []
@@ -24,55 +26,40 @@ class FeedManager
     { feeds: all_feeds_data, failed: failed_feeds }
   end
 
-  def self.fetch_and_save_feeds(feed_urls, user_id = nil)
+  def self.fetch_and_save_feeds(feeds)
     failed_feeds = []
+    by_host = feeds.group_by { |feed| feed_host(feed.url) }.values
 
-    feed_urls.each_with_index do |url, index|
-      begin
-        feed = Feed.find_or_initialize_by(url: url)
-
-        if feed.new_record? && user_id
-          feed.user_id = user_id
+    # Take one feed per host per batch. Only the caller writes to the database.
+    until by_host.empty?
+      by_host.each_slice(MAX_PARALLEL_FETCHES) do |groups|
+        downloads = groups.map do |group|
+          refresh = RefreshFeedService.new(group.shift)
+          thread = Thread.new { Rails.application.executor.wrap { refresh.fetch } }
+          [ refresh, thread ]
         end
 
-        result = FetchFeedService.new(url, feed: feed).call
-
-        if result[:status] == 0
-          failed_feeds << url
-          next
+        downloads.each do |refresh, thread|
+          result = ActiveSupport::Dependencies.interlock.permit_concurrent_loads { thread.value }
+          failed_feeds << refresh.url if refresh.save(result, update_name: true) == :failed
+        rescue StandardError => error
+          failed_feeds << refresh.url
+          Rails.logger.error "Error refreshing feed #{refresh.url}: #{error.message}"
         end
-
-        if result[:status] == 304 || result[:content_hash] == feed.content_hash
-          feed.touch(:last_refreshed_at)
-          next
-        end
-
-        feed_data = result[:feed_data]
-
-        if feed_data[:name].present? && feed.name != feed_data[:name]
-          feed.name = feed_data[:name]
-        end
-
-        feed.assign_attributes(
-          etag: result[:etag],
-          last_modified: result[:last_modified],
-          content_hash: result[:content_hash],
-          last_refreshed_at: Time.current
-        )
-        feed.save!
-
-        SaveArticlesService.new(feed, feed_data[:articles]).call
-
-      rescue => e
-        failed_feeds << url
-        Rails.logger.error "🚨 Error processing feed #{url}: #{e.message}"
       end
 
-      GC.start if (index + 1) % 5 == 0
+      by_host.reject!(&:empty?)
     end
 
     { feeds: [], failed: failed_feeds }
   end
+
+  def self.feed_host(url)
+    URI.parse(url.to_s).host&.downcase
+  rescue URI::InvalidURIError
+    nil
+  end
+  private_class_method :feed_host
 
   def self.insert_new_feeds(user_id, feeds_data)
     return [] if feeds_data.empty?

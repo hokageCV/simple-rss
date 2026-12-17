@@ -48,18 +48,10 @@ class FoldersController < ApplicationController
   end
 
   def refresh_feed
-    GC.start
-
-    feeds = @folder.feeds.active
-    feed_urls = feeds.select(&:should_fetch?).pluck(:url)
-
-    FeedManager.fetch_and_save_feeds(feed_urls)
-
-    GC.start
-
-    @articles = @folder.articles.unread.recent_first.last_two_weeks
-
-    redirect_to @folder
+    feeds = @folder.feeds.active.where(user_id: @user.id)
+    result = FeedManager.fetch_and_save_feeds(feeds.select(&:should_fetch?))
+    alert = "Failed to update some feeds. Please try again." if result[:failed].any?
+    redirect_to @folder, alert: alert
   end
 
   def destroy
@@ -85,6 +77,6 @@ class FoldersController < ApplicationController
   end
 
   def set_folder
-    @folder = Folder.find(params.expect(:id))
+    @folder = @user.folders.find(params.expect(:id))
   end
 end

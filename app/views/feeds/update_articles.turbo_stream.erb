@@ -1,3 +1,8 @@
-<%= turbo_stream.replace 'article-list' do %>
-  <%= render 'articles/articles', articles: @articles %>
+<%= turbo_stream.update "feed-refresh-status" do %>
+  <span data-turbo-temporary><%= @refresh_message %></span>
+<% end %>
+<% if @articles %>
+  <%= turbo_stream.update "article-list" do %>
+    <%= render "feeds/article_list", articles: @articles, is_youtube: @feed.generator == Feed::GENERATORS[:youtube] %>
+  <% end %>
 <% end %>

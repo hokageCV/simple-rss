@@ -2,9 +2,10 @@ class FetchFeedService
   require "httparty"
   require "digest"
 
-  def initialize(url, feed: nil)
+  def initialize(url, feed: nil, force: false)
     @url = url
     @feed = feed
+    @force = force
   end
 
   def call
@@ -18,10 +19,13 @@ class FetchFeedService
 
       content_hash = Digest::SHA256.hexdigest(body)
 
-      feed = parse_feed(body)
-      return failure_result unless feed
+      feed_data = nil
+      if @force || content_hash != @feed&.content_hash
+        feed = parse_feed(body)
+        return failure_result unless feed
 
-      feed_data = format_feed(feed)
+        feed_data = format_feed(feed)
+      end
 
       {
         status: 200,
@@ -42,7 +46,7 @@ class FetchFeedService
   private
 
   def format_feed(feed_data)
-    formatted_feed = {
+    {
       name: feed_data.try(:title).presence || "Feed Title",
       url: @url,
       articles: feed_data&.entries&.map do |entry|
@@ -56,16 +60,11 @@ class FetchFeedService
         }
       end
     }
-
-    feed_data = nil
-    GC.start if formatted_feed[:articles]&.size.to_i > 50
-
-    formatted_feed
   end
 
   def fetch_feed
     options = { timeout: 20 }
-    options[:headers] = conditional_headers if @feed
+    options[:headers] = conditional_headers if @feed && !@force
 
     response = HTTParty.get(@url, options)
     return response if response.code == 304

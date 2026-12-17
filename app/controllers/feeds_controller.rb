@@ -72,21 +72,13 @@ class FeedsController < ApplicationController
 
   def update_articles
     include_all_articles = params[:include_all_articles].present?
-    result = FetchFeedService.new(@feed.url, feed: @feed).call
-
-    if result[:status] == 304 || result[:content_hash] == @feed.content_hash
-      @feed.touch(:last_refreshed_at)
-    elsif result[:status] == 200
-      SaveArticlesService.new(@feed, result[:feed_data][:articles], { include_all_articles: }).call
-      @feed.update!(
-        etag: result[:etag],
-        last_modified: result[:last_modified],
-        content_hash: result[:content_hash],
-        last_refreshed_at: Time.current
-      )
-    end
-
-    @articles = @feed.articles.recent_first
+    result = RefreshFeedService.new(@feed, include_all_articles:).call
+    @articles = @feed.articles.recent_first if result == :updated || (include_all_articles && result != :failed)
+    @refresh_message = {
+      updated: "Feed refreshed.",
+      unchanged: "No new articles.",
+      failed: "Could not refresh this feed. Please try again."
+    }.fetch(result)
 
     respond_to do |format|
       format.turbo_stream
@@ -117,7 +109,7 @@ class FeedsController < ApplicationController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_feed
-    @feed = Feed.find(params.expect(:id))
+    @feed = Current.user.feeds.find(params.expect(:id))
   end
 
   def feed_params

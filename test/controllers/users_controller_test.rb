@@ -16,7 +16,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     paused_feed = @user.feeds.create!(name: "Paused", url: "paused.example.com", is_paused: true)
     fetched_urls = nil
 
-    stub_fetch_and_save_feeds(->(urls) { fetched_urls = urls }) do
+    stub_fetch_and_save_feeds(->(feeds) { fetched_urls = feeds.map(&:url) }) do
       post refresh_feeds_user_url(@user)
     end
 
@@ -30,7 +30,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     youtube_feed = @user.feeds.create!(name: "YouTube", url: "yt.example.com", generator: "youtube")
     fetched_urls = nil
 
-    stub_fetch_and_save_feeds(->(urls) { fetched_urls = urls }) do
+    stub_fetch_and_save_feeds(->(feeds) { fetched_urls = feeds.map(&:url) }) do
       post refresh_feeds_user_url(@user), params: { feed_types: [ "youtube" ] }
     end
 
@@ -44,8 +44,9 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     original = singleton.instance_method(:fetch_and_save_feeds)
 
     STUB_MUTEX.synchronize do
-      singleton.define_method(:fetch_and_save_feeds) do |urls, **|
-        behavior.call(urls)
+      singleton.define_method(:fetch_and_save_feeds) do |feeds|
+        behavior.call(feeds)
+        { failed: [] }
       end
       begin
         yield

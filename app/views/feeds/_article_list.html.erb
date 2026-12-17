@@ -1,0 +1,8 @@
+<% if articles.present? %>
+  <p class="text-2xl mt-10">Articles</p>
+  <% if is_youtube %>
+    <%= render "articles/youtube_articles", articles: articles %>
+  <% else %>
+    <%= render "articles/articles", articles: articles %>
+  <% end %>
+<% end %>

@@ -100,11 +100,9 @@ class FeedsTest < ApplicationSystemTestCase
     assert_requested :get, FEED_URL, times: 1
   end
 
-  test "fetches archived articles with Fetch All" do
-    @feed.update!(url: FEED_URL)
-    stub_request(:get, FEED_URL).to_return(
-      headers: { "Content-Type" => "application/rss+xml" },
-      body: <<~XML
+  test "fetches archived articles with Fetch All after Fetch Latest cached the same response" do
+    @feed.update!(url: FEED_URL, etag: '"previous"')
+    archive = <<~XML
         <rss version="2.0">
           <channel>
             <title>#{FEED_NAME}</title>
@@ -119,13 +117,38 @@ class FeedsTest < ApplicationSystemTestCase
             </item>
           </channel>
         </rss>
-      XML
+    XML
+    latest = stub_request(:get, FEED_URL).with(headers: { "If-None-Match" => '"previous"' }).to_return(
+      headers: { "Content-Type" => "application/rss+xml", "ETag" => '"archive"' }, body: archive
+    )
+    archive_request = stub_request(:get, FEED_URL).with do |request|
+      !request.headers.key?("If-None-Match") && !request.headers.key?("If-Modified-Since")
+    end.to_return(
+      headers: { "Content-Type" => "application/rss+xml", "ETag" => '"archive"' }, body: archive
     )
     visit feed_path(@feed)
+    click_button "Fetch Latest"
+    assert_text "No new articles."
+    assert_no_link "Archived RSS article"
+
     click_button "Fetch All"
 
     assert_link "Archived RSS article"
-    assert_requested :get, FEED_URL, times: 1
+    assert_requested latest, times: 1
+    assert_requested archive_request, times: 1
+  end
+
+  test "an unchanged response leaves the existing article list in place" do
+    @feed.update!(url: FEED_URL, etag: '"unchanged"')
+    request = stub_request(:get, FEED_URL).with(headers: { "If-None-Match" => '"unchanged"' }).to_return(status: 304)
+    visit feed_path(@feed)
+    page.execute_script "document.querySelector('#article-list').dataset.kept = 'true'"
+
+    click_button "Fetch Latest"
+
+    assert_text "No new articles."
+    assert_selector "#article-list[data-kept] a", text: articles(:one).title
+    assert_requested request, times: 1
   end
 
   test "retains existing articles when Fetch Latest gets an HTTP error" do
@@ -146,6 +169,7 @@ class FeedsTest < ApplicationSystemTestCase
   end
 
   test "refreshes active feeds from Home and skips paused feeds" do
+    other_subscription = users(:two).feeds.create!(name: "Other subscription", url: FEED_URL)
     @feed.update!(url: FEED_URL)
     users(:one).feeds.create!(name: "Paused subscription", url: SECOND_FEED_URL, is_paused: true)
     stub_feed(FEED_URL, article: "Article from Home refresh")
@@ -155,6 +179,8 @@ class FeedsTest < ApplicationSystemTestCase
 
     assert_current_path home_index_path
     assert_link "Article from Home refresh"
+    assert @feed.articles.exists?(title: "Article from Home refresh")
+    assert_nil other_subscription.reload.last_refreshed_at
     assert_requested :get, FEED_URL, times: 1
     assert_not_requested :get, SECOND_FEED_URL
   end

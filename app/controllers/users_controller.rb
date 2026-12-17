@@ -92,8 +92,12 @@ class UsersController < ApplicationController
     selected_types = Array(params[:feed_types]).presence || %w[default substack]
     generators = selected_types.map { |type| Feed::GENERATORS[type.to_sym] }.compact
 
-    FeedManager.fetch_and_save_feeds(@user.feeds.active.where(generator: generators).pluck(:url))
-    redirect_to profile_user_path(@user.id), notice: "Feeds refreshed."
+    result = FeedManager.fetch_and_save_feeds(@user.feeds.active.where(generator: generators))
+    if result[:failed].empty?
+      redirect_to profile_user_path(@user.id), notice: "Feeds refreshed."
+    else
+      redirect_to profile_user_path(@user.id), alert: "Failed to refresh some feeds. Please try again."
+    end
   rescue => e
     Rails.logger.error "🚨 Error refreshing feeds: #{e.message}"
     redirect_to profile_user_path(@user.id), alert: "Failed to refresh some feeds. Please try again."
