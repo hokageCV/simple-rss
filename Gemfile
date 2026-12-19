@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 8.0.1"
+gem "rails", "~> 8.1.0"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use the Puma web server [https://github.com/puma/puma]
@@ -76,7 +76,7 @@ gem "nokogiri", "~> 1.19"
 
 gem "dotenv", "~> 3.1"
 gem "kramdown", "~> 2.5"
-gem "ruby_llm", "~> 1.9"
+gem "ruby_llm", "~> 2.2"
 gem "ruby_llm-monitoring"
 gem "good_job", "~> 4.13"
 

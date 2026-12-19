@@ -31,7 +31,6 @@ Rails.application.configure do
   config.lograge.formatter = Lograge::Formatters::Json.new
 
   config.log_level = :debug
-  config.rails_semantic_logger.format = :json
 
   config.good_job.execution_mode = :async_server
   config.good_job.max_threads = 1

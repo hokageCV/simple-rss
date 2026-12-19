@@ -80,8 +80,8 @@
     "semantic_hash": "70c6a79e57d77a00f6aada607240cb9d"
   },
   "app/controllers/users_controller.rb": {
-    "mtime": 1797544250.8127975,
-    "ast_hash": "0452036d4cd92f1f0d9a6e74636aa7ee",
+    "mtime": 1797678751.1834612,
+    "ast_hash": "4a79a2ca6c21b6e5c839179bc73ee12c",
     "semantic_hash": ""
   },
   "app/helpers/application_helper.rb": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "app/services/summarize_article.rb": {
-    "mtime": 1781366505.9203975,
-    "ast_hash": "f26b9cd0c319ad1e33eac8b35864a751",
-    "semantic_hash": "f26b9cd0c319ad1e33eac8b35864a751"
+    "mtime": 1797678899.6608467,
+    "ast_hash": "bc0bf46f39de8643b0032944afa99507",
+    "semantic_hash": ""
   },
   "app/services/test_api_key_service.rb": {
     "mtime": 1781366507.0755434,
@@ -305,9 +305,9 @@
     "semantic_hash": "a82acb61e06335c9c3c04bd8fee82389"
   },
   "config/application.rb": {
-    "mtime": 1777131569.7903297,
-    "ast_hash": "7efd71d41eb20449cc5702b6a34d4366",
-    "semantic_hash": "7efd71d41eb20449cc5702b6a34d4366"
+    "mtime": 1797678529.7393777,
+    "ast_hash": "25a6bdb0996e621ab89f43ce41840824",
+    "semantic_hash": ""
   },
   "config/boot.rb": {
     "mtime": 1777131569.7903297,
@@ -320,13 +320,13 @@
     "semantic_hash": "57710249dabbe1ea548ccdd50da08335"
   },
   "config/environments/development.rb": {
-    "mtime": 1781424844.4181578,
-    "ast_hash": "faead12cc86056dc739f62b96d215dbd",
+    "mtime": 1797678529.7393777,
+    "ast_hash": "2a6d3b7ee9cb4e7cbbc05308d4a363f5",
     "semantic_hash": ""
   },
   "config/environments/production.rb": {
-    "mtime": 1781424845.6466818,
-    "ast_hash": "b51bbb03ee883a8f67b919a6d33d5128",
+    "mtime": 1797678529.7403777,
+    "ast_hash": "69783b521f6716251d62719b5a51a3f6",
     "semantic_hash": ""
   },
   "config/environments/test.rb": {
@@ -368,11 +368,6 @@
     "mtime": 1777131569.7923298,
     "ast_hash": "4d8360e6000fde0c58ac3e2fbc50ba95",
     "semantic_hash": "4d8360e6000fde0c58ac3e2fbc50ba95"
-  },
-  "config/initializers/ruby_llm.rb": {
-    "mtime": 1777133440.645459,
-    "ast_hash": "c2618b49ba6903c139a2221cfecda61e",
-    "semantic_hash": "c2618b49ba6903c139a2221cfecda61e"
   },
   "config/puma.rb": {
     "mtime": 1781426413.6121144,
@@ -510,8 +505,8 @@
     "semantic_hash": "d94bb7295c7c93c7e44c25f3db528cb5"
   },
   "test/application_system_test_case.rb": {
-    "mtime": 1797542612.905699,
-    "ast_hash": "133be33a02818b661e6ed4e2cf89a08e",
+    "mtime": 1797678946.454653,
+    "ast_hash": "be26868c57df9d47c545c3e11cf804d6",
     "semantic_hash": ""
   },
   "test/controllers/articles_controller_test.rb": {
@@ -550,8 +545,8 @@
     "semantic_hash": "bc3314279e28bfeff7b287179d000b5a"
   },
   "test/system/articles_test.rb": {
-    "mtime": 1797542627.2446387,
-    "ast_hash": "d5b27fd330b45f9128ea44a8a62f7134",
+    "mtime": 1797678946.454653,
+    "ast_hash": "d043c586d0aec338aadb2b7e1fdcb8ce",
     "semantic_hash": ""
   },
   "test/system/feeds_test.rb": {
@@ -580,8 +575,8 @@
     "semantic_hash": ""
   },
   "config/initializers/semantic_logger.rb": {
-    "mtime": 1781427598.6031485,
-    "ast_hash": "29615e9232c4e66a0f1b8e42c04f853a",
+    "mtime": 1797678529.7403777,
+    "ast_hash": "c2f67987d63c79239bc85b6cea344ed2",
     "semantic_hash": ""
   },
   "db/migrate/20260613182327_add_fetch_interval_to_feeds.rb": {
@@ -605,8 +600,8 @@
     "semantic_hash": ""
   },
   "test/controllers/users_controller_test.rb": {
-    "mtime": 1797544311.1235433,
-    "ast_hash": "2cd5e35d3272d01fef51359fbd21dbb3",
+    "mtime": 1797678751.1834612,
+    "ast_hash": "593dd0ae81a38e48d726685e92328170",
     "semantic_hash": ""
   },
   "app/assets/javascripts/users.js": {
@@ -690,8 +685,8 @@
     "semantic_hash": ""
   },
   "test/system/profile_test.rb": {
-    "mtime": 1797542706.7733035,
-    "ast_hash": "72e3075fa0f5626ff4bf36d05393cfcb",
+    "mtime": 1797678946.4556532,
+    "ast_hash": "fe87b0f26295bc0285a5a198756e6003",
     "semantic_hash": ""
   },
   "app/models/article_page.rb": {
@@ -707,6 +702,11 @@
   "test/services/refresh_feed_service_test.rb": {
     "mtime": 1797544311.1235433,
     "ast_hash": "fc5f791e761787524d01c9ec6466b13b",
+    "semantic_hash": ""
+  },
+  "config/initializers/ruby_llm_monitoring.rb": {
+    "mtime": 1797678899.6598468,
+    "ast_hash": "b523c00330c49e46eafd06d8caa9a2fa",
     "semantic_hash": ""
   }
 }

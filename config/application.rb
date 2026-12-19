@@ -11,6 +11,12 @@ module SimpleRss
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.0
 
+    config.rails_semantic_logger.appenders do |appenders|
+      appenders.add(file_name: config.paths["log"].first, formatter: :json)
+      appenders.add_server(io: $stdout, formatter: :color)
+      appenders.add_console(io: $stderr, formatter: :color)
+    end
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

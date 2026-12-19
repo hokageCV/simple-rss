@@ -8,13 +8,12 @@ class SummarizeArticle
   end
 
   def call
-    response = RubyLLM::Instrumentation.with(user_id: @article.user_id) do
-      @user_context
-        .chat(model: @model, provider: @provider.to_sym)
-        .with_instructions(@instructions)
-        .with_temperature(0.4)
-        .ask(@article.content)
-    end
+    response = @user_context
+      .chat(model: @model, provider: @provider.to_sym)
+      .with_owner(@article.user)
+      .with_instructions(@instructions)
+      .with_temperature(0.4)
+      .ask(@article.content)
 
     @article.summary = Kramdown::Document.new(response.content).to_html
     @article.save

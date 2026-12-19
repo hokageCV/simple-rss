@@ -79,7 +79,7 @@ class UsersController < ApplicationController
     provider = params[:provider].to_s
     models = RubyLLM.models.by_provider(provider).chat_models
       .sort_by { |m| m.created_at ? -m.created_at.to_i : 0 }
-      .map { |m| { id: m.id, name: m.display_name || m.name || m.id } }
+      .map { |m| { id: m.id, name: m.name || m.id } }
     render json: models
   end
 

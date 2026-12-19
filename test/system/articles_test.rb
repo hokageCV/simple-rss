@@ -143,12 +143,7 @@ class ArticlesTest < ApplicationSystemTestCase
     @user.update!(provider: "openai", model: "gpt-4o-mini", api_key: "system-test-key")
     @article.update!(content: "<p>Article to summarize</p>", status: "read")
     summary = "A short summary from the mocked provider."
-    request = stub_request(:post, "https://api.openai.com/v1/chat/completions")
-      .with(headers: { "Authorization" => "Bearer system-test-key" })
-      .to_return(
-        headers: { "Content-Type" => "application/json" },
-        body: { model: "gpt-4o-mini", choices: [ { message: { role: "assistant", content: summary } } ] }.to_json
-      )
+    request = stub_openai_response(model: @user.model, api_key: "system-test-key", content: summary)
 
     visit article_path(@article)
     wait_for_controller("handle-summary")
@@ -159,6 +154,12 @@ class ArticlesTest < ApplicationSystemTestCase
     assert_button "Read Aloud"
     assert_requested request, times: 1
     assert_includes @article.reload.summary, summary
+
+    event = RubyLLM::Monitoring::Event.find_by!(name: "chat.ruby_llm", provider: "openai", model: @user.model)
+    assert_equal @user.id, event.payload.dig("metadata", "user_id")
+    assert_equal 20, event.input_tokens
+    assert_equal 10, event.output_tokens
+    assert_operator event.cost, :>, 0
   ensure
     ENV["SUMMARIZE_INSTRUCTIONS"] = previous_instructions
   end

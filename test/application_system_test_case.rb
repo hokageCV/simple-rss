@@ -33,6 +33,19 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
       assert_text "Recent Articles"
     end
 
+    def stub_openai_response(model:, api_key:, content:)
+      body = {
+        model: model,
+        status: "completed",
+        output: [ { type: "message", role: "assistant", content: [ { type: "output_text", text: content } ] } ],
+        usage: { input_tokens: 20, output_tokens: 10 }
+      }
+
+      stub_request(:post, "https://api.openai.com/v1/responses")
+        .with(headers: { "Authorization" => "Bearer #{api_key}" }, body: hash_including("model" => model))
+        .to_return(headers: { "Content-Type" => "application/json" }, body: body.to_json)
+    end
+
     def stub_feed(url, title: "Example feed", article: "Example article")
       link = "#{URI(url).origin}/posts/#{article.parameterize}"
       rss = <<~XML

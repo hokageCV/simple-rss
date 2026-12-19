@@ -10,6 +10,15 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     @feed.update!(fetch_interval: 7, last_refreshed_at: 1.hour.ago)
   end
 
+  test "lists the provider's chat models with names" do
+    get models_for_provider_users_url, params: { provider: "openai" }
+
+    assert_response :success
+    model = response.parsed_body.find { |entry| entry["id"] == "gpt-6.2-sol" }
+    assert model, "Expected GPT-6.2 Sol in the OpenAI catalog"
+    assert_predicate model.fetch("name"), :present?
+  end
+
   test "refresh feeds defaults to default and substack feeds" do
     substack_feed = @user.feeds.create!(name: "Substack", url: "sub.example.com", generator: "substack")
     youtube_feed = @user.feeds.create!(name: "YouTube", url: "yt.example.com", generator: "youtube")

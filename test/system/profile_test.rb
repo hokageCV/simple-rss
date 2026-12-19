@@ -3,7 +3,7 @@ require "tmpdir"
 
 class ProfileTest < ApplicationSystemTestCase
   FEED_URL = "https://cassidoo.co/rss.xml"
-  OPENAI_MODEL = "gpt-4o-mini"
+  OPENAI_MODEL = "gpt-6.2-sol"
   OPENAI_KEY = "sk-system-test"
 
   setup do
@@ -14,12 +14,7 @@ class ProfileTest < ApplicationSystemTestCase
   end
 
   test "tests an AI key, saves the configuration, and removes it" do
-    completion = stub_request(:post, "https://api.openai.com/v1/chat/completions")
-      .with(headers: { "Authorization" => "Bearer #{OPENAI_KEY}" }, body: hash_including("model" => OPENAI_MODEL))
-      .to_return(
-        headers: { "Content-Type" => "application/json" },
-        body: { model: OPENAI_MODEL, choices: [ { message: { role: "assistant", content: "ok" } } ] }.to_json
-      )
+    completion = stub_openai_response(model: OPENAI_MODEL, api_key: OPENAI_KEY, content: "ok")
 
     assert_text "No AI configuration saved"
     within "#api-key-form" do
