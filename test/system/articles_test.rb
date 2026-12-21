@@ -140,10 +140,11 @@ class ArticlesTest < ApplicationSystemTestCase
   test "summarizing an article replaces the button with the saved summary" do
     previous_instructions = ENV["SUMMARIZE_INSTRUCTIONS"]
     ENV["SUMMARIZE_INSTRUCTIONS"] = "Summarize the article."
-    @user.update!(provider: "openai", model: "gpt-4o-mini", api_key: "system-test-key")
+    @user.update!(provider: "openai", model: "gpt-6-luna", api_key: "system-test-key")
     @article.update!(content: "<p>Article to summarize</p>", status: "read")
     summary = "A short summary from the mocked provider."
     request = stub_openai_response(model: @user.model, api_key: "system-test-key", content: summary)
+      .with { |request| !JSON.parse(request.body).key?("temperature") }
 
     visit article_path(@article)
     wait_for_controller("handle-summary")

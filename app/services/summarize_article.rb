@@ -8,12 +8,14 @@ class SummarizeArticle
   end
 
   def call
-    response = @user_context
+    chat = @user_context
       .chat(model: @model, provider: @provider.to_sym)
       .with_owner(@article.user)
       .with_instructions(@instructions)
-      .with_temperature(0.4)
-      .ask(@article.content)
+
+    # OpenAI reasoning models can reject temperature at their default reasoning effort.
+    chat.with_temperature(0.4) unless @provider == "openai" && chat.model.capabilities.include?("reasoning")
+    response = chat.ask(@article.content)
 
     @article.summary = Kramdown::Document.new(response.content).to_html
     @article.save

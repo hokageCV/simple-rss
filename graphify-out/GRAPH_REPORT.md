@@ -1,7 +1,7 @@
 # Graph Report - simple-rss  (2026-12-22)
 
 ## Corpus Check
-- 142 files · ~16,821 words
+- 142 files · ~16,846 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `27d86e58`
+- Built from commit: `1f2d9f21`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
