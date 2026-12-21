@@ -164,6 +164,26 @@ class ArticlesTest < ApplicationSystemTestCase
     ENV["SUMMARIZE_INSTRUCTIONS"] = previous_instructions
   end
 
+  test "summarizing an article reports a rejected API key" do
+    previous_instructions = ENV["SUMMARIZE_INSTRUCTIONS"]
+    ENV["SUMMARIZE_INSTRUCTIONS"] = "Summarize the article."
+    @user.update!(provider: "openai", model: "gpt-4o-mini", api_key: "rejected-test-key")
+    @article.update!(content: "<p>Article to summarize</p>", status: "read")
+    stub_request(:post, "https://api.openai.com/v1/responses")
+      .with(headers: { "Authorization" => "Bearer rejected-test-key" })
+      .to_return(status: 401, headers: { "Content-Type" => "application/json" },
+        body: { error: { message: "Incorrect API key provided", code: "invalid_api_key" } }.to_json)
+
+    visit article_path(@article)
+    wait_for_controller("handle-summary")
+    click_button "Summarize btn"
+
+    assert_selector "#alert", exact_text: "Invalid API Key."
+    assert_empty @article.reload.summary
+  ensure
+    ENV["SUMMARIZE_INSTRUCTIONS"] = previous_instructions
+  end
+
   test "reading a summary aloud supports pause and resume" do
     @article.update!(content: "<p>Full story</p>", summary: "<p>Summary for speech</p>", status: "read")
     visit article_path(@article)

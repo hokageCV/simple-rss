@@ -29,7 +29,7 @@ class SummarizeArticle
 
   def handle_gem_error(error)
     case error
-    when RubyLLM::AuthenticationError
+    when RubyLLM::UnauthorizedError
       raise "Invalid API Key."
     when RubyLLM::RateLimitError
       raise "Rate limit exceeded."

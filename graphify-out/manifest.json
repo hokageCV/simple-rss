@@ -270,8 +270,8 @@
     "semantic_hash": ""
   },
   "app/services/summarize_article.rb": {
-    "mtime": 1797678899.6608467,
-    "ast_hash": "bc0bf46f39de8643b0032944afa99507",
+    "mtime": 1797883064.7469513,
+    "ast_hash": "9ddfb72007363767282844f1176b6e9b",
     "semantic_hash": ""
   },
   "app/services/test_api_key_service.rb": {
@@ -545,8 +545,8 @@
     "semantic_hash": "bc3314279e28bfeff7b287179d000b5a"
   },
   "test/system/articles_test.rb": {
-    "mtime": 1797678946.454653,
-    "ast_hash": "d043c586d0aec338aadb2b7e1fdcb8ce",
+    "mtime": 1797883043.3140726,
+    "ast_hash": "3c4fa87263e8b44d5f84e7c2974f9cc4",
     "semantic_hash": ""
   },
   "test/system/feeds_test.rb": {
