@@ -4,7 +4,7 @@
   <button type="button" class="navigation-control"
     aria-controls="mobile-navigation" aria-expanded="false" aria-haspopup="dialog"
     data-sidebar-target="openButton" data-action="sidebar#openDrawer">
-    <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg aria-hidden="true" class="h-5 w-5 text-sidebarBg-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
     </svg>
     Menu
@@ -16,7 +16,7 @@
 <aside class="sticky top-0 hidden h-dvh w-52 shrink-0 flex-col overflow-y-auto border-r border-white/10 bg-baseBg-8 p-2 data-[collapsed=true]:w-16 md:flex"
   data-sidebar-target="desktop" data-collapsed="<%= collapsed %>">
   <div class="flex items-center justify-between gap-1 px-1 pb-3 pt-2">
-    <span class="pl-2 font-bold text-text-1 [[data-collapsed=true]_&]:sr-only">Simple RSS</span>
+    <span class="pl-2 font-bold text-text-1 [[data-collapsed=true]_&]:sr-only">Simple <span class="text-sidebarBg-4">RSS</span></span>
     <button type="button" class="navigation-control justify-center !px-2" aria-label="Collapse sidebar" title="Collapse sidebar"
       aria-pressed="<%= collapsed %>"
       data-sidebar-target="collapseButton" data-action="sidebar#toggleDesktop">
