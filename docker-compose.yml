@@ -8,6 +8,11 @@ services:
       POSTGRES_DB: simple_rss_development
     ports:
       - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "simple_rss_development"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
     volumes:
       - simple_rss_dev_data:/var/lib/postgresql/data
 

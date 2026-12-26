@@ -1,16 +1,16 @@
 # Graph Report - simple-rss  (2026-12-26)
 
 ## Corpus Check
-- 152 files · ~21,763 words
+- 153 files · ~21,833 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 648 nodes · 869 edges · 112 communities (53 shown, 59 thin omitted)
+- 649 nodes · 869 edges · 113 communities (54 shown, 59 thin omitted)
 - Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 111 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3e82a963`
+- Built from commit: `4b6029f3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -119,7 +119,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (112 total, 59 thin omitted)
+## Communities (113 total, 59 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.60
@@ -200,7 +200,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `User` connect `Community 2` to `Community 104`, `Community 11`, `Community 86`, `Community 6`?**
   _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **Why does `Error` connect `Community 11` to `Community 2`, `Community 3`, `Community 104`, `Community 116`, `Community 86`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Why does `ce` connect `Community 15` to `Community 63`?**
   _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Are the 28 inferred relationships involving `User` (e.g. with `.set_current_user()` and `.matches?()`) actually correct?**

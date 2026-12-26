@@ -64,8 +64,13 @@ Workflow to reset demo data: `rails db:clean && rails db:seed`
 ### Running the pieces separately
 
 - PostgreSQL only: `docker compose up -d`
-- Rails server only: `rails server`
+- Rails without the Tailwind watcher: `rails server` (or `bin/rails s`)
 - Rails + Tailwind via Procfile: `foreman start -f Procfile.dev`
+
+All development server commands reuse PostgreSQL on `localhost:5432` or start
+`dev-postgres` with Docker Compose and wait for it to accept connections.
+Stopping Rails leaves PostgreSQL running. Configuring a different host or
+port in `DATABASE_URL` skips automatic startup.
 
 ## Testing
 

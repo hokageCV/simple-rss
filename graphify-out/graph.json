@@ -3694,6 +3694,16 @@
       "norm_label": "content_security_policy.rb"
     },
     {
+      "label": "development_postgres.rb",
+      "file_type": "code",
+      "source_file": "config/initializers/development_postgres.rb",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "initializers_development_postgres",
+      "community": 1,
+      "norm_label": "development_postgres.rb"
+    },
+    {
       "label": "filter_parameter_logging.rb",
       "file_type": "code",
       "source_file": "config/initializers/filter_parameter_logging.rb",
@@ -9043,9 +9053,9 @@
       "source_file": "app/javascript/controllers/password_visibility_controller.js",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "controllers_password_visibility_controller",
-      "target": "controllers_password_visibility_controller_clear",
-      "confidence_score": 1.0
+      "target": "controllers_password_visibility_controller_clear"
     },
     {
       "relation": "contains",
@@ -9053,9 +9063,9 @@
       "source_file": "app/javascript/controllers/password_visibility_controller.js",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "controllers_password_visibility_controller",
-      "target": "controllers_password_visibility_controller_connect",
-      "confidence_score": 1.0
+      "target": "controllers_password_visibility_controller_connect"
     },
     {
       "relation": "contains",
@@ -9063,9 +9073,9 @@
       "source_file": "app/javascript/controllers/password_visibility_controller.js",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "controllers_password_visibility_controller",
-      "target": "controllers_password_visibility_controller_setvisible",
-      "confidence_score": 1.0
+      "target": "controllers_password_visibility_controller_setvisible"
     },
     {
       "relation": "contains",
@@ -9073,9 +9083,9 @@
       "source_file": "app/javascript/controllers/password_visibility_controller.js",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "controllers_password_visibility_controller",
-      "target": "controllers_password_visibility_controller_toggle",
-      "confidence_score": 1.0
+      "target": "controllers_password_visibility_controller_toggle"
     },
     {
       "relation": "calls",
@@ -9084,9 +9094,9 @@
       "source_file": "app/javascript/controllers/password_visibility_controller.js",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "controllers_password_visibility_controller_toggle",
-      "target": "controllers_password_visibility_controller_setvisible",
-      "confidence_score": 1.0
+      "target": "controllers_password_visibility_controller_setvisible"
     },
     {
       "relation": "calls",
@@ -9095,9 +9105,9 @@
       "source_file": "app/javascript/controllers/password_visibility_controller.js",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "controllers_password_visibility_controller_clear",
-      "target": "controllers_password_visibility_controller_setvisible",
-      "confidence_score": 1.0
+      "target": "controllers_password_visibility_controller_setvisible"
     },
     {
       "relation": "contains",
@@ -15535,5 +15545,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "3e82a96321de534006b41d6e11771741c1245702"
+  "built_at_commit": "4b6029f36898aaed917f846894bc9063c3c09607"
 }
