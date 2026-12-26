@@ -708,5 +708,30 @@
     "mtime": 1797678899.6598468,
     "ast_hash": "b523c00330c49e46eafd06d8caa9a2fa",
     "semantic_hash": ""
+  },
+  "bin/benchmark": {
+    "mtime": 1798264201.9496217,
+    "ast_hash": "f56373f3e1890a2a165d8de469d9ed4a",
+    "semantic_hash": ""
+  },
+  "script/benchmark/boot.rb": {
+    "mtime": 1798263784.7340262,
+    "ast_hash": "ebe754bf400721903b812ecd62c2ab6b",
+    "semantic_hash": ""
+  },
+  "script/benchmark/load.py": {
+    "mtime": 1798264201.9496217,
+    "ast_hash": "c2f6067ef96f199e0f17b8e5a5ab430b",
+    "semantic_hash": ""
+  },
+  "script/benchmark/seed.rb": {
+    "mtime": 1798263670.7475097,
+    "ast_hash": "2cd0cb9c74f3d51d5f1eaf6fba0eb1cc",
+    "semantic_hash": ""
+  },
+  "script/benchmark/profiler.rb": {
+    "mtime": 1798264201.9496217,
+    "ast_hash": "970281efb9dc9b0a170dead87255ae48",
+    "semantic_hash": ""
   }
 }

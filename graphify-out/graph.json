@@ -200,7 +200,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "application_cable_connection",
-      "community": 1,
+      "community": 99,
       "norm_label": "connection.rb"
     },
     {
@@ -210,7 +210,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "application_cable_connection_connection",
-      "community": 1,
+      "community": 99,
       "norm_label": "connection"
     },
     {
@@ -220,7 +220,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "application_cable_connection_connection_connect",
-      "community": 1,
+      "community": 99,
       "norm_label": ".connect()"
     },
     {
@@ -230,7 +230,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "application_cable_connection_connection_set_current_user",
-      "community": 1,
+      "community": 99,
       "norm_label": ".set_current_user()"
     },
     {
@@ -350,7 +350,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "controllers_articles_controller_articlescontroller_check_read_status",
-      "community": 2,
+      "community": 1,
       "norm_label": ".check_read_status()"
     },
     {
@@ -540,7 +540,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "controllers_feeds_controller_feedscontroller_index",
-      "community": 1,
+      "community": 86,
       "norm_label": ".index()"
     },
     {
@@ -760,7 +760,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "controllers_folders_controller_folderscontroller_refresh_feed",
-      "community": 6,
+      "community": 112,
       "norm_label": ".refresh_feed()"
     },
     {
@@ -850,7 +850,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "controllers_home_controller_homecontroller_update_feeds",
-      "community": 10,
+      "community": 103,
       "norm_label": ".update_feeds()"
     },
     {
@@ -940,7 +940,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "controllers_registrations_controller",
-      "community": 3,
+      "community": 118,
       "norm_label": "registrations_controller.rb"
     },
     {
@@ -950,7 +950,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "controllers_registrations_controller_registrationscontroller",
-      "community": 3,
+      "community": 118,
       "norm_label": "registrationscontroller"
     },
     {
@@ -960,7 +960,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "controllers_registrations_controller_registrationscontroller_new",
-      "community": 3,
+      "community": 118,
       "norm_label": ".new()"
     },
     {
@@ -970,7 +970,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "controllers_registrations_controller_registrationscontroller_create",
-      "community": 3,
+      "community": 118,
       "norm_label": ".create()"
     },
     {
@@ -980,7 +980,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "controllers_registrations_controller_registrationscontroller_safe_params",
-      "community": 3,
+      "community": 118,
       "norm_label": ".safe_params()"
     },
     {
@@ -1110,7 +1110,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "controllers_users_controller_userscontroller_import_via_opml",
-      "community": 99,
+      "community": 112,
       "norm_label": ".import_via_opml()"
     },
     {
@@ -1180,7 +1180,7 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "controllers_users_controller_userscontroller_refresh_feeds",
-      "community": 10,
+      "community": 112,
       "norm_label": ".refresh_feeds()"
     },
     {
@@ -1200,7 +1200,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "controllers_users_controller_userscontroller_set_flash_message",
-      "community": 99,
+      "community": 112,
       "norm_label": ".set_flash_message()"
     },
     {
@@ -1260,7 +1260,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "helpers_articles_helper_render_summary",
-      "community": 2,
+      "community": 8,
       "norm_label": "render_summary()"
     },
     {
@@ -2020,7 +2020,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_application_job",
-      "community": 106,
+      "community": 121,
       "norm_label": "application_job.rb"
     },
     {
@@ -2030,7 +2030,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_application_job_applicationjob",
-      "community": 106,
+      "community": 121,
       "norm_label": "applicationjob"
     },
     {
@@ -2040,7 +2040,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "jobs_application_job_applicationjob_with_semantic_logging",
-      "community": 106,
+      "community": 121,
       "norm_label": ".with_semantic_logging()"
     },
     {
@@ -2260,7 +2260,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "models_current",
-      "community": 86,
+      "community": 65,
       "norm_label": "current.rb"
     },
     {
@@ -2270,7 +2270,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "models_current_current",
-      "community": 86,
+      "community": 65,
       "norm_label": "current"
     },
     {
@@ -2480,7 +2480,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_feed_manager",
-      "community": 99,
+      "community": 112,
       "norm_label": "feed_manager.rb"
     },
     {
@@ -2490,7 +2490,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager",
-      "community": 99,
+      "community": 112,
       "norm_label": "feedmanager"
     },
     {
@@ -2500,7 +2500,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager_fetch_feeds",
-      "community": 99,
+      "community": 112,
       "norm_label": ".fetch_feeds()"
     },
     {
@@ -2510,7 +2510,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager_fetch_and_save_feeds",
-      "community": 10,
+      "community": 112,
       "norm_label": ".fetch_and_save_feeds()"
     },
     {
@@ -2520,7 +2520,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager_feed_host",
-      "community": 99,
+      "community": 112,
       "norm_label": ".feed_host()"
     },
     {
@@ -2530,7 +2530,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager_insert_new_feeds",
-      "community": 99,
+      "community": 65,
       "norm_label": ".insert_new_feeds()"
     },
     {
@@ -2540,7 +2540,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager_save_feed_articles",
-      "community": 99,
+      "community": 112,
       "norm_label": ".save_feed_articles()"
     },
     {
@@ -2550,7 +2550,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_fetch_feed_service",
-      "community": 2,
+      "community": 116,
       "norm_label": "fetch_feed_service.rb"
     },
     {
@@ -2560,7 +2560,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_fetch_feed_service_fetchfeedservice",
-      "community": 2,
+      "community": 116,
       "norm_label": "fetchfeedservice"
     },
     {
@@ -2570,7 +2570,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "services_fetch_feed_service_fetchfeedservice_initialize",
-      "community": 2,
+      "community": 116,
       "norm_label": ".initialize()"
     },
     {
@@ -2580,7 +2580,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "services_fetch_feed_service_fetchfeedservice_call",
-      "community": 2,
+      "community": 116,
       "norm_label": ".call()"
     },
     {
@@ -2590,7 +2590,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "services_fetch_feed_service_fetchfeedservice_format_feed",
-      "community": 2,
+      "community": 116,
       "norm_label": ".format_feed()"
     },
     {
@@ -2600,7 +2600,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "services_fetch_feed_service_fetchfeedservice_fetch_feed",
-      "community": 2,
+      "community": 116,
       "norm_label": ".fetch_feed()"
     },
     {
@@ -2610,7 +2610,7 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "services_fetch_feed_service_fetchfeedservice_conditional_headers",
-      "community": 2,
+      "community": 116,
       "norm_label": ".conditional_headers()"
     },
     {
@@ -2620,7 +2620,7 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "services_fetch_feed_service_fetchfeedservice_parse_feed",
-      "community": 2,
+      "community": 116,
       "norm_label": ".parse_feed()"
     },
     {
@@ -2630,7 +2630,7 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "services_fetch_feed_service_fetchfeedservice_article_image_url",
-      "community": 2,
+      "community": 116,
       "norm_label": ".article_image_url()"
     },
     {
@@ -2640,7 +2640,7 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "services_fetch_feed_service_fetchfeedservice_not_modified_result",
-      "community": 2,
+      "community": 116,
       "norm_label": ".not_modified_result()"
     },
     {
@@ -2650,7 +2650,7 @@
       "source_location": "L117",
       "_origin": "ast",
       "id": "services_fetch_feed_service_fetchfeedservice_failure_result",
-      "community": 2,
+      "community": 116,
       "norm_label": ".failure_result()"
     },
     {
@@ -2860,7 +2860,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "raindrop_error",
-      "community": 105,
+      "community": 119,
       "norm_label": "error.rb"
     },
     {
@@ -2870,7 +2870,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "raindrop_error_error",
-      "community": 10,
+      "community": 112,
       "norm_label": "error"
     },
     {
@@ -2880,7 +2880,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "raindrop_error_unauthorized",
-      "community": 105,
+      "community": 119,
       "norm_label": "unauthorized"
     },
     {
@@ -2890,7 +2890,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "raindrop_error_ratelimited",
-      "community": 105,
+      "community": 119,
       "norm_label": "ratelimited"
     },
     {
@@ -2900,7 +2900,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "raindrop_error_apierror",
-      "community": 105,
+      "community": 119,
       "norm_label": "apierror"
     },
     {
@@ -2910,7 +2910,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "raindrop_error_tokenrefreshed",
-      "community": 105,
+      "community": 119,
       "norm_label": "tokenrefreshed"
     },
     {
@@ -2980,7 +2980,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_refresh_feed_service",
-      "community": 10,
+      "community": 117,
       "norm_label": "refresh_feed_service.rb"
     },
     {
@@ -2990,7 +2990,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_refresh_feed_service_refreshfeedservice",
-      "community": 10,
+      "community": 117,
       "norm_label": "refreshfeedservice"
     },
     {
@@ -3000,7 +3000,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "services_refresh_feed_service_refreshfeedservice_initialize",
-      "community": 10,
+      "community": 117,
       "norm_label": ".initialize()"
     },
     {
@@ -3010,7 +3010,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "services_refresh_feed_service_refreshfeedservice_call",
-      "community": 10,
+      "community": 117,
       "norm_label": ".call()"
     },
     {
@@ -3020,7 +3020,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "services_refresh_feed_service_refreshfeedservice_fetch",
-      "community": 10,
+      "community": 117,
       "norm_label": ".fetch()"
     },
     {
@@ -3030,7 +3030,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "services_refresh_feed_service_refreshfeedservice_save",
-      "community": 10,
+      "community": 117,
       "norm_label": ".save()"
     },
     {
@@ -3140,7 +3140,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_summarize_article",
-      "community": 112,
+      "community": 2,
       "norm_label": "summarize_article.rb"
     },
     {
@@ -3150,7 +3150,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle",
-      "community": 112,
+      "community": 2,
       "norm_label": "summarizearticle"
     },
     {
@@ -3170,7 +3170,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle_call",
-      "community": 112,
+      "community": 2,
       "norm_label": ".call()"
     },
     {
@@ -3180,7 +3180,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle_summarize_instructions",
-      "community": 112,
+      "community": 2,
       "norm_label": ".summarize_instructions()"
     },
     {
@@ -3190,7 +3190,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle_handle_gem_error",
-      "community": 112,
+      "community": 2,
       "norm_label": ".handle_gem_error()"
     },
     {
@@ -3420,7 +3420,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "initializers_ruby_llm_monitoring",
-      "community": 116,
+      "community": 117,
       "norm_label": "ruby_llm_monitoring.rb"
     },
     {
@@ -3430,7 +3430,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "initializers_ruby_llm_monitoring_call",
-      "community": 116,
+      "community": 117,
       "norm_label": "call()"
     },
     {
@@ -3440,7 +3440,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "initializers_ruby_llm_monitoring_set_cost",
-      "community": 116,
+      "community": 117,
       "norm_label": "set_cost()"
     },
     {
@@ -4244,6 +4244,146 @@
       "norm_label": ".matches?()"
     },
     {
+      "label": "boot.rb",
+      "file_type": "code",
+      "source_file": "script/benchmark/boot.rb",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "benchmark_boot",
+      "community": 105,
+      "norm_label": "boot.rb"
+    },
+    {
+      "label": "load.py",
+      "file_type": "code",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "benchmark_load",
+      "community": 10,
+      "norm_label": "load.py"
+    },
+    {
+      "label": "request()",
+      "file_type": "code",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L19",
+      "_origin": "ast",
+      "id": "benchmark_load_request",
+      "community": 10,
+      "norm_label": "request()"
+    },
+    {
+      "label": "page_error()",
+      "file_type": "code",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L31",
+      "_origin": "ast",
+      "id": "benchmark_load_page_error",
+      "community": 10,
+      "norm_label": "page_error()"
+    },
+    {
+      "label": "get_session()",
+      "file_type": "code",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L43",
+      "_origin": "ast",
+      "id": "benchmark_load_get_session",
+      "community": 10,
+      "norm_label": "get_session()"
+    },
+    {
+      "label": "run_stage()",
+      "file_type": "code",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L76",
+      "_origin": "ast",
+      "id": "benchmark_load_run_stage",
+      "community": 10,
+      "norm_label": "run_stage()"
+    },
+    {
+      "label": "snapshot()",
+      "file_type": "code",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L117",
+      "_origin": "ast",
+      "id": "benchmark_load_snapshot",
+      "community": 10,
+      "norm_label": "snapshot()"
+    },
+    {
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L128",
+      "_origin": "ast",
+      "id": "benchmark_load_main",
+      "community": 10,
+      "norm_label": "main()"
+    },
+    {
+      "label": "Closed-loop HTTP client for bin/benchmark. Uses only the Python standard library",
+      "file_type": "rationale",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "benchmark_load_rationale_1",
+      "community": 10,
+      "norm_label": "closed-loop http client for bin/benchmark. uses only the python standard library"
+    },
+    {
+      "label": "profiler.rb",
+      "file_type": "code",
+      "source_file": "script/benchmark/profiler.rb",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "benchmark_profiler",
+      "community": 120,
+      "norm_label": "profiler.rb"
+    },
+    {
+      "label": "BenchmarkProfiler",
+      "file_type": "code",
+      "source_file": "script/benchmark/profiler.rb",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "benchmark_profiler_benchmarkprofiler",
+      "community": 120,
+      "norm_label": "benchmarkprofiler"
+    },
+    {
+      "label": ".initialize()",
+      "file_type": "code",
+      "source_file": "script/benchmark/profiler.rb",
+      "source_location": "L2",
+      "_origin": "ast",
+      "id": "benchmark_profiler_benchmarkprofiler_initialize",
+      "community": 120,
+      "norm_label": ".initialize()"
+    },
+    {
+      "label": ".call()",
+      "file_type": "code",
+      "source_file": "script/benchmark/profiler.rb",
+      "source_location": "L17",
+      "_origin": "ast",
+      "id": "benchmark_profiler_benchmarkprofiler_call",
+      "community": 120,
+      "norm_label": ".call()"
+    },
+    {
+      "label": "seed.rb",
+      "file_type": "code",
+      "source_file": "script/benchmark/seed.rb",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "benchmark_seed",
+      "community": 106,
+      "norm_label": "seed.rb"
+    },
+    {
       "label": "application_system_test_case.rb",
       "file_type": "code",
       "source_file": "test/application_system_test_case.rb",
@@ -4590,7 +4730,7 @@
       "source_location": "L138",
       "_origin": "ast",
       "id": "tom_select_tom_select_le",
-      "community": 63,
+      "community": 15,
       "norm_label": "le()"
     },
     {
@@ -4610,7 +4750,7 @@
       "source_location": "L164",
       "_origin": "ast",
       "id": "tom_select_tom_select_ce_constructor",
-      "community": 63,
+      "community": 15,
       "norm_label": ".constructor()"
     },
     {
@@ -4640,7 +4780,7 @@
       "source_location": "L190",
       "_origin": "ast",
       "id": "tom_select_tom_select_ce_setuptemplates",
-      "community": 63,
+      "community": 15,
       "norm_label": ".setuptemplates()"
     },
     {
@@ -4650,7 +4790,7 @@
       "source_location": "L192",
       "_origin": "ast",
       "id": "tom_select_tom_select_ce_setupcallbacks",
-      "community": 63,
+      "community": 15,
       "norm_label": ".setupcallbacks()"
     },
     {
@@ -5480,7 +5620,7 @@
       "source_location": "L359",
       "_origin": "ast",
       "id": "tom_select_tom_select_ce_destroy",
-      "community": 63,
+      "community": 15,
       "norm_label": ".destroy()"
     },
     {
@@ -10500,6 +10640,172 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "benchmark_load",
+      "target": "benchmark_load_get_session"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L116",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "benchmark_load",
+      "target": "benchmark_load_main"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "benchmark_load",
+      "target": "benchmark_load_page_error"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "benchmark_load",
+      "target": "benchmark_load_request"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "benchmark_load",
+      "target": "benchmark_load_run_stage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L117",
+      "weight": 1.0,
+      "source": "benchmark_load",
+      "target": "benchmark_load_snapshot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "benchmark_load_rationale_1",
+      "target": "benchmark_load"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "benchmark_load_get_session",
+      "target": "benchmark_load_request"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L120",
+      "weight": 1.0,
+      "source": "benchmark_load_snapshot",
+      "target": "benchmark_load_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "benchmark_load_get_session",
+      "target": "benchmark_load_page_error"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L128",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "benchmark_load_main",
+      "target": "benchmark_load_get_session"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "benchmark_load_main",
+      "target": "benchmark_load_run_stage"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/load.py",
+      "source_location": "L156",
+      "weight": 1.0,
+      "source": "benchmark_load_main",
+      "target": "benchmark_load_snapshot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/profiler.rb",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "benchmark_profiler",
+      "target": "benchmark_profiler_benchmarkprofiler",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/profiler.rb",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "benchmark_profiler_benchmarkprofiler",
+      "target": "benchmark_profiler_benchmarkprofiler_call",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "script/benchmark/profiler.rb",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "benchmark_profiler_benchmarkprofiler",
+      "target": "benchmark_profiler_benchmarkprofiler_initialize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "test/application_system_test_case.rb",
       "source_location": "L3",
       "weight": 1.0,
@@ -13871,5 +14177,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "1f2d9f21ed167256905a3c2ef7af95f238d51f8d"
+  "built_at_commit": "dad8f7b52a28c26a1f4eee3ad9031e9c689b373b"
 }

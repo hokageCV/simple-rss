@@ -126,4 +126,9 @@ rails test
 
 The dev and test databases are isolated containers managed by separate compose files: `docker compose up -d` starts only the dev database, and `docker compose -f docker-compose.test.yml up -d` starts only the test database.
 
+## Benchmarking
+
+Run `./bin/benchmark` for a local production-mode baseline of the authenticated home page.
+See [benchmark setup and baseline results](docs/benchmark.md).
+
 [media]: https://res.cloudinary.com/dmtacem5p/image/upload/v1739462281/github/simple-rss.gif

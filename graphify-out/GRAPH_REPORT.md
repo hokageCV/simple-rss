@@ -1,16 +1,16 @@
-# Graph Report - simple-rss  (2026-12-22)
+# Graph Report - simple-rss  (2026-12-26)
 
 ## Corpus Check
-- 142 files · ~16,846 words
+- 147 files · ~18,393 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 590 nodes · 766 edges · 117 communities (47 shown, 70 thin omitted)
+- 604 nodes · 782 edges · 122 communities (48 shown, 74 thin omitted)
 - Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 86 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1f2d9f21`
+- Built from commit: `dad8f7b5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -84,8 +84,6 @@
 - [[_COMMUNITY_Community 102|Community 102]]
 - [[_COMMUNITY_Community 103|Community 103]]
 - [[_COMMUNITY_Community 104|Community 104]]
-- [[_COMMUNITY_Community 105|Community 105]]
-- [[_COMMUNITY_Community 106|Community 106]]
 - [[_COMMUNITY_Community 107|Community 107]]
 - [[_COMMUNITY_Community 108|Community 108]]
 - [[_COMMUNITY_Community 109|Community 109]]
@@ -96,6 +94,11 @@
 - [[_COMMUNITY_Community 114|Community 114]]
 - [[_COMMUNITY_Community 115|Community 115]]
 - [[_COMMUNITY_Community 116|Community 116]]
+- [[_COMMUNITY_Community 117|Community 117]]
+- [[_COMMUNITY_Community 118|Community 118]]
+- [[_COMMUNITY_Community 119|Community 119]]
+- [[_COMMUNITY_Community 120|Community 120]]
+- [[_COMMUNITY_Community 121|Community 121]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `ce` - 94 edges
@@ -124,19 +127,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (117 total, 70 thin omitted)
-
-### Community 1 - "Community 1"
-Cohesion: 0.16
-Nodes (3): Connection, AdminConstraint, User
-
-### Community 2 - "Community 2"
-Cohesion: 0.10
-Nodes (3): ArticlesController, render_summary(), FetchFeedService
+## Communities (122 total, 74 thin omitted)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.10
-Nodes (6): resume_session(), start_new_session_for(), terminate_session(), RegistrationsController, SessionsController, Session
+Cohesion: 0.13
+Nodes (5): resume_session(), start_new_session_for(), terminate_session(), SessionsController, Session
 
 ### Community 4 - "Community 4"
 Cohesion: 0.09
@@ -147,12 +142,16 @@ Cohesion: 0.27
 Nodes (10): connect(), destroyTomSelect(), destroyTomSelects(), disconnect(), fetchModels(), initTomSelect(), providerChanged(), setTesting() (+2 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.15
-Nodes (9): open_article_in_new_tab?(), render_content(), render_image(), render_youtube_actions(), render_youtube_content(), render_youtube_description(), render_youtube_hero(), Feed (+1 more)
+Cohesion: 0.14
+Nodes (10): open_article_in_new_tab?(), render_content(), render_image(), render_summary(), render_youtube_actions(), render_youtube_content(), render_youtube_description(), render_youtube_hero() (+2 more)
 
 ### Community 9 - "Community 9"
 Cohesion: 0.32
 Nodes (4): getContent(), startSpeech(), togglePlayPause(), updatePlayPauseButton()
+
+### Community 10 - "Community 10"
+Cohesion: 0.46
+Nodes (7): get_session(), main(), page_error(), Closed-loop HTTP client for bin/benchmark. Uses only the Python standard library, request(), run_stage(), snapshot()
 
 ### Community 18 - "Community 18"
 Cohesion: 0.50
@@ -163,32 +162,32 @@ Cohesion: 0.17
 Nodes (11): command, enabled, type, mcp, grepika, tilth, plugin, $schema (+3 more)
 
 ### Community 63 - "Community 63"
-Cohesion: 0.13
-Nodes (4): e(), le(), S, t
+Cohesion: 0.18
+Nodes (3): e(), S, t
 
-### Community 105 - "Community 105"
+### Community 119 - "Community 119"
 Cohesion: 0.40
 Nodes (4): ApiError, RateLimited, TokenRefreshed, Unauthorized
 
 ## Knowledge Gaps
 - **34 isolated node(s):** `$schema`, `type`, `enabled`, `command`, `type` (+29 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **70 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **74 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `Community 1` to `Community 0`, `Community 2`, `Community 6`, `Community 103`, `Community 108`, `Community 109`, `Community 112`, `Community 113`, `Community 115`, `Community 86`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
-- **Why does `Error` connect `Community 10` to `Community 2`, `Community 3`, `Community 99`, `Community 105`, `Community 106`, `Community 109`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `User` connect `Community 1` to `Community 0`, `Community 2`, `Community 99`, `Community 6`, `Community 103`, `Community 108`, `Community 109`, `Community 113`, `Community 115`, `Community 86`?**
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+- **Why does `Error` connect `Community 112` to `Community 2`, `Community 103`, `Community 109`, `Community 116`, `Community 117`, `Community 118`, `Community 119`, `Community 121`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Why does `ce` connect `Community 15` to `Community 63`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Are the 19 inferred relationships involving `User` (e.g. with `.set_current_user()` and `.matches?()`) actually correct?**
   _`User` has 19 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `type`, `enabled` to the rest of the system?**
-  _34 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _35 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.09846153846153846 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1437908496732026 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**
-  _Cohesion score 0.1038961038961039 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1323529411764706 - nodes in this community are weakly interconnected._

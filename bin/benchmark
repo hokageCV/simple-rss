@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then
+  exec python3 script/benchmark/load.py --help
+fi
+
+docker_host=${DOCKER_HOST:-$(docker context inspect --format '{{.Endpoints.docker.Host}}')}
+[[ $docker_host == unix:///* ]] || { echo "A local Docker socket is required." >&2; exit 1; }
+unset DOCKER_CONTEXT
+docker() { command docker --host "$docker_host" "$@"; }
+
+tmp_root=${TMPDIR:-/tmp}
+[[ ! -d /tmp/opencode ]] || tmp_root=/tmp/opencode
+run_dir=$(mktemp -d "$tmp_root/simple-rss-benchmark.XXXXXXXX")
+container=
+puma_pid=
+cleanup() {
+  status=$?
+  if [[ -n $puma_pid ]]; then
+    kill "$puma_pid" 2>/dev/null || true
+    wait "$puma_pid" 2>/dev/null || true
+  fi
+  if [[ -n $container ]] && ! docker rm -f "$container" >/dev/null; then
+    echo "Could not remove benchmark PostgreSQL container $container" >&2
+    status=1
+  fi
+  if [[ $status != 0 && -f $run_dir/puma.log ]]; then
+    tail -25 "$run_dir/puma.log" >&2
+  fi
+  rm -rf -- "$run_dir"
+  exit "$status"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+read -r token db_password login_password secret < <(
+  python3 -c 'import secrets; print(*(secrets.token_hex(16) for _ in range(4)))'
+)
+db="simple_rss_benchmark_$token"
+container=$(docker run --detach --rm --tmpfs /var/lib/postgresql/data \
+  --publish 127.0.0.1::5432 \
+  --env POSTGRES_USER=benchmark --env "POSTGRES_PASSWORD=$db_password" --env "POSTGRES_DB=$db" postgres:16)
+for ((attempt = 0; attempt < 60; attempt++)); do
+  if docker exec "$container" pg_isready -q -h 127.0.0.1 -U benchmark -d "$db"; then
+    break
+  fi
+  sleep 1
+done
+docker exec "$container" pg_isready -h 127.0.0.1 -U benchmark -d "$db"
+published=$(docker port "$container" 5432/tcp)
+[[ $published =~ ^127\.0\.0\.1:([0-9]+)$ ]] || { echo "Unexpected PostgreSQL binding: $published" >&2; exit 1; }
+db_port=${BASH_REMATCH[1]}
+
+# Keep Rails, Puma, libpq and provider settings from the caller out of the run.
+rails_env=(
+  env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 RAILS_ENV=production
+  "BENCHMARK_RUN_DIR=$run_dir" "BENCHMARK_PASSWORD=$login_password"
+  "BENCHMARK_PROFILE=${BENCHMARK_PROFILE:-0}"
+  "DATABASE_URL=postgresql://benchmark:$db_password@127.0.0.1:$db_port/$db"
+  "SECRET_KEY_BASE=$secret" "BOOTSNAP_CACHE_DIR=$run_dir/cache"
+  RAINDROP_CLIENT_ID=benchmark RAINDROP_CLIENT_SECRET=benchmark
+  RAINDROP_REDIRECT_URI=https://example.invalid/benchmark
+)
+"${rails_env[@]}" bundle exec ruby script/benchmark/seed.rb
+"${rails_env[@]}" bundle exec ruby -e 'load Gem.bin_path("puma", "puma")' -- \
+  -C config/puma.rb -b tcp://127.0.0.1:0 script/benchmark/config.ru \
+  >"$run_dir/puma.log" 2>&1 &
+puma_pid=$!
+
+# Read the ephemeral port chosen by Puma instead of reserving and releasing one.
+http_port=
+for ((attempt = 0; attempt < 60; attempt++)); do
+  kill -0 "$puma_pid"
+  http_port=$(sed -nE 's/.*Listening on http:\/\/127\.0\.0\.1:([0-9]+).*/\1/p' "$run_dir/puma.log")
+  [[ $http_port =~ ^[0-9]+$ ]] && break
+  sleep 1
+done
+[[ $http_port =~ ^[0-9]+$ ]] || { echo "Puma did not start on loopback." >&2; exit 1; }
+sed '/Listening on/q' "$run_dir/puma.log"
+
+BENCHMARK_PORT=$http_port BENCHMARK_PASSWORD=$login_password python3 -u script/benchmark/load.py "$@"
+jobs=$(docker exec "$container" psql -XAt -v ON_ERROR_STOP=1 -U benchmark -d "$db" -c 'SELECT count(*) FROM good_jobs')
+[[ $jobs == 0 ]] || { echo "Unexpected queued jobs: $jobs" >&2; exit 1; }
+echo "Verified no GoodJob jobs were queued."
