@@ -350,7 +350,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "controllers_articles_controller_articlescontroller_check_read_status",
-      "community": 1,
+      "community": 2,
       "norm_label": ".check_read_status()"
     },
     {
@@ -360,7 +360,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "controllers_articles_controller_articlescontroller_summary",
-      "community": 2,
+      "community": 113,
       "norm_label": ".summary()"
     },
     {
@@ -394,10 +394,20 @@
       "norm_label": ".save_to_raindrop()"
     },
     {
-      "label": ".set_article()",
+      "label": ".owned_articles()",
       "file_type": "code",
       "source_file": "app/controllers/articles_controller.rb",
       "source_location": "L136",
+      "_origin": "ast",
+      "id": "controllers_articles_controller_articlescontroller_owned_articles",
+      "community": 2,
+      "norm_label": ".owned_articles()"
+    },
+    {
+      "label": ".set_article()",
+      "file_type": "code",
+      "source_file": "app/controllers/articles_controller.rb",
+      "source_location": "L140",
       "_origin": "ast",
       "id": "controllers_articles_controller_articlescontroller_set_article",
       "community": 2,
@@ -407,7 +417,7 @@
       "label": ".article_params()",
       "file_type": "code",
       "source_file": "app/controllers/articles_controller.rb",
-      "source_location": "L145",
+      "source_location": "L146",
       "_origin": "ast",
       "id": "controllers_articles_controller_articlescontroller_article_params",
       "community": 2,
@@ -760,7 +770,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "controllers_folders_controller_folderscontroller_refresh_feed",
-      "community": 112,
+      "community": 6,
       "norm_label": ".refresh_feed()"
     },
     {
@@ -820,7 +830,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "controllers_home_controller",
-      "community": 103,
+      "community": 0,
       "norm_label": "home_controller.rb"
     },
     {
@@ -830,7 +840,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "controllers_home_controller_homecontroller",
-      "community": 103,
+      "community": 0,
       "norm_label": "homecontroller"
     },
     {
@@ -840,7 +850,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "controllers_home_controller_homecontroller_index",
-      "community": 103,
+      "community": 0,
       "norm_label": ".index()"
     },
     {
@@ -850,7 +860,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "controllers_home_controller_homecontroller_update_feeds",
-      "community": 103,
+      "community": 0,
       "norm_label": ".update_feeds()"
     },
     {
@@ -860,7 +870,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "controllers_home_controller_homecontroller_set_user",
-      "community": 103,
+      "community": 0,
       "norm_label": ".set_user()"
     },
     {
@@ -940,7 +950,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "controllers_registrations_controller",
-      "community": 118,
+      "community": 3,
       "norm_label": "registrations_controller.rb"
     },
     {
@@ -950,7 +960,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "controllers_registrations_controller_registrationscontroller",
-      "community": 118,
+      "community": 3,
       "norm_label": "registrationscontroller"
     },
     {
@@ -960,7 +970,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "controllers_registrations_controller_registrationscontroller_new",
-      "community": 118,
+      "community": 3,
       "norm_label": ".new()"
     },
     {
@@ -970,7 +980,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "controllers_registrations_controller_registrationscontroller_create",
-      "community": 118,
+      "community": 3,
       "norm_label": ".create()"
     },
     {
@@ -980,7 +990,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "controllers_registrations_controller_registrationscontroller_safe_params",
-      "community": 118,
+      "community": 3,
       "norm_label": ".safe_params()"
     },
     {
@@ -1110,7 +1120,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "controllers_users_controller_userscontroller_import_via_opml",
-      "community": 112,
+      "community": 0,
       "norm_label": ".import_via_opml()"
     },
     {
@@ -1180,7 +1190,7 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "controllers_users_controller_userscontroller_refresh_feeds",
-      "community": 112,
+      "community": 0,
       "norm_label": ".refresh_feeds()"
     },
     {
@@ -1200,7 +1210,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "controllers_users_controller_userscontroller_set_flash_message",
-      "community": 112,
+      "community": 0,
       "norm_label": ".set_flash_message()"
     },
     {
@@ -1260,7 +1270,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "helpers_articles_helper_render_summary",
-      "community": 8,
+      "community": 113,
       "norm_label": "render_summary()"
     },
     {
@@ -2020,7 +2030,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_application_job",
-      "community": 121,
+      "community": 0,
       "norm_label": "application_job.rb"
     },
     {
@@ -2030,7 +2040,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_application_job_applicationjob",
-      "community": 121,
+      "community": 0,
       "norm_label": "applicationjob"
     },
     {
@@ -2040,7 +2050,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "jobs_application_job_applicationjob_with_semantic_logging",
-      "community": 121,
+      "community": 0,
       "norm_label": ".with_semantic_logging()"
     },
     {
@@ -2260,7 +2270,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "models_current",
-      "community": 65,
+      "community": 86,
       "norm_label": "current.rb"
     },
     {
@@ -2270,7 +2280,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "models_current_current",
-      "community": 65,
+      "community": 86,
       "norm_label": "current"
     },
     {
@@ -2480,7 +2490,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_feed_manager",
-      "community": 112,
+      "community": 0,
       "norm_label": "feed_manager.rb"
     },
     {
@@ -2490,7 +2500,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager",
-      "community": 112,
+      "community": 0,
       "norm_label": "feedmanager"
     },
     {
@@ -2500,7 +2510,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager_fetch_feeds",
-      "community": 112,
+      "community": 0,
       "norm_label": ".fetch_feeds()"
     },
     {
@@ -2510,7 +2520,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager_fetch_and_save_feeds",
-      "community": 112,
+      "community": 0,
       "norm_label": ".fetch_and_save_feeds()"
     },
     {
@@ -2520,7 +2530,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager_feed_host",
-      "community": 112,
+      "community": 0,
       "norm_label": ".feed_host()"
     },
     {
@@ -2530,7 +2540,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager_insert_new_feeds",
-      "community": 65,
+      "community": 0,
       "norm_label": ".insert_new_feeds()"
     },
     {
@@ -2540,7 +2550,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "services_feed_manager_feedmanager_save_feed_articles",
-      "community": 112,
+      "community": 0,
       "norm_label": ".save_feed_articles()"
     },
     {
@@ -2860,7 +2870,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "raindrop_error",
-      "community": 119,
+      "community": 0,
       "norm_label": "error.rb"
     },
     {
@@ -2870,7 +2880,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "raindrop_error_error",
-      "community": 112,
+      "community": 0,
       "norm_label": "error"
     },
     {
@@ -2880,7 +2890,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "raindrop_error_unauthorized",
-      "community": 119,
+      "community": 0,
       "norm_label": "unauthorized"
     },
     {
@@ -2890,7 +2900,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "raindrop_error_ratelimited",
-      "community": 119,
+      "community": 0,
       "norm_label": "ratelimited"
     },
     {
@@ -2900,7 +2910,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "raindrop_error_apierror",
-      "community": 119,
+      "community": 0,
       "norm_label": "apierror"
     },
     {
@@ -2910,7 +2920,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "raindrop_error_tokenrefreshed",
-      "community": 119,
+      "community": 0,
       "norm_label": "tokenrefreshed"
     },
     {
@@ -2980,7 +2990,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_refresh_feed_service",
-      "community": 117,
+      "community": 86,
       "norm_label": "refresh_feed_service.rb"
     },
     {
@@ -2990,7 +3000,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_refresh_feed_service_refreshfeedservice",
-      "community": 117,
+      "community": 86,
       "norm_label": "refreshfeedservice"
     },
     {
@@ -3000,7 +3010,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "services_refresh_feed_service_refreshfeedservice_initialize",
-      "community": 117,
+      "community": 86,
       "norm_label": ".initialize()"
     },
     {
@@ -3010,7 +3020,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "services_refresh_feed_service_refreshfeedservice_call",
-      "community": 117,
+      "community": 86,
       "norm_label": ".call()"
     },
     {
@@ -3020,7 +3030,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "services_refresh_feed_service_refreshfeedservice_fetch",
-      "community": 117,
+      "community": 86,
       "norm_label": ".fetch()"
     },
     {
@@ -3030,7 +3040,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "services_refresh_feed_service_refreshfeedservice_save",
-      "community": 117,
+      "community": 86,
       "norm_label": ".save()"
     },
     {
@@ -3140,7 +3150,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_summarize_article",
-      "community": 2,
+      "community": 65,
       "norm_label": "summarize_article.rb"
     },
     {
@@ -3150,7 +3160,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle",
-      "community": 2,
+      "community": 65,
       "norm_label": "summarizearticle"
     },
     {
@@ -3170,7 +3180,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle_call",
-      "community": 2,
+      "community": 65,
       "norm_label": ".call()"
     },
     {
@@ -3180,7 +3190,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle_summarize_instructions",
-      "community": 2,
+      "community": 65,
       "norm_label": ".summarize_instructions()"
     },
     {
@@ -3190,7 +3200,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle_handle_gem_error",
-      "community": 2,
+      "community": 65,
       "norm_label": ".handle_gem_error()"
     },
     {
@@ -3420,7 +3430,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "initializers_ruby_llm_monitoring",
-      "community": 117,
+      "community": 86,
       "norm_label": "ruby_llm_monitoring.rb"
     },
     {
@@ -3430,7 +3440,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "initializers_ruby_llm_monitoring_call",
-      "community": 117,
+      "community": 86,
       "norm_label": "call()"
     },
     {
@@ -3440,7 +3450,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "initializers_ruby_llm_monitoring_set_cost",
-      "community": 117,
+      "community": 86,
       "norm_label": "set_cost()"
     },
     {
@@ -4390,7 +4400,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "test_application_system_test_case",
-      "community": 65,
+      "community": 86,
       "norm_label": "application_system_test_case.rb"
     },
     {
@@ -4400,7 +4410,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "test_application_system_test_case_applicationsystemtestcase",
-      "community": 65,
+      "community": 86,
       "norm_label": "applicationsystemtestcase"
     },
     {
@@ -4410,7 +4420,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "test_application_system_test_case_applicationsystemtestcase_sign_in_as",
-      "community": 65,
+      "community": 86,
       "norm_label": ".sign_in_as()"
     },
     {
@@ -4420,7 +4430,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "test_application_system_test_case_applicationsystemtestcase_stub_openai_response",
-      "community": 65,
+      "community": 86,
       "norm_label": ".stub_openai_response()"
     },
     {
@@ -4430,7 +4440,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "test_application_system_test_case_applicationsystemtestcase_stub_feed",
-      "community": 65,
+      "community": 86,
       "norm_label": ".stub_feed()"
     },
     {
@@ -5827,7 +5837,7 @@
       "label": ".article_selector()",
       "file_type": "code",
       "source_file": "test/system/articles_test.rb",
-      "source_location": "L243",
+      "source_location": "L242",
       "_origin": "ast",
       "id": "system_articles_test_articlestest_article_selector",
       "community": 8,
@@ -5837,7 +5847,7 @@
       "label": ".assert_article_status()",
       "file_type": "code",
       "source_file": "test/system/articles_test.rb",
-      "source_location": "L247",
+      "source_location": "L246",
       "_origin": "ast",
       "id": "system_articles_test_articlestest_assert_article_status",
       "community": 8,
@@ -5847,7 +5857,7 @@
       "label": ".give_article_long_content()",
       "file_type": "code",
       "source_file": "test/system/articles_test.rb",
-      "source_location": "L251",
+      "source_location": "L250",
       "_origin": "ast",
       "id": "system_articles_test_articlestest_give_article_long_content",
       "community": 8,
@@ -5857,7 +5867,7 @@
       "label": ".create_article()",
       "file_type": "code",
       "source_file": "test/system/articles_test.rb",
-      "source_location": "L255",
+      "source_location": "L254",
       "_origin": "ast",
       "id": "system_articles_test_articlestest_create_article",
       "community": 8,
@@ -5867,7 +5877,7 @@
       "label": ".stub_raindrop()",
       "file_type": "code",
       "source_file": "test/system/articles_test.rb",
-      "source_location": "L265",
+      "source_location": "L264",
       "_origin": "ast",
       "id": "system_articles_test_articlestest_stub_raindrop",
       "community": 8,
@@ -5877,7 +5887,7 @@
       "label": ".wait_for_controller()",
       "file_type": "code",
       "source_file": "test/system/articles_test.rb",
-      "source_location": "L272",
+      "source_location": "L271",
       "_origin": "ast",
       "id": "system_articles_test_articlestest_wait_for_controller",
       "community": 8,
@@ -6341,6 +6351,16 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/controllers/articles_controller.rb",
+      "source_location": "L136",
+      "weight": 1.0,
+      "source": "controllers_articles_controller_articlescontroller",
+      "target": "controllers_articles_controller_articlescontroller_owned_articles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/controllers/articles_controller.rb",
       "source_location": "L97",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -6411,6 +6431,17 @@
     {
       "relation": "calls",
       "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/controllers/articles_controller.rb",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "controllers_articles_controller_articlescontroller_new",
+      "target": "models_user_user"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/controllers/articles_controller.rb",
       "source_location": "L98",
@@ -6429,6 +6460,17 @@
       "confidence_score": 1.0,
       "source": "controllers_articles_controller_articlescontroller_summary",
       "target": "controllers_articles_controller_articlescontroller_new"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/controllers/articles_controller.rb",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "controllers_articles_controller_articlescontroller_create",
+      "target": "models_user_user"
     },
     {
       "relation": "calls",
@@ -6539,6 +6581,28 @@
       "weight": 1.0,
       "source": "controllers_articles_controller_articlescontroller_save_to_raindrop",
       "target": "raindrop_error_error"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/controllers/articles_controller.rb",
+      "source_location": "L137",
+      "weight": 1.0,
+      "source": "controllers_articles_controller_articlescontroller_owned_articles",
+      "target": "models_user_user"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/controllers/articles_controller.rb",
+      "source_location": "L149",
+      "weight": 1.0,
+      "source": "controllers_articles_controller_articlescontroller_article_params",
+      "target": "models_user_user"
     },
     {
       "relation": "contains",
@@ -10693,9 +10757,9 @@
       "source_file": "script/benchmark/load.py",
       "source_location": "L117",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "benchmark_load",
-      "target": "benchmark_load_snapshot",
-      "confidence_score": 1.0
+      "target": "benchmark_load_snapshot"
     },
     {
       "relation": "rationale_for",
@@ -10725,9 +10789,9 @@
       "source_file": "script/benchmark/load.py",
       "source_location": "L120",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "benchmark_load_snapshot",
-      "target": "benchmark_load_request",
-      "confidence_score": 1.0
+      "target": "benchmark_load_request"
     },
     {
       "relation": "calls",
@@ -10769,9 +10833,9 @@
       "source_file": "script/benchmark/load.py",
       "source_location": "L156",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "benchmark_load_main",
-      "target": "benchmark_load_snapshot",
-      "confidence_score": 1.0
+      "target": "benchmark_load_snapshot"
     },
     {
       "relation": "contains",
@@ -10779,9 +10843,9 @@
       "source_file": "script/benchmark/profiler.rb",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "benchmark_profiler",
-      "target": "benchmark_profiler_benchmarkprofiler",
-      "confidence_score": 1.0
+      "target": "benchmark_profiler_benchmarkprofiler"
     },
     {
       "relation": "method",
@@ -10789,9 +10853,9 @@
       "source_file": "script/benchmark/profiler.rb",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "benchmark_profiler_benchmarkprofiler",
-      "target": "benchmark_profiler_benchmarkprofiler_call",
-      "confidence_score": 1.0
+      "target": "benchmark_profiler_benchmarkprofiler_call"
     },
     {
       "relation": "method",
@@ -10799,9 +10863,9 @@
       "source_file": "script/benchmark/profiler.rb",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "benchmark_profiler_benchmarkprofiler",
-      "target": "benchmark_profiler_benchmarkprofiler_initialize",
-      "confidence_score": 1.0
+      "target": "benchmark_profiler_benchmarkprofiler_initialize"
     },
     {
       "relation": "contains",
@@ -14177,5 +14241,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "dad8f7b52a28c26a1f4eee3ad9031e9c689b373b"
+  "built_at_commit": "7afb0e1d810667e37c6b95fda95821405d1bbe1f"
 }

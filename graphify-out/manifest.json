@@ -35,8 +35,8 @@
     "semantic_hash": ""
   },
   "app/controllers/articles_controller.rb": {
-    "mtime": 1788611111.850895,
-    "ast_hash": "d0e7129de9a96c17a271f7a1ddfe85d5",
+    "mtime": 1798267419.3496554,
+    "ast_hash": "39161222e57aa905e4b74b63d26875d1",
     "semantic_hash": ""
   },
   "app/controllers/concerns/authentication.rb": {
@@ -510,8 +510,8 @@
     "semantic_hash": ""
   },
   "test/controllers/articles_controller_test.rb": {
-    "mtime": 1788866237.5309,
-    "ast_hash": "a5a9326d7c13511488243f7841dcb243",
+    "mtime": 1798267476.5751202,
+    "ast_hash": "7e5598cd9c9a6dde3f395cc01f1b8017",
     "semantic_hash": ""
   },
   "test/controllers/feeds_controller_test.rb": {
@@ -545,8 +545,8 @@
     "semantic_hash": "bc3314279e28bfeff7b287179d000b5a"
   },
   "test/system/articles_test.rb": {
-    "mtime": 1797884364.5426059,
-    "ast_hash": "cf1cf28d3860b62f3adbe9e2bb0ff68c",
+    "mtime": 1798267397.9888551,
+    "ast_hash": "fa4ce184d02e97f7e3e6ca1ace8c760a",
     "semantic_hash": ""
   },
   "test/system/feeds_test.rb": {
@@ -710,27 +710,27 @@
     "semantic_hash": ""
   },
   "bin/benchmark": {
-    "mtime": 1798264201.9496217,
+    "mtime": 1798266532.0445862,
     "ast_hash": "f56373f3e1890a2a165d8de469d9ed4a",
     "semantic_hash": ""
   },
   "script/benchmark/boot.rb": {
-    "mtime": 1798263784.7340262,
+    "mtime": 1798266532.0385864,
     "ast_hash": "ebe754bf400721903b812ecd62c2ab6b",
     "semantic_hash": ""
   },
   "script/benchmark/load.py": {
-    "mtime": 1798264201.9496217,
+    "mtime": 1798266532.0475862,
     "ast_hash": "c2f6067ef96f199e0f17b8e5a5ab430b",
     "semantic_hash": ""
   },
   "script/benchmark/seed.rb": {
-    "mtime": 1798263670.7475097,
+    "mtime": 1798266532.0390062,
     "ast_hash": "2cd0cb9c74f3d51d5f1eaf6fba0eb1cc",
     "semantic_hash": ""
   },
   "script/benchmark/profiler.rb": {
-    "mtime": 1798264201.9496217,
+    "mtime": 1798266532.0475862,
     "ast_hash": "970281efb9dc9b0a170dead87255ae48",
     "semantic_hash": ""
   }

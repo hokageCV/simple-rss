@@ -2,8 +2,10 @@ require "test_helper"
 
 class ArticlesControllerTest < ActionDispatch::IntegrationTest
   setup do
-    sign_in_as(users(:one))
+    @user = users(:one)
+    sign_in_as(@user)
     @article = articles(:one)
+    @other_article = articles(:two)
   end
 
   test "should get index" do
@@ -11,17 +13,62 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should get new" do
-    get new_article_url
+  test "index lists only unread articles and feeds owned by the current user" do
+    @other_article.update!(status: "unread")
+    mismatched = @user.articles.create!(
+      feed: @other_article.feed, title: "Mismatched", url: "https://example.test/mismatched", published_at: Time.current
+    )
+    @user.articles.create!(
+      feed: @article.feed, title: "Read", url: "https://example.test/read", published_at: Time.current, status: "read"
+    )
+
+    get articles_url
+    assert_select "#articles #article_#{@article.id}"
+    assert_select "#articles #article_#{@other_article.id}", count: 0
+    assert_select "#articles #article_#{mismatched.id}", count: 0
+
+    get articles_url(format: :json)
     assert_response :success
+    assert_equal [ @article.id ], response.parsed_body.pluck("id")
   end
 
-  test "should create article" do
-    assert_difference("Article.count") do
-      post articles_url, params: { article: { feed_id: @article.feed_id, published_at: @article.published_at, status: "unread", title: @article.title, url: "http://example.com/new-article", user_id: @article.user_id } }
+  test "new and edit forms only offer the current user's feeds" do
+    [ new_article_url, edit_article_url(@article) ].each do |url|
+      get url
+      assert_response :success
+      assert_select "select[name='article[feed_id]']" do
+        assert_select "option[value='#{@article.feed_id}']"
+        assert_select "option[value='#{@other_article.feed_id}']", count: 0
+      end
+      assert_select "[name='article[user_id]']", count: 0
+    end
+  end
+
+  test "should create article for the current user regardless of submitted user id" do
+    assert_difference("Article.count", 1) do
+      post articles_url, params: {
+        article: {
+          feed_id: @article.feed_id, title: "New article", url: "http://example.com/new-article",
+          user_id: @other_article.user_id
+        }
+      }
     end
 
-    assert_redirected_to article_url(Article.last)
+    created = Article.find_by!(url: "http://example.com/new-article")
+    assert_redirected_to article_url(created)
+    assert_equal @user.id, created.user_id
+    assert_equal @article.feed_id, created.feed_id
+  end
+
+  test "cannot create an article in another user's feed" do
+    assert_no_difference("Article.count") do
+      post articles_url, params: {
+        article: { feed_id: @other_article.feed_id, title: "New article", url: "https://example.test/new" }
+      }
+    end
+
+    assert_response :unprocessable_entity
+    assert_select "select[name='article[feed_id]'] option[value='#{@other_article.feed_id}']", count: 0
   end
 
   test "should show article" do
@@ -34,9 +81,78 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should update article" do
-    patch article_url(@article), params: { article: { feed_id: @article.feed_id, published_at: @article.published_at, status: @article.status, title: @article.title, url: @article.url, user_id: @article.user_id } }
+  test "should update article and accept an owned feed without changing the owner" do
+    feed = @user.feeds.create!(name: "Another feed", url: "https://example.test/feed")
+    patch article_url(@article), params: {
+      article: { feed_id: feed.id, title: "Revised title", user_id: @other_article.user_id }
+    }
+
     assert_redirected_to article_url(@article)
+    assert_equal @user.id, @article.reload.user_id
+    assert_equal feed.id, @article.feed_id
+    assert_equal "Revised title", @article.title
+  end
+
+  test "cannot update an article to use another user's feed" do
+    assert_no_changes -> { @article.reload.attributes } do
+      patch article_url(@article, format: :json), params: {
+        article: { feed_id: @other_article.feed_id, title: "Revised title" }
+      }
+      assert_response :unprocessable_entity
+      assert response.parsed_body.key?("feed")
+    end
+  end
+
+  test "partial updates retain the existing feed" do
+    feed_id = @article.feed_id
+    patch article_url(@article, format: :json), params: { article: { title: "Revised title" } }
+
+    assert_response :success
+    assert_equal feed_id, @article.reload.feed_id
+    assert_equal "Revised title", @article.title
+  end
+
+  test "cannot access another user's article through member actions" do
+    requests = [
+      [ :get, article_url(@other_article) ],
+      [ :get, article_url(@other_article, format: :json) ],
+      [ :get, edit_article_url(@other_article) ],
+      [ :patch, article_url(@other_article), { article: { title: "Revised title" } } ],
+      [ :patch, toggle_status_article_url(@other_article) ],
+      [ :post, summary_article_url(@other_article) ],
+      [ :post, save_to_raindrop_article_url(@other_article) ],
+      [ :delete, article_url(@other_article) ]
+    ]
+
+    assert_no_changes -> { @other_article.reload.attributes } do
+      requests.each do |method, url, params|
+        public_send(method, url, params: params)
+        assert_redirected_to articles_url
+        assert_equal "Article not found.", flash[:alert]
+      end
+    end
+  end
+
+  test "cannot access articles when article and feed owners differ" do
+    @article.update!(feed_id: @other_article.feed_id)
+    @other_article.update!(feed_id: feeds(:one).id)
+
+    [ @article, @other_article ].each do |article|
+      get article_url(article)
+      assert_redirected_to articles_url
+    end
+  end
+
+  test "read status only returns owned articles in owned feeds" do
+    @article.update!(status: "read")
+    mismatched = @user.articles.create!(
+      feed: @other_article.feed, title: "Mismatched", url: "https://example.test/mismatched", status: "read"
+    )
+
+    get check_read_status_articles_url, params: { ids: [ @article.id, @other_article.id, mismatched.id ] }
+
+    assert_response :success
+    assert_equal [ @article.id ], response.parsed_body.fetch("read_ids")
   end
 
   test "should destroy article" do

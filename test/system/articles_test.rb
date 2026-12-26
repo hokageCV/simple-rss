@@ -24,8 +24,7 @@ class ArticlesTest < ApplicationSystemTestCase
     visit articles_path
     click_link "New article"
 
-    fill_in "article_feed_id", with: @article.feed_id
-    fill_in "article_user_id", with: @user.id
+    select @article.feed.name, from: "article_feed_id"
     fill_in "Title", with: "A manually added article"
     fill_in "Url", with: "https://example.test/manual"
     fill_in "Published at", with: @article.published_at

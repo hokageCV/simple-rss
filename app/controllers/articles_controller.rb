@@ -3,7 +3,7 @@ class ArticlesController < ApplicationController
 
   # GET /articles or /articles.json
   def index
-    @articles = Article.all.unread.recent_first
+    @articles = owned_articles.unread.recent_first
   end
 
   # GET /articles/1 or /articles/1.json
@@ -12,7 +12,7 @@ class ArticlesController < ApplicationController
 
   # GET /articles/new
   def new
-    @article = Article.new
+    @article = Current.user.articles.build
   end
 
   # GET /articles/1/edit
@@ -21,7 +21,7 @@ class ArticlesController < ApplicationController
 
   # POST /articles or /articles.json
   def create
-    @article = Article.new(article_params)
+    @article = Current.user.articles.build(article_params)
 
     respond_to do |format|
       if @article.save
@@ -53,7 +53,7 @@ class ArticlesController < ApplicationController
 
   def check_read_status
     ids = params[:ids]
-    read_ids = Current.user.articles.where(id: ids, status: "read").pluck(:id)
+    read_ids = owned_articles.read.where(id: ids).pluck(:id)
     render json: { read_ids: read_ids }
   end
 
@@ -133,16 +133,21 @@ class ArticlesController < ApplicationController
 
   private
 
-  def set_article
-    begin
-      @article = Article.find(params.expect(:id))
-    rescue ActiveRecord::RecordNotFound => e
-      redirect_to articles_path, alert: "Article not found."
-    end
+  def owned_articles
+    Current.user.articles.where(feed_id: Current.user.feeds.select(:id))
   end
 
-  # Only allow a list of trusted parameters through.
+  def set_article
+    @article = owned_articles.find(params.expect(:id))
+  rescue ActiveRecord::RecordNotFound
+    redirect_to articles_path, alert: "Article not found."
+  end
+
   def article_params
-    params.expect(article: [ :feed_id, :title, :url, :published_at, :user_id, :status ])
+    params.expect(article: [ :feed_id, :title, :url, :published_at, :status ]).tap do |attributes|
+      if attributes.key?(:feed_id)
+        attributes[:feed] = Current.user.feeds.find_by(id: attributes.delete(:feed_id))
+      end
+    end
   end
 end
