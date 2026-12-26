@@ -11,7 +11,7 @@
   <div class="flex justify-between items-center mb-8">
     <div>
       <h1 class="font-bold text-3xl text-text-1">Folders</h1>
-      <p class="text-sm text-text-4 mt-1"><%= @folders.size %> folders</p>
+      <p class="text-sm text-text-2 mt-1"><%= pluralize(@folders.size, "folder") %></p>
     </div>
     <%= link_to new_folder_path,
       class: "inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-accent/90 text-white hover:bg-accent transition-colors" do %>
@@ -24,7 +24,14 @@
 
   <ul id="folders" class="space-y-2">
     <% @folders.each do |folder| %>
-      <li><%= render folder %></li>
+      <% feeds = @feeds_by_folder.fetch(folder.id, []) %>
+      <li><%= render folder, feeds: feeds, unread_count: feeds.sum { |feed| @unread_by_feed.fetch(feed.id, 0) } %></li>
     <% end %>
   </ul>
+  <% if @folders.empty? %>
+    <section class="rounded-xl border border-accent/25 bg-baseBg-5/30 p-5">
+      <h2 class="text-xl font-semibold">No folders yet</h2>
+      <p class="mt-1 text-sm text-text-2">Create a folder to read a group of subscriptions together.</p>
+    </section>
+  <% end %>
 </div>

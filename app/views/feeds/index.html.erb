@@ -11,7 +11,7 @@
   <div class="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
     <div>
       <h1 class="font-bold text-3xl text-text-1">Feeds</h1>
-      <p class="text-sm text-text-4 mt-1"><%= @active_feeds.size + @paused_feeds.size %> subscriptions</p>
+      <p class="mt-1 text-sm text-text-2"><%= pluralize(@subscription_count, "subscription") %></p>
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <%= link_to share_feeds_path,
@@ -31,9 +31,38 @@
     </div>
   </div>
 
+  <% if @subscription_count.positive? %>
+    <%= form_with url: feeds_path, method: :get,
+      class: "mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3" do |form| %>
+      <div class="min-w-0 flex-[1_1_14rem]">
+        <%= form.label :q, "Search feeds", class: "mb-1 block text-sm" %>
+        <%= form.search_field :q, value: @query, maxlength: 200, placeholder: "Name or URL", class: "management-field" %>
+      </div>
+      <div class="min-w-0 flex-[1_1_8rem] sm:grow-0">
+        <%= form.label :sort, "Sort feeds", class: "mb-1 block text-sm" %>
+        <%= form.select :sort, [["Name", "name"], ["Most unread", "unread"], ["Last refreshed", "refreshed"]],
+          { selected: @sort }, class: "management-field" %>
+      </div>
+      <%= form.submit "Apply", class: "reading-action management-primary" %>
+      <%= link_to "Clear search", feeds_path(sort: @sort), class: "reading-action" if @query.present? %>
+    <% end %>
+  <% end %>
+
+  <% if @subscription_count.zero? %>
+    <section class="rounded-xl border border-accent/25 bg-baseBg-5/30 p-5">
+      <h2 class="text-xl font-semibold">No subscriptions yet</h2>
+      <p class="mt-1 text-sm text-text-2">Add a feed URL or import your subscriptions.</p>
+      <%= link_to "Import OPML", profile_user_path(Current.user, anchor: "import-opml"), class: "reading-action mt-3" %>
+    </section>
+  <% elsif @feeds.empty? %>
+    <p role="status" class="rounded-xl border border-white/10 p-4 text-text-2">No feeds match your search.</p>
+  <% elsif @query.present? %>
+    <p role="status" class="mb-2 text-sm text-text-2"><%= pluralize(@feeds.size, "matching feed") %></p>
+  <% end %>
+
   <div id="feeds" class="space-y-2">
     <% @active_feeds.each do |feed| %>
-      <%= render feed %>
+      <%= render feed, unread_count: @unread_counts.fetch(feed.id, 0) %>
     <% end %>
   </div>
 
@@ -48,7 +77,7 @@
       </summary>
       <div class="space-y-2 mt-2">
         <% @paused_feeds.each do |feed| %>
-          <%= render feed %>
+          <%= render feed, unread_count: @unread_counts.fetch(feed.id, 0) %>
         <% end %>
       </div>
     </details>

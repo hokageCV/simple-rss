@@ -22,6 +22,14 @@
   @apply border-accent/50 bg-accent/15 font-semibold text-white;
 }
 
+.management-primary {
+  @apply border-accent/40 bg-accent/20 font-semibold text-white hover:bg-accent/30 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.management-field {
+  @apply w-full min-w-0 rounded-lg border border-white/15 bg-baseBg-8 px-3 py-2 text-sm text-text-1 focus:border-accent focus:outline-accent;
+}
+
 .reading-action:focus-visible,
 .reading-title:focus-visible {
   @apply outline outline-2 outline-offset-2 outline-accent;

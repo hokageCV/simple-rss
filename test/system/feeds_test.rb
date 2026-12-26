@@ -16,7 +16,7 @@ class FeedsTest < ApplicationSystemTestCase
     visit feeds_path
 
     assert_selector "h1", text: "Feeds", exact_text: true
-    assert_text "1 subscriptions"
+    assert_text "1 subscription"
     assert_no_link "Other user's feed"
     within "#feeds" do
       assert_text "1 unread"
@@ -24,8 +24,27 @@ class FeedsTest < ApplicationSystemTestCase
     end
 
     assert_current_path feed_path(@feed)
-    assert_selector "h2", text: FEED_NAME
+    assert_selector "h1", text: FEED_NAME
     assert_link articles(:one).title, href: article_path(articles(:one))
+  end
+
+  test "searches by URL and sorts the results by unread count" do
+    @feed.update!(name: "Zeta", url: "https://example.com/discovery/zeta")
+    alpha = users(:one).feeds.create!(name: "Alpha", url: "https://example.com/discovery/alpha")
+    users(:one).feeds.create!(name: "Other subscription", url: "https://example.com/other")
+
+    visit feeds_path
+    fill_in "Search feeds", with: "/discovery/"
+    select "Most unread", from: "Sort feeds"
+    click_button "Apply"
+
+    assert_text "2 matching feeds"
+    within "#feeds" do
+      assert_selector "div:first-child#feed_#{@feed.id}", text: "1 unread"
+      assert_selector "#feed_#{alpha.id}", text: "0 unread"
+      assert_no_link "Other subscription"
+    end
+    assert_select "Sort feeds", selected: "Most unread"
   end
 
   test "subscribes to an RSS feed and displays its first article" do
@@ -36,7 +55,7 @@ class FeedsTest < ApplicationSystemTestCase
     click_button "Create Feed"
 
     assert_text "Feed was successfully created."
-    assert_selector "h2", text: "Chaitanya's RSS"
+    assert_selector "h1", text: "Chaitanya's RSS"
     assert_link "First RSS article"
     subscription = users(:one).feeds.find_by!(url: FEED_URL)
     assert_current_path feed_path(subscription)
@@ -45,17 +64,23 @@ class FeedsTest < ApplicationSystemTestCase
 
   test "edits the feed URL and preferences" do
     visit feed_path(@feed)
+    find("summary", text: "More actions").click
     click_link "Edit"
 
     assert_selector "h1", text: "Edit Feed"
     fill_in "feed_url", with: FEED_URL
+    assert_no_field "Generator"
+    find("summary", text: "Advanced settings").click
     select "Substack", from: "Generator"
     fill_in "Fetch interval (days)", with: 7
     check "Skip summarization"
     click_button "Update Feed"
 
     assert_text "Feed was successfully updated."
+    find("summary", text: "More actions").click
     click_link "Edit"
+    assert_selector "html:not([data-turbo-preview])", visible: :all
+    find("summary", text: "Advanced settings").click
     assert_field "feed_url", with: FEED_URL
     assert_select "Generator", selected: "Substack"
     assert_field "Fetch interval (days)", with: "7"
@@ -63,9 +88,8 @@ class FeedsTest < ApplicationSystemTestCase
   end
 
   test "rejects a blank URL and preserves the entered preferences" do
-    # The controller tries to fetch before validating the submitted URL.
-    stub_request(:get, %r{\Ahttp://(:80)?/\z}).to_raise(SocketError)
     visit new_feed_path
+    find("summary", text: "Advanced settings").click
     check "Skip summarization"
     click_button "Create Feed"
 
@@ -92,9 +116,13 @@ class FeedsTest < ApplicationSystemTestCase
     @feed.update!(url: FEED_URL)
     stub_feed(FEED_URL, article: "Newly published article")
     visit feed_path(@feed)
-    click_button "Fetch Latest"
+    assert_text "Never refreshed"
+    click_button "Refresh"
 
     assert_link "Newly published article"
+    assert_selector "#feed-details-status", text: "2 unread"
+    assert_selector "#feed-details-status time"
+    assert_selector "#feed-refresh-status", text: "Feed refreshed."
     assert_link articles(:one).title
     assert_current_path feed_path(@feed)
     assert_requested :get, FEED_URL, times: 1
@@ -127,10 +155,11 @@ class FeedsTest < ApplicationSystemTestCase
       headers: { "Content-Type" => "application/rss+xml", "ETag" => '"archive"' }, body: archive
     )
     visit feed_path(@feed)
-    click_button "Fetch Latest"
+    click_button "Refresh"
     assert_text "No new articles."
     assert_no_link "Archived RSS article"
 
+    find("summary", text: "More actions").click
     click_button "Fetch All"
 
     assert_link "Archived RSS article"
@@ -144,7 +173,7 @@ class FeedsTest < ApplicationSystemTestCase
     visit feed_path(@feed)
     page.execute_script "document.querySelector('#article-list').dataset.kept = 'true'"
 
-    click_button "Fetch Latest"
+    click_button "Refresh"
 
     assert_text "No new articles."
     assert_selector "#article-list[data-kept] a", text: articles(:one).title
@@ -160,9 +189,11 @@ class FeedsTest < ApplicationSystemTestCase
         document.body.dataset.feedFetchFinished = "true"
       }, { once: true })
     JS
-    click_button "Fetch Latest"
+    click_button "Refresh"
 
     assert_selector "body[data-feed-fetch-finished='true']"
+    assert_selector "#feed-refresh-status", text: "Could not refresh this feed."
+    assert_text "Never refreshed"
     assert_link articles(:one).title, href: article_path(articles(:one))
     assert_requested :get, FEED_URL, times: 1
     assert_equal "previous-hash", @feed.reload.content_hash
@@ -203,16 +234,24 @@ class FeedsTest < ApplicationSystemTestCase
 
     assert_selector "h1", text: "Share Feeds"
     assert_no_text "Other user's feed"
-    click_button "Get Links"
     output_selector = "textarea[data-share-links-target='output']"
+    assert_button "Get Links", disabled: true
     assert_no_selector output_selector
 
-    check "Select All"
+    check "Select all visible feeds"
     click_button "Get Links"
     assert_equal [ FEED_URL, SECOND_FEED_URL ].join("\n"), find(output_selector).value
 
-    uncheck "Select All"
-    find("input[data-share-links-target='checkbox'][value='#{FEED_URL}']").check
+    uncheck "Select all visible feeds"
+    fill_in "Search feeds to share", with: "missing"
+    assert_text "No matching feeds."
+    fill_in "Search feeds to share", with: "CHaItanya"
+    assert_no_text "Second subscription"
+    check "Select all visible feeds"
+    assert_text "1 selected"
+    fill_in "Search feeds to share", with: "Second"
+    assert_text "1 selected"
+    assert_unchecked_field "Select all visible feeds"
     click_button "Get Links"
     assert_equal FEED_URL, find(output_selector).value
 
@@ -228,9 +267,10 @@ class FeedsTest < ApplicationSystemTestCase
 
   test "pauses a feed and moves it back to the active list when resumed" do
     visit feed_path(@feed)
+    find("summary", text: "More actions").click
     click_button "Pause"
 
-    assert_button "Resume"
+    assert_text "Feed was successfully paused."
     visit feeds_path
     within "#feeds" do
       assert_no_link FEED_NAME
@@ -238,9 +278,10 @@ class FeedsTest < ApplicationSystemTestCase
     within "details", text: "Paused Feeds" do
       click_link FEED_NAME
     end
+    find("summary", text: "More actions").click
     click_button "Resume"
 
-    assert_button "Pause", exact: true
+    assert_text "Feed was successfully resumed."
     visit feeds_path
     within "#feeds" do
       assert_link FEED_NAME
@@ -250,6 +291,7 @@ class FeedsTest < ApplicationSystemTestCase
 
   test "cancels deletion and then confirms it through the Turbo dialog" do
     visit feed_path(@feed)
+    find("summary", text: "More actions").click
     click_button "Delete"
     within "dialog#turbo-confirm-dialog[open]" do
       assert_text "Sure to delete this feed?"

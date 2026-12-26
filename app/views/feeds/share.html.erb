@@ -1,77 +1,60 @@
 <% content_for :title, "Share Feeds" %>
 
-<div class="max-w-3xl mx-auto py-4 sm:px-4 sm:py-8" data-controller="share-links">
-  <div class="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
+<div class="mx-auto max-w-3xl py-4 sm:px-4 sm:py-8">
+  <header class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
     <div>
-      <h1 class="font-bold text-3xl text-text-1">Share Feeds</h1>
-      <p class="text-sm text-text-4 mt-1">Select feeds to share their links</p>
+      <h1 class="text-3xl font-semibold">Share Feeds</h1>
+      <p class="mt-1 text-sm text-text-2">Choose the subscriptions whose URLs you want to share.</p>
     </div>
-    <%= link_to feeds_path,
-      class: "inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-white/[0.08] text-text-3 hover:text-text-1 hover:border-white/[0.16] transition-colors" do %>
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-      </svg>
-      Back
-    <% end %>
-  </div>
+    <%= link_to "Back to feeds", feeds_path, class: "reading-action" %>
+  </header>
 
-  <div class="flex items-center justify-between mb-4">
-    <label class="flex items-center gap-2 text-sm text-text-3 cursor-pointer select-none">
-      <input type="checkbox" data-share-links-target="selectAll" data-action="share-links#toggleAll"
-        class="w-4 h-4 rounded border-white/[0.12] bg-white/[0.04] text-accent focus:ring-accent/30">
-      Select All
-    </label>
-    <span class="text-xs text-text-4"><%= @feeds.size %> feeds</span>
-  </div>
+  <% if @feeds.empty? %>
+    <p class="text-text-2">You have no feeds to share yet.</p>
+    <%= link_to "New Feed", new_feed_path, class: "reading-action management-primary mt-3" %>
+  <% else %>
+    <div data-controller="share-links filter-list" data-action="filter-list:filtered->share-links#syncSelectAll">
+      <div class="mb-3 rounded-xl border border-white/10 bg-white/[0.02] p-3">
+        <label for="share-feed-search" class="mb-1 block text-sm">Search feeds to share</label>
+        <input type="search" id="share-feed-search" placeholder="Name or URL" class="management-field"
+          data-filter-list-target="query" data-action="input->filter-list#filter" aria-controls="share-feeds">
+        <label class="mt-2 inline-flex min-h-10 items-center gap-2 text-sm">
+          <input type="checkbox" class="h-4 w-4 accent-accent"
+            data-share-links-target="selectAll" data-action="share-links#toggleAll">
+          Select all visible feeds
+        </label>
+      </div>
 
-  <div id="feeds" class="space-y-2 mb-6">
-    <% @feeds.each do |feed| %>
-      <label class="group flex cursor-pointer items-start gap-3 rounded-xl bg-white/[0.02] p-3 ring-1 ring-white/[0.04] transition-colors hover:bg-white/[0.04] sm:items-center sm:gap-4 sm:px-5 sm:py-4">
-        <input type="checkbox" data-share-links-target="checkbox" value="<%= feed.url %>"
-          class="mt-1 h-4 w-4 shrink-0 rounded border-white/[0.12] bg-white/[0.04] text-accent focus:ring-accent/30 sm:mt-0">
-        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0
-          <%= case feed.generator
-              when 'youtube' then 'bg-red-500/15 text-red-400'
-              when 'reddit' then 'bg-orange-500/15 text-orange-400'
-              when 'substack' then 'bg-amber-400/15 text-amber-400'
-              else 'bg-accent/15 text-accent' end %>">
-          <% case feed.generator
-             when 'youtube' %>
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
-          <% when 'reddit' %>
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><circle cx="9.5" cy="12.5" r="1.5"/><circle cx="14.5" cy="12.5" r="1.5"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.36 14.83c-1.43-1.43-3.3-2.07-5.36-2.07-.89 0-1.73.11-2.53.31-.26-.11-.54-.2-.84-.27.52-.58.97-1.22 1.33-1.91 1.42.48 2.98.75 4.64.75 1.97 0 3.83-.39 5.44-1.07.25.66.39 1.38.39 2.13 0 1.24-.44 2.3-1.07 3.13z"/></svg>
-          <% when 'substack' %>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-          <% else %>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 5c7.18 0 13 5.82 13 13M6 11a7 7 0 017 7m-6 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
-          <% end %>
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="text-sm font-medium text-text-2 [overflow-wrap:anywhere]"><%= feed.name %></div>
-          <p class="mt-0.5 text-xs text-text-4 [overflow-wrap:anywhere]"><%= feed.url %></p>
-        </div>
-      </label>
-    <% end %>
-  </div>
+      <ul id="share-feeds" class="space-y-2">
+        <% @feeds.each do |feed| %>
+          <li data-filter-list-target="row">
+            <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-white/10 p-3 hover:bg-white/5">
+              <input type="checkbox" value="<%= feed.url %>" class="mt-1 h-4 w-4 shrink-0 accent-accent"
+                data-share-links-target="checkbox" data-action="share-links#updateSelection">
+              <span class="min-w-0 [overflow-wrap:anywhere]">
+                <span class="block text-sm font-semibold"><%= feed.name %></span>
+                <span class="block text-xs text-text-2"><%= feed.url %></span>
+              </span>
+            </label>
+          </li>
+        <% end %>
+      </ul>
+      <p hidden role="status" data-filter-list-target="empty" class="mb-3 text-sm text-text-2">No matching feeds.</p>
 
-  <button data-action="share-links#generate"
-    class="w-full inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-accent/90 text-white hover:bg-accent transition-colors mb-4">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-    </svg>
-    Get Links
-  </button>
+      <div hidden data-share-links-target="result" class="mt-4 space-y-2">
+        <label for="shared-feed-links" class="text-sm font-semibold">Feed links</label>
+        <textarea id="shared-feed-links" data-share-links-target="output" readonly rows="5"
+          class="management-field font-mono"></textarea>
+        <button type="button" data-share-links-target="copyBtn" data-action="share-links#copy" class="reading-action">Copy</button>
+        <p role="status" data-share-links-target="copyStatus" class="text-sm text-text-2"></p>
+      </div>
 
-  <div class="space-y-3">
-    <textarea data-share-links-target="output" readonly rows="6"
-      class="hidden w-full rounded-xl bg-white/[0.02] border border-white/[0.08] text-text-2 text-sm p-4 font-mono resize-none focus:outline-none focus:border-accent/30"></textarea>
-
-    <button data-share-links-target="copyBtn" data-action="share-links#copy"
-      class="hidden w-full inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-medium border border-accent/30 text-accent hover:bg-accent/10 transition-colors">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-      </svg>
-      Copy
-    </button>
-  </div>
+      <div data-share-action class="sticky bottom-0 z-10 mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl
+        border border-accent/25 bg-baseBg-5 p-3 shadow-lg">
+        <p role="status" data-share-links-target="count" class="text-sm font-semibold text-text-1">0 selected</p>
+        <button type="button" data-share-links-target="generateBtn" data-action="share-links#generate"
+          class="reading-action management-primary" disabled>Get Links</button>
+      </div>
+    </div>
+  <% end %>
 </div>

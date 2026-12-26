@@ -1,50 +1,60 @@
-import { Controller } from '@hotwired/stimulus'
+import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ['checkbox', 'output', 'copyBtn', 'selectAll']
+  static targets = ["checkbox", "selectAll", "count", "generateBtn", "result", "output", "copyBtn", "copyStatus"]
 
   connect() {
-    this.outputTarget.classList.add('hidden')
+    this.updateSelection()
+  }
+
+  get visibleCheckboxes() {
+    return this.checkboxTargets.filter(checkbox => !checkbox.closest("[hidden]"))
   }
 
   toggleAll(event) {
-    const checked = event.target.checked
-    this.checkboxTargets.forEach(cb => cb.checked = checked)
+    for (const checkbox of this.visibleCheckboxes) {
+      checkbox.checked = event.target.checked
+    }
+    this.updateSelection()
+  }
+
+  syncSelectAll() {
+    const visible = this.visibleCheckboxes
+    const checked = visible.filter(checkbox => checkbox.checked).length
+    this.selectAllTarget.disabled = visible.length === 0
+    this.selectAllTarget.checked = checked > 0 && checked === visible.length
+    this.selectAllTarget.indeterminate = checked > 0 && checked < visible.length
+  }
+
+  updateSelection() {
+    const selected = this.checkboxTargets.filter(checkbox => checkbox.checked).length
+    this.countTarget.textContent = `${selected} selected`
+    this.generateBtnTarget.disabled = selected === 0
+    this.resultTarget.hidden = true
+    this.syncSelectAll()
   }
 
   generate() {
-    const urls = this.checkboxTargets
-      .filter(cb => cb.checked)
-      .map(cb => cb.value)
-
+    const urls = this.checkboxTargets.filter(checkbox => checkbox.checked).map(checkbox => checkbox.value)
     if (urls.length === 0) return
 
-    this.outputTarget.value = urls.join('\n')
-    this.outputTarget.classList.remove('hidden')
-    this.copyBtnTarget.classList.remove('hidden')
+    this.outputTarget.value = urls.join("\n")
+    this.copyBtnTarget.textContent = "Copy"
+    this.copyStatusTarget.textContent = ""
+    this.resultTarget.hidden = false
     this.outputTarget.focus()
     this.outputTarget.select()
   }
 
-  copy() {
-    const textarea = this.outputTarget
-    textarea.select()
-    navigator.clipboard.writeText(textarea.value)
-
-    const original = this.copyBtnTarget.innerHTML
-    this.copyBtnTarget.innerHTML = `
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-      </svg>
-      Copied!
-    `
-    this.copyBtnTarget.classList.remove('border-accent/30', 'text-accent')
-    this.copyBtnTarget.classList.add('border-emerald-500/30', 'text-emerald-400')
-
-    setTimeout(() => {
-      this.copyBtnTarget.innerHTML = original
-      this.copyBtnTarget.classList.remove('border-emerald-500/30', 'text-emerald-400')
-      this.copyBtnTarget.classList.add('border-accent/30', 'text-accent')
-    }, 2000)
+  async copy() {
+    try {
+      await navigator.clipboard.writeText(this.outputTarget.value)
+      this.copyBtnTarget.textContent = "Copied!"
+      this.copyStatusTarget.textContent = "Links copied to the clipboard."
+    } catch {
+      this.outputTarget.focus()
+      this.outputTarget.select()
+      this.copyStatusTarget.textContent = "Could not copy automatically. Copy the selected links manually."
+    }
   }
 }

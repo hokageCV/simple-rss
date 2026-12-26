@@ -21,8 +21,9 @@ class ResponsiveLayoutTest < ApplicationSystemTestCase
     )
     article = articles(:one)
     paths = [
-      feeds_path, new_feed_path, edit_feed_path(feed), share_feeds_path,
-      new_folder_path, edit_folder_path(folder), new_article_path, edit_article_path(article),
+      feeds_path, feed_path(feed), new_feed_path, edit_feed_path(feed), share_feeds_path,
+      folders_path, folder_path(folder), new_folder_path, edit_folder_path(folder),
+      new_article_path, edit_article_path(article),
       profile_user_path(@user)
     ]
 
@@ -32,7 +33,15 @@ class ResponsiveLayoutTest < ApplicationSystemTestCase
         visit path
         assert_current_path path
         assert_selector "main h1"
-        assert_selector "#folder_feed_ids + .ts-wrapper .item", text: feed.name if path == edit_folder_path(folder)
+        assert_checked_field "folder_feed_#{feed.id}" if path == edit_folder_path(folder)
+        if path == feed_path(feed)
+          find("summary", text: "More actions").send_keys(:enter)
+          assert_button "Fetch All"
+        end
+        if path == edit_feed_path(feed)
+          find("summary", text: "Advanced settings").send_keys(:space)
+          assert_field "Fetch interval (days)"
+        end
         page_widths = page.evaluate_script(<<~JS)
           (() => {
             const root = document.documentElement
@@ -44,6 +53,22 @@ class ResponsiveLayoutTest < ApplicationSystemTestCase
       end
 
       assert_equal paths.index_with { [ width, 0, 0 ] }, measurements
+    end
+  end
+
+  test "share actions stay in view while scrolling a long list at both widths" do
+    24.times do |index|
+      @user.feeds.create!(name: "Subscription #{index}", url: "https://example.com/#{index}")
+    end
+
+    [ 375, 1280 ].each do |width|
+      set_viewport(width)
+      visit share_feeds_path
+      assert_button "Get Links", disabled: true
+      assert_selector "html:not([data-turbo-preview])", visible: :all
+      assert_share_bar_in_view
+      page.execute_script("window.scrollTo(0, 500)")
+      assert_share_bar_in_view
     end
   end
 
@@ -120,6 +145,15 @@ class ResponsiveLayoutTest < ApplicationSystemTestCase
   end
 
   private
+
+  def assert_share_bar_in_view
+    assert page.evaluate_script(<<~JS)
+      (() => {
+        const bar = document.querySelector("[data-share-action]").getBoundingClientRect()
+        return bar.top >= 0 && bar.bottom <= window.innerHeight
+      })()
+    JS
+  end
 
   def set_viewport(width)
     page.driver.browser.execute_cdp(

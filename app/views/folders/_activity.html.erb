@@ -1,0 +1,7 @@
+<div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+  <span class="text-text-2"><%= pluralize(feeds.size, "feed") %></span>
+  <span class="<%= unread_count.positive? ? "font-semibold text-accent" : "text-text-2" %>">
+    <%= unread_count %> recent unread
+  </span>
+  <%= render "feeds/last_refresh", refreshed_at: feeds.filter_map(&:last_refreshed_at).max %>
+</div>

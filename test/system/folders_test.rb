@@ -19,31 +19,41 @@ class FoldersTest < ApplicationSystemTestCase
     within "#folders" do
       click_link "Reading List"
     end
-    assert_selector "h2", text: "Reading List", exact_text: true
+    assert_selector "h1", text: "Reading List", exact_text: true
+    assert_text "No feeds in this folder"
   end
 
   test "adds and removes a feed from a folder" do
     folder = @user.folders.create!(name: "Reading List")
     feed = feeds(:one)
+    feed.update!(name: "A searchable subscription", last_refreshed_at: 2.hours.ago)
+    second = @user.feeds.create!(name: "Second subscription", url: "https://example.com/second")
     article = articles(:one)
     article.update!(title: "Folder membership article", published_at: 1.hour.ago)
 
     visit folder_path(folder)
     assert_no_link article.title
-    click_link "Edit"
-    select feed.name, from: "folder_feed_ids"
+    click_link "Choose feeds"
+    fill_in "Find a feed", with: "searchable"
+    assert_no_text second.name
+    check "folder_feed_#{feed.id}"
+    fill_in "Find a feed", with: "Second"
+    assert_no_field "folder_feed_#{feed.id}"
     click_button "Update Folder"
 
     assert_link article.title, href: article_path(article)
+    assert_text "1 recent unread"
+    assert_selector "time"
     assert_equal [ feed.id ], folder.reload.feed_ids
 
     click_link "Edit"
-    assert_selector :select, "folder_feed_ids", selected: [ feed.name ]
-    unselect feed.name, from: "folder_feed_ids"
+    assert_checked_field "folder_feed_#{feed.id}"
+    uncheck "folder_feed_#{feed.id}"
     click_button "Update Folder"
 
     assert_current_path folder_path(folder)
     assert_text "Folder was successfully updated."
+    assert_text "No feeds in this folder"
     assert_no_link article.title
     assert_empty folder.reload.feed_ids
   end
@@ -109,6 +119,7 @@ class FoldersTest < ApplicationSystemTestCase
 
     assert_no_link article.title
     assert_current_path folder_path(folder)
+    assert_text "You’re caught up in this folder"
     assert_equal "read", article.reload.status
     assert_equal "unread", other_article.reload.status
   end
@@ -122,7 +133,7 @@ class FoldersTest < ApplicationSystemTestCase
     click_button "Update Folder"
 
     assert_current_path folder_path(folder)
-    assert_selector "h2", text: "Weekend Reading", exact_text: true
+    assert_selector "h1", text: "Weekend Reading", exact_text: true
     assert_equal "Weekend Reading", folder.reload.name
   end
 

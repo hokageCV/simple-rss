@@ -30,7 +30,8 @@
     <p class="mt-0.5 text-xs text-text-4 [overflow-wrap:anywhere]"><%= feed.url %></p>
   </div>
 
-  <div class="col-start-2 shrink-0 sm:text-right">
-    <span class="text-xs text-text-4"><%= feed.articles.unread.size %> unread</span>
+  <div class="col-start-2 shrink-0 space-y-1 text-xs sm:text-right">
+    <p class="<%= unread_count.positive? ? "font-semibold text-accent" : "text-text-2" %>"><%= unread_count %> unread</p>
+    <%= render "feeds/last_refresh", refreshed_at: feed.last_refreshed_at %>
   </div>
 </div>

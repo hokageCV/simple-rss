@@ -1,0 +1,7 @@
+<p class="text-text-2">
+  <% if refreshed_at %>
+    Last refreshed <%= time_tag refreshed_at, refreshed_at.to_fs(:long) %>
+  <% else %>
+    Never refreshed
+  <% end %>
+</p>

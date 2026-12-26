@@ -1,6 +1,6 @@
 <%= form_with(model: folder, class: "contents", local: true) do |form| %>
   <% if folder.errors.any? %>
-    <div class="p-4 mb-6 rounded-lg border border-red-500/20 bg-red-500/5 text-red-400">
+    <div role="alert" class="p-4 mb-6 rounded-lg border border-red-500/20 bg-red-500/5 text-red-400">
       <h2 class="text-sm font-medium mb-2"><%= pluralize(folder.errors.count, "error") %> prohibited this folder from being saved:</h2>
       <ul class="list-disc list-inside text-xs space-y-0.5 [overflow-wrap:anywhere]">
         <% folder.errors.each do |error| %>
@@ -15,14 +15,38 @@
     <%= form.text_field :name, class: "w-full px-3 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-text-2 text-sm placeholder:text-text-4/50 focus:outline-none focus:border-accent/40 transition-colors" %>
   </div>
 
-  <% if @folder.persisted? %>
-    <div class="mb-6">
-      <%= form.label :feed_ids, class: "block text-xs font-medium text-text-4 uppercase tracking-wider mb-1.5" %>
-      <%= select_tag "folder[feed_ids][]",
-        options_from_collection_for_select(@user.feeds.alphabetically, :id, :name, @folder.feed_ids),
-        multiple: true, id: "folder_feed_ids", class: "w-full" %>
-    </div>
-  <% end %>
+  <fieldset class="mb-5 min-w-0 rounded-xl border border-white/10 p-3">
+    <legend class="px-1 text-sm font-semibold">Feeds in this folder</legend>
+    <%= hidden_field_tag "folder[feed_ids][]", "", id: nil %>
+    <% if @feed_choices.empty? %>
+      <p class="text-sm text-text-2">You can save an empty folder and add subscriptions later.</p>
+      <%= link_to "New Feed", new_feed_path, class: "reading-action mt-2" %>
+    <% else %>
+      <div data-controller="filter-list">
+        <label for="folder-feed-search" class="mb-1 block text-sm">Find a feed</label>
+        <input id="folder-feed-search" type="search" placeholder="Name or URL" class="management-field"
+          data-filter-list-target="query" data-action="input->filter-list#filter"
+          aria-controls="folder-feed-choices" aria-describedby="folder-feed-help">
+        <p id="folder-feed-help" class="mb-3 mt-1 text-sm text-text-2">Checked feeds stay selected when you search.</p>
+        <ul id="folder-feed-choices" class="space-y-1">
+          <% @feed_choices.each do |feed| %>
+            <li data-filter-list-target="row">
+              <label class="flex cursor-pointer items-start gap-3 rounded-lg bg-white/[0.03] p-3 hover:bg-white/5">
+                <%= check_box_tag "folder[feed_ids][]", feed.id, @selected_feed_ids.include?(feed.id),
+                  id: "folder_feed_#{feed.id}", class: "mt-1 h-4 w-4 shrink-0 accent-accent",
+                  aria: { labelledby: "folder_feed_name_#{feed.id}" } %>
+                <span class="min-w-0 [overflow-wrap:anywhere]">
+                  <span id="folder_feed_name_<%= feed.id %>" class="block text-sm font-semibold"><%= feed.name %></span>
+                  <span class="block text-xs text-text-2"><%= feed.url %></span>
+                </span>
+              </label>
+            </li>
+          <% end %>
+        </ul>
+        <p hidden role="status" data-filter-list-target="empty" class="text-sm text-text-2">No matching feeds.</p>
+      </div>
+    <% end %>
+  </fieldset>
 
   <div class="flex flex-wrap items-center gap-3">
     <%= form.submit class: "px-5 py-2.5 rounded-lg text-sm font-medium bg-accent/90 text-white hover:bg-accent transition-colors cursor-pointer" %>

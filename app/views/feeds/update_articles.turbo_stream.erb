@@ -1,6 +1,9 @@
 <%= turbo_stream.update "feed-refresh-status" do %>
   <span data-turbo-temporary><%= @refresh_message %></span>
 <% end %>
+<%= turbo_stream.update "feed-details-status" do %>
+  <%= render "feeds/details_status", feed: @feed, unread_count: @unread_count %>
+<% end %>
 <% if @articles %>
   <%= turbo_stream.update "article-list" do %>
     <%= render "feeds/article_list", articles: @articles, show_all: true %>

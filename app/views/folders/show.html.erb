@@ -1,4 +1,5 @@
-<div class="mx-auto max-w-4xl w-full px-4"
+<% content_for :title, @folder.name %>
+<div class="mx-auto max-w-4xl w-full sm:px-4"
   data-controller="reading-navigation" data-action="keydown->reading-navigation#move">
   <% if notice.present? %>
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
@@ -8,16 +9,19 @@
   <% end %>
 
   <div class="flex flex-col gap-3 mb-6">
-    <h2 class="text-3xl"><%= @folder.name %></h2>
+    <div>
+      <h1 class="text-3xl font-semibold [overflow-wrap:anywhere]"><%= @folder.name %></h1>
+      <%= render "folders/activity", feeds: @feeds, unread_count: @unread_count %>
+    </div>
     <div class="flex flex-wrap items-center gap-2">
       <%= button_to mark_all_as_read_folder_path,
         method: :patch,
-        class: "inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-accent/90 text-white hover:bg-accent transition-colors" do %>
+        class: "reading-action management-primary" do %>
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
         </svg>
         Mark All Read
-      <% end %>
+      <% end if @unread_count.positive? %>
 
       <%= link_to edit_folder_path(@folder),
         class: "inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-white/[0.08] text-text-3 hover:text-text-1 hover:border-white/[0.16] transition-colors" do %>
@@ -34,7 +38,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
         </svg>
         Refresh
-      <% end %>
+      <% end if @feeds.any? { |feed| !feed.is_paused? } %>
 
       <%= button_to @folder,
         method: :delete,
@@ -49,7 +53,25 @@
   </div>
 
   <% if @article_page.articles.any? %>
-    <h2 class="text-2xl mt-10 mb-4">Your Feed</h2>
+    <h2 class="mb-4 mt-8 text-2xl font-semibold">Recent unread articles</h2>
+    <%= render "articles/article_page", page: @article_page %>
+  <% else %>
+    <section class="rounded-xl border border-accent/25 bg-baseBg-5/30 p-5">
+      <% if @feeds.empty? %>
+        <h2 class="text-xl font-semibold">No feeds in this folder</h2>
+        <p class="mt-1 text-sm text-text-2">Choose which subscriptions to read together.</p>
+        <%= link_to "Choose feeds", edit_folder_path(@folder), class: "reading-action management-primary mt-3" %>
+      <% elsif @feeds.all?(&:is_paused?) %>
+        <h2 class="text-xl font-semibold">All feeds in this folder are paused</h2>
+        <p class="mt-1 text-sm text-text-2">Resume a feed to see its recent unread articles here.</p>
+        <%= link_to "Manage feeds", feeds_path, class: "reading-action mt-3" %>
+      <% elsif @article_page.after_id %>
+        <h2 class="text-xl font-semibold">No more articles on this page</h2>
+        <%= link_to "Back to the folder", folder_path(@folder), class: "reading-action mt-3" %>
+      <% else %>
+        <h2 class="text-xl font-semibold">You’re caught up in this folder</h2>
+        <p class="mt-1 text-sm text-text-2">There are no recent unread articles in its active feeds.</p>
+      <% end %>
+    </section>
   <% end %>
-  <%= render "articles/article_page", page: @article_page %>
 </div>

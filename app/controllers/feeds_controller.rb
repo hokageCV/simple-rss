@@ -3,8 +3,28 @@ class FeedsController < ApplicationController
 
   # GET /feeds or /feeds.json
   def index
-    @active_feeds = Current.user.feeds.all.active.alphabetically
-    @paused_feeds = Current.user.feeds.all.paused.alphabetically
+    filters = params.permit(:q, :sort)
+    @query = filters[:q].to_s.strip.first(200)
+    @sort = filters[:sort].presence_in(%w[name unread refreshed]) || "name"
+    subscriptions = Current.user.feeds
+    @feeds = subscriptions.alphabetically.order(:id)
+    if @query.present?
+      pattern = "%#{Feed.sanitize_sql_like(@query)}%"
+      columns = Feed.arel_table
+      @feeds = @feeds.where(columns[:name].matches(pattern).or(columns[:url].matches(pattern)))
+    end
+    @feeds = @feeds.to_a
+    @subscription_count = @query.present? ? subscriptions.count : @feeds.size
+    @unread_counts = Article.owned_by(Current.user).unread.where(feed_id: @feeds.map(&:id)).group(:feed_id).count
+    @feeds = case @sort
+    when "unread"
+      @feeds.sort_by { |feed| [ -@unread_counts.fetch(feed.id, 0), feed.name.to_s.downcase, feed.id ] }
+    when "refreshed"
+      @feeds.sort_by { |feed| [ -feed.last_refreshed_at.to_f, feed.name.to_s.downcase, feed.id ] }
+    else
+      @feeds
+    end
+    @paused_feeds, @active_feeds = @feeds.partition(&:is_paused?)
   end
 
   def share
@@ -14,6 +34,7 @@ class FeedsController < ApplicationController
   # GET /feeds/1 or /feeds/1.json
   def show
     @articles = @feed.articles.owned_by(Current.user).unread.recent_first
+    @unread_count = @articles.load.size
   end
 
   # GET /feeds/new
@@ -27,27 +48,11 @@ class FeedsController < ApplicationController
 
   # POST /feeds or /feeds.json
   def create
-    result = FetchFeedService.new(feed_params[:url]).call
-
-    @feed = Current.user.feeds.build
-
-    @feed.name = result.dig(:feed_data, :name) || "No name"
-    @feed.url = result.dig(:feed_data, :url) || feed_params[:url]
-    @feed.generator = feed_generator(feed_params[:url])
-    @feed.skip_summarization = skip_summarization(@feed.generator)
+    @feed = Current.user.feeds.build(feed_params.except(:generator))
+    saved = @feed.valid? && subscribe
 
     respond_to do |format|
-      if @feed.save
-        if result[:feed_data]&.dig(:articles).present?
-          SaveArticlesService.new(@feed, result[:feed_data][:articles]).call
-        end
-        @feed.update_columns(
-          etag: result[:etag],
-          last_modified: result[:last_modified],
-          content_hash: result[:content_hash],
-          last_refreshed_at: Time.current
-        )
-
+      if saved
         format.html { redirect_to @feed, notice: "Feed was successfully created." }
         format.json { render :show, status: :created, location: @feed }
       else
@@ -59,8 +64,16 @@ class FeedsController < ApplicationController
 
   # PATCH/PUT /feeds/1 or /feeds/1.json
   def update
+    saved = @feed.with_lock do
+      @feed.assign_attributes(feed_params)
+      if @feed.will_save_change_to_url?
+        @feed.assign_attributes(etag: nil, last_modified: nil, content_hash: nil, last_refreshed_at: nil)
+      end
+      @feed.save
+    end
+
     respond_to do |format|
-      if @feed.update(feed_params)
+      if saved
         format.html { redirect_to @feed, notice: "Feed was successfully updated." }
         format.json { render :show, status: :ok, location: @feed }
       else
@@ -81,20 +94,25 @@ class FeedsController < ApplicationController
       unchanged: "No new articles.",
       failed: "Could not refresh this feed. Please try again."
     }.fetch(result)
+    @unread_count = @feed.articles.owned_by(Current.user).unread.count
 
     respond_to do |format|
       format.turbo_stream
+      format.html do
+        flash_key = result == :failed ? :alert : :notice
+        redirect_to @feed, status: :see_other, flash: { flash_key => @refresh_message }
+      end
     end
   end
 
   def toggle_pause
     if @feed.update(is_paused: !@feed.is_paused)
-      flash.now[:notice] = "Feed was successfully #{ @feed.is_paused ? 'paused' : 'resumed' }."
+      flash[:notice] = "Feed was successfully #{@feed.is_paused ? 'paused' : 'resumed'}."
     else
-      flash.now[:alert] = "Failed to update feed status."
+      flash[:alert] = "Failed to update feed status."
     end
 
-    redirect_to @feed
+    redirect_to @feed, status: :see_other
   end
 
   # DELETE /feeds/1 or /feeds/1.json
@@ -120,6 +138,25 @@ class FeedsController < ApplicationController
     end
   end
 
+  def subscribe
+    result = FetchFeedService.new(@feed.url).call
+    data = result[:feed_data]
+    @feed.name = data&.dig(:name).presence || "No name"
+    @feed.generator = feed_generator(@feed.url)
+    @feed.skip_summarization = true if [ Feed::GENERATORS[:youtube], Feed::GENERATORS[:reddit] ].include?(@feed.generator)
+    if result[:status] == 200
+      @feed.assign_attributes(
+        etag: result[:etag], last_modified: result[:last_modified],
+        content_hash: result[:content_hash], last_refreshed_at: Time.current
+      )
+    end
+
+    return false unless @feed.save
+
+    SaveArticlesService.new(@feed, data[:articles]).call if data&.dig(:articles).present?
+    true
+  end
+
   def feed_generator(url)
     url = url.downcase
 
@@ -132,11 +169,5 @@ class FeedsController < ApplicationController
     else
       Feed::GENERATORS[:default]
     end
-  end
-
-  def skip_summarization(generator)
-    return true if [ Feed::GENERATORS[:youtube], Feed::GENERATORS[:reddit] ].include?(generator)
-
-    ActiveModel::Type::Boolean.new.cast(feed_params[:skip_summarization]) || false
   end
 end

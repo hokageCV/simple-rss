@@ -1,0 +1,4 @@
+<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+  <span class="font-semibold text-accent"><%= unread_count %> unread</span>
+  <%= render "feeds/last_refresh", refreshed_at: feed.last_refreshed_at %>
+</div>
