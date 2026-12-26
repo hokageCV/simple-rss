@@ -1,7 +1,7 @@
 <% content_for :title, "Share Feeds" %>
 
-<div class="max-w-3xl mx-auto px-4 py-8" data-controller="share-links">
-  <div class="flex items-center justify-between mb-8">
+<div class="max-w-3xl mx-auto py-4 sm:px-4 sm:py-8" data-controller="share-links">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
     <div>
       <h1 class="font-bold text-3xl text-text-1">Share Feeds</h1>
       <p class="text-sm text-text-4 mt-1">Select feeds to share their links</p>
@@ -26,9 +26,9 @@
 
   <div id="feeds" class="space-y-2 mb-6">
     <% @feeds.each do |feed| %>
-      <label class="group flex items-center gap-4 px-5 py-4 rounded-xl bg-white/[0.02] ring-1 ring-white/[0.04] hover:bg-white/[0.04] transition-colors cursor-pointer">
+      <label class="group flex cursor-pointer items-start gap-3 rounded-xl bg-white/[0.02] p-3 ring-1 ring-white/[0.04] transition-colors hover:bg-white/[0.04] sm:items-center sm:gap-4 sm:px-5 sm:py-4">
         <input type="checkbox" data-share-links-target="checkbox" value="<%= feed.url %>"
-          class="w-4 h-4 rounded border-white/[0.12] bg-white/[0.04] text-accent focus:ring-accent/30 flex-shrink-0">
+          class="mt-1 h-4 w-4 shrink-0 rounded border-white/[0.12] bg-white/[0.04] text-accent focus:ring-accent/30 sm:mt-0">
         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0
           <%= case feed.generator
               when 'youtube' then 'bg-red-500/15 text-red-400'
@@ -47,8 +47,8 @@
           <% end %>
         </div>
         <div class="flex-1 min-w-0">
-          <div class="text-sm font-medium text-text-2 truncate"><%= feed.name %></div>
-          <p class="text-xs text-text-4 truncate mt-0.5"><%= feed.url %></p>
+          <div class="text-sm font-medium text-text-2 [overflow-wrap:anywhere]"><%= feed.name %></div>
+          <p class="mt-0.5 text-xs text-text-4 [overflow-wrap:anywhere]"><%= feed.url %></p>
         </div>
       </label>
     <% end %>

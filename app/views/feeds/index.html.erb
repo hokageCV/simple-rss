@@ -1,4 +1,4 @@
-<div class="max-w-3xl mx-auto px-4 py-8">
+<div class="max-w-3xl mx-auto py-4 sm:px-4 sm:py-8">
   <% if notice.present? %>
     <div class="flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 mb-6" id="notice">
       <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -8,12 +8,12 @@
 
   <% content_for :title, "Feeds" %>
 
-  <div class="flex justify-between items-center mb-8">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
     <div>
       <h1 class="font-bold text-3xl text-text-1">Feeds</h1>
       <p class="text-sm text-text-4 mt-1"><%= @active_feeds.size + @paused_feeds.size %> subscriptions</p>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <%= link_to share_feeds_path,
         class: "inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium border border-white/[0.08] text-text-3 hover:text-text-1 hover:border-white/[0.16] transition-colors" do %>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

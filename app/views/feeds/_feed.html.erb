@@ -1,4 +1,4 @@
-<div id="<%= dom_id feed %>" class="group flex items-center gap-4 px-5 py-4 rounded-xl bg-white/[0.02] ring-1 ring-white/[0.04] hover:bg-white/[0.04] transition-colors">
+<div id="<%= dom_id feed %>" class="group grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-1 rounded-xl bg-white/[0.02] p-3 ring-1 ring-white/[0.04] transition-colors hover:bg-white/[0.04] sm:flex sm:items-center sm:gap-4 sm:px-5 sm:py-4">
   <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0
     <%= case feed.generator
         when 'youtube' then 'bg-red-500/15 text-red-400'
@@ -18,8 +18,8 @@
   </div>
 
   <div class="flex-1 min-w-0">
-    <div class="flex items-center gap-2">
-      <%= link_to feed.name, feed, class: "text-sm font-medium text-text-2 hover:text-accent transition-colors truncate" %>
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <%= link_to feed.name, feed, class: "text-sm font-medium text-text-2 hover:text-accent transition-colors [overflow-wrap:anywhere]" %>
       <% if feed.is_paused %>
         <span class="flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/15 text-amber-400">Paused</span>
       <% end %>
@@ -27,10 +27,10 @@
         <span class="flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-white/[0.04] text-text-4"><%= feed.generator.capitalize %></span>
       <% end %>
     </div>
-    <p class="text-xs text-text-4 truncate mt-0.5"><%= feed.url %></p>
+    <p class="mt-0.5 text-xs text-text-4 [overflow-wrap:anywhere]"><%= feed.url %></p>
   </div>
 
-  <div class="flex-shrink-0 text-right">
+  <div class="col-start-2 shrink-0 sm:text-right">
     <span class="text-xs text-text-4"><%= feed.articles.unread.size %> unread</span>
   </div>
 </div>

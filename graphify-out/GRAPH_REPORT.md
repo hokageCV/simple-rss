@@ -1,16 +1,16 @@
 # Graph Report - simple-rss  (2026-12-26)
 
 ## Corpus Check
-- 147 files · ~18,743 words
+- 148 files · ~19,169 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 605 nodes · 787 edges · 116 communities (49 shown, 67 thin omitted)
+- 611 nodes · 795 edges · 116 communities (50 shown, 66 thin omitted)
 - Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 90 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7afb0e1d`
+- Built from commit: `cebbdf3d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -121,7 +121,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (116 total, 67 thin omitted)
+## Communities (116 total, 66 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.07
@@ -151,6 +151,10 @@ Nodes (4): getContent(), startSpeech(), togglePlayPause(), updatePlayPauseButton
 Cohesion: 0.46
 Nodes (7): get_session(), main(), page_error(), Closed-loop HTTP client for bin/benchmark. Uses only the Python standard library, request(), run_stage(), snapshot()
 
+### Community 13 - "Community 13"
+Cohesion: 0.39
+Nodes (6): closeDrawer(), dismissBackdrop(), drawerClosed(), resize(), toggleDesktop(), toggleShortcut()
+
 ### Community 18 - "Community 18"
 Cohesion: 0.50
 Nodes (3): confirmButton, dialog, messageElement
@@ -164,23 +168,23 @@ Cohesion: 0.18
 Nodes (3): e(), S, t
 
 ### Community 86 - "Community 86"
-Cohesion: 0.08
-Nodes (5): FeedsController, set_cost(), Current, RefreshFeedService, ApplicationSystemTestCase
+Cohesion: 0.07
+Nodes (6): FeedsController, set_cost(), Current, RefreshFeedService, SummarizeArticle, ApplicationSystemTestCase
 
 ## Knowledge Gaps
 - **34 isolated node(s):** `$schema`, `type`, `enabled`, `command`, `type` (+29 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **67 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **66 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `Community 1` to `Community 0`, `Community 65`, `Community 2`, `Community 99`, `Community 6`, `Community 108`, `Community 109`, `Community 113`, `Community 115`, `Community 86`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Why does `User` connect `Community 1` to `Community 0`, `Community 2`, `Community 99`, `Community 6`, `Community 108`, `Community 109`, `Community 113`, `Community 115`, `Community 86`?**
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Why does `Error` connect `Community 0` to `Community 2`, `Community 3`, `Community 109`, `Community 116`, `Community 86`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
-- **Why does `ce` connect `Community 15` to `Community 63`?**
   _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `ce` connect `Community 15` to `Community 63`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Are the 23 inferred relationships involving `User` (e.g. with `.set_current_user()` and `.matches?()`) actually correct?**
   _`User` has 23 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `type`, `enabled` to the rest of the system?**

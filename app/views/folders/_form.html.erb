@@ -2,7 +2,7 @@
   <% if folder.errors.any? %>
     <div class="p-4 mb-6 rounded-lg border border-red-500/20 bg-red-500/5 text-red-400">
       <h2 class="text-sm font-medium mb-2"><%= pluralize(folder.errors.count, "error") %> prohibited this folder from being saved:</h2>
-      <ul class="list-disc list-inside text-xs space-y-0.5">
+      <ul class="list-disc list-inside text-xs space-y-0.5 [overflow-wrap:anywhere]">
         <% folder.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -20,11 +20,11 @@
       <%= form.label :feed_ids, class: "block text-xs font-medium text-text-4 uppercase tracking-wider mb-1.5" %>
       <%= select_tag "folder[feed_ids][]",
         options_from_collection_for_select(@user.feeds.alphabetically, :id, :name, @folder.feed_ids),
-        multiple: true, id: "folder_feed_ids" %>
+        multiple: true, id: "folder_feed_ids", class: "w-full" %>
     </div>
   <% end %>
 
-  <div class="flex items-center gap-3">
+  <div class="flex flex-wrap items-center gap-3">
     <%= form.submit class: "px-5 py-2.5 rounded-lg text-sm font-medium bg-accent/90 text-white hover:bg-accent transition-colors cursor-pointer" %>
     <%= link_to "Cancel", folder.persisted? ? folder_path(folder) : folders_path, class: "px-5 py-2.5 rounded-lg text-sm font-medium border border-white/[0.08] text-text-3 hover:text-text-1 hover:border-white/[0.16] transition-colors" %>
   </div>

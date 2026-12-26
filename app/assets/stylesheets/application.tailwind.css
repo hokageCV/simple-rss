@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+.navigation-control {
+  @apply flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-text-1 hover:bg-white/10;
+}
+
+.navigation-control:focus-visible {
+  @apply outline outline-2 -outline-offset-2 outline-accent;
+}
+
+.navigation-control[aria-current] {
+  @apply bg-accent/15 font-semibold text-white ring-1 ring-inset ring-accent/40;
+}
+
 .custom-select,
 .custom-select::picker(select) {
   appearance: base-select;

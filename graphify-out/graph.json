@@ -360,7 +360,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "controllers_articles_controller_articlescontroller_summary",
-      "community": 113,
+      "community": 2,
       "norm_label": ".summary()"
     },
     {
@@ -1270,7 +1270,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "helpers_articles_helper_render_summary",
-      "community": 113,
+      "community": 2,
       "norm_label": "render_summary()"
     },
     {
@@ -1924,44 +1924,74 @@
       "norm_label": "sidebar_controller.js"
     },
     {
-      "label": "connect()",
+      "label": "openDrawer()",
       "file_type": "code",
       "source_file": "app/javascript/controllers/sidebar_controller.js",
-      "source_location": "L5",
+      "source_location": "L6",
       "_origin": "ast",
-      "id": "controllers_sidebar_controller_connect",
+      "id": "controllers_sidebar_controller_opendrawer",
       "community": 13,
-      "norm_label": "connect()"
+      "norm_label": "opendrawer()"
     },
     {
-      "label": "disconnect()",
+      "label": "closeDrawer()",
       "file_type": "code",
       "source_file": "app/javascript/controllers/sidebar_controller.js",
-      "source_location": "L9",
+      "source_location": "L11",
       "_origin": "ast",
-      "id": "controllers_sidebar_controller_disconnect",
+      "id": "controllers_sidebar_controller_closedrawer",
       "community": 13,
-      "norm_label": "disconnect()"
+      "norm_label": "closedrawer()"
     },
     {
-      "label": "handleShortcut()",
+      "label": "drawerClosed()",
       "file_type": "code",
       "source_file": "app/javascript/controllers/sidebar_controller.js",
-      "source_location": "L13",
+      "source_location": "L18",
       "_origin": "ast",
-      "id": "controllers_sidebar_controller_handleshortcut",
+      "id": "controllers_sidebar_controller_drawerclosed",
       "community": 13,
-      "norm_label": "handleshortcut()"
+      "norm_label": "drawerclosed()"
     },
     {
-      "label": "toggle()",
+      "label": "dismissBackdrop()",
       "file_type": "code",
       "source_file": "app/javascript/controllers/sidebar_controller.js",
-      "source_location": "L20",
+      "source_location": "L22",
       "_origin": "ast",
-      "id": "controllers_sidebar_controller_toggle",
+      "id": "controllers_sidebar_controller_dismissbackdrop",
       "community": 13,
-      "norm_label": "toggle()"
+      "norm_label": "dismissbackdrop()"
+    },
+    {
+      "label": "resize()",
+      "file_type": "code",
+      "source_file": "app/javascript/controllers/sidebar_controller.js",
+      "source_location": "L26",
+      "_origin": "ast",
+      "id": "controllers_sidebar_controller_resize",
+      "community": 13,
+      "norm_label": "resize()"
+    },
+    {
+      "label": "toggleDesktop()",
+      "file_type": "code",
+      "source_file": "app/javascript/controllers/sidebar_controller.js",
+      "source_location": "L30",
+      "_origin": "ast",
+      "id": "controllers_sidebar_controller_toggledesktop",
+      "community": 13,
+      "norm_label": "toggledesktop()"
+    },
+    {
+      "label": "toggleShortcut()",
+      "file_type": "code",
+      "source_file": "app/javascript/controllers/sidebar_controller.js",
+      "source_location": "L37",
+      "_origin": "ast",
+      "id": "controllers_sidebar_controller_toggleshortcut",
+      "community": 13,
+      "norm_label": "toggleshortcut()"
     },
     {
       "label": "stale_article_cleaner_controller.js",
@@ -3150,7 +3180,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_summarize_article",
-      "community": 65,
+      "community": 86,
       "norm_label": "summarize_article.rb"
     },
     {
@@ -3160,7 +3190,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle",
-      "community": 65,
+      "community": 86,
       "norm_label": "summarizearticle"
     },
     {
@@ -3180,7 +3210,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle_call",
-      "community": 65,
+      "community": 86,
       "norm_label": ".call()"
     },
     {
@@ -3190,7 +3220,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle_summarize_instructions",
-      "community": 65,
+      "community": 86,
       "norm_label": ".summarize_instructions()"
     },
     {
@@ -3200,7 +3230,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "services_summarize_article_summarizearticle_handle_gem_error",
-      "community": 65,
+      "community": 86,
       "norm_label": ".handle_gem_error()"
     },
     {
@@ -5917,7 +5947,7 @@
       "label": ".register()",
       "file_type": "code",
       "source_file": "test/system/authentication_test.rb",
-      "source_location": "L61",
+      "source_location": "L64",
       "_origin": "ast",
       "id": "system_authentication_test_authenticationtest_register",
       "community": 5,
@@ -5927,7 +5957,7 @@
       "label": ".sign_in_with()",
       "file_type": "code",
       "source_file": "test/system/authentication_test.rb",
-      "source_location": "L70",
+      "source_location": "L73",
       "_origin": "ast",
       "id": "system_authentication_test_authenticationtest_sign_in_with",
       "community": 5,
@@ -5937,7 +5967,7 @@
       "label": ".assert_signed_in_as()",
       "file_type": "code",
       "source_file": "test/system/authentication_test.rb",
-      "source_location": "L77",
+      "source_location": "L80",
       "_origin": "ast",
       "id": "system_authentication_test_authenticationtest_assert_signed_in_as",
       "community": 5,
@@ -5947,7 +5977,7 @@
       "label": ".assert_signed_out()",
       "file_type": "code",
       "source_file": "test/system/authentication_test.rb",
-      "source_location": "L85",
+      "source_location": "L88",
       "_origin": "ast",
       "id": "system_authentication_test_authenticationtest_assert_signed_out",
       "community": 5,
@@ -6012,6 +6042,36 @@
       "id": "system_profile_test_profiletest",
       "community": 111,
       "norm_label": "profiletest"
+    },
+    {
+      "label": "responsive_layout_test.rb",
+      "file_type": "code",
+      "source_file": "test/system/responsive_layout_test.rb",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "system_responsive_layout_test",
+      "community": 65,
+      "norm_label": "responsive_layout_test.rb"
+    },
+    {
+      "label": "ResponsiveLayoutTest",
+      "file_type": "code",
+      "source_file": "test/system/responsive_layout_test.rb",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "system_responsive_layout_test_responsivelayouttest",
+      "community": 65,
+      "norm_label": "responsivelayouttest"
+    },
+    {
+      "label": ".set_viewport()",
+      "file_type": "code",
+      "source_file": "test/system/responsive_layout_test.rb",
+      "source_location": "L124",
+      "_origin": "ast",
+      "id": "system_responsive_layout_test_responsivelayouttest_set_viewport",
+      "community": 65,
+      "norm_label": ".set_viewport()"
     },
     {
       "label": "test_helper.rb",
@@ -6353,9 +6413,9 @@
       "source_file": "app/controllers/articles_controller.rb",
       "source_location": "L136",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "controllers_articles_controller_articlescontroller",
-      "target": "controllers_articles_controller_articlescontroller_owned_articles",
-      "confidence_score": 1.0
+      "target": "controllers_articles_controller_articlescontroller_owned_articles"
     },
     {
       "relation": "method",
@@ -8541,52 +8601,115 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/javascript/controllers/sidebar_controller.js",
-      "source_location": "L5",
+      "source_location": "L11",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "controllers_sidebar_controller",
-      "target": "controllers_sidebar_controller_connect"
+      "target": "controllers_sidebar_controller_closedrawer"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/javascript/controllers/sidebar_controller.js",
-      "source_location": "L9",
+      "source_location": "L22",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "controllers_sidebar_controller",
-      "target": "controllers_sidebar_controller_disconnect"
+      "target": "controllers_sidebar_controller_dismissbackdrop"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/javascript/controllers/sidebar_controller.js",
-      "source_location": "L13",
+      "source_location": "L18",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "controllers_sidebar_controller",
-      "target": "controllers_sidebar_controller_handleshortcut"
+      "target": "controllers_sidebar_controller_drawerclosed"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/javascript/controllers/sidebar_controller.js",
-      "source_location": "L20",
+      "source_location": "L6",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "controllers_sidebar_controller",
-      "target": "controllers_sidebar_controller_toggle"
+      "target": "controllers_sidebar_controller_opendrawer"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/javascript/controllers/sidebar_controller.js",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "controllers_sidebar_controller",
+      "target": "controllers_sidebar_controller_resize"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/javascript/controllers/sidebar_controller.js",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "controllers_sidebar_controller",
+      "target": "controllers_sidebar_controller_toggledesktop"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/javascript/controllers/sidebar_controller.js",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "controllers_sidebar_controller",
+      "target": "controllers_sidebar_controller_toggleshortcut"
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/javascript/controllers/sidebar_controller.js",
-      "source_location": "L16",
+      "source_location": "L15",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "controllers_sidebar_controller_handleshortcut",
-      "target": "controllers_sidebar_controller_toggle"
+      "source": "controllers_sidebar_controller_closedrawer",
+      "target": "controllers_sidebar_controller_drawerclosed"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/javascript/controllers/sidebar_controller.js",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "controllers_sidebar_controller_dismissbackdrop",
+      "target": "controllers_sidebar_controller_closedrawer"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/javascript/controllers/sidebar_controller.js",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "controllers_sidebar_controller_resize",
+      "target": "controllers_sidebar_controller_closedrawer"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/javascript/controllers/sidebar_controller.js",
+      "source_location": "L41",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "controllers_sidebar_controller_toggleshortcut",
+      "target": "controllers_sidebar_controller_toggledesktop"
     },
     {
       "relation": "contains",
@@ -14212,6 +14335,26 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "test/system/responsive_layout_test.rb",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "system_responsive_layout_test",
+      "target": "system_responsive_layout_test_responsivelayouttest"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "test/system/responsive_layout_test.rb",
+      "source_location": "L124",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "system_responsive_layout_test_responsivelayouttest",
+      "target": "system_responsive_layout_test_responsivelayouttest_set_viewport"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "test/test_helper.rb",
       "source_location": "L18",
       "weight": 1.0,
@@ -14241,5 +14384,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "7afb0e1d810667e37c6b95fda95821405d1bbe1f"
+  "built_at_commit": "cebbdf3da637b08777bce6f4461498808fac9687"
 }

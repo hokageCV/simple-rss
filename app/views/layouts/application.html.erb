@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" class="[color-scheme:dark]">
   <head>
     <title><%= content_for(:title) || "Simple Rss" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -27,11 +27,16 @@
   </head>
 
   <body class='bg-baseBg-8 text-text-1 min-h-screen w-auto font-transitional'>
-    <div class='flex min-h-screen'>
+    <a href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-20 focus:rounded-lg focus:bg-baseBg-5 focus:px-4 focus:py-2">
+      Skip to content
+    </a>
+    <div class="min-h-screen md:flex" <% if Current.user %>data-controller="sidebar"
+      data-action="resize@window->sidebar#resize turbo:before-cache@document->sidebar#closeDrawer keydown.ctrl+d@window->sidebar#toggleShortcut"<% end %>>
       <% if Current.user.present? %>
         <%= render 'shared/sidebar' %>
       <% end %>
-      <main class='flex-1 px-7 pt-7 pb-3'>
+      <main id="main-content" tabindex="-1" class="min-w-0 flex-1 scroll-mt-16 px-4 pt-5 pb-3 md:px-7 md:pt-7">
         <%= yield %>
       </main>
     </div>

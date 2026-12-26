@@ -155,9 +155,9 @@
     "semantic_hash": ""
   },
   "app/javascript/controllers/sidebar_controller.js": {
-    "mtime": 1777131569.7813296,
-    "ast_hash": "c2bca48a27c2b07d275b0a7d95548711",
-    "semantic_hash": "c2bca48a27c2b07d275b0a7d95548711"
+    "mtime": 1798268112.7307065,
+    "ast_hash": "b02147199645c09afd30d25feede2efd",
+    "semantic_hash": ""
   },
   "app/javascript/controllers/stale_article_cleaner_controller.js": {
     "mtime": 1779029914.5685222,
@@ -670,8 +670,8 @@
     "semantic_hash": ""
   },
   "test/system/authentication_test.rb": {
-    "mtime": 1797542370.4137208,
-    "ast_hash": "5fe6f17962ff8fa4f60f438afd555c49",
+    "mtime": 1798268203.597338,
+    "ast_hash": "cfc8ea11ea83f1783f6fe2cb9206c7fa",
     "semantic_hash": ""
   },
   "test/fixtures/files/tom-select/tom-select.js": {
@@ -732,6 +732,11 @@
   "script/benchmark/profiler.rb": {
     "mtime": 1798266532.0475862,
     "ast_hash": "970281efb9dc9b0a170dead87255ae48",
+    "semantic_hash": ""
+  },
+  "test/system/responsive_layout_test.rb": {
+    "mtime": 1798268112.7307065,
+    "ast_hash": "b8797fc4dc3a33b0c4d09236e14f7dd2",
     "semantic_hash": ""
   }
 }

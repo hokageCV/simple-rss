@@ -1,27 +1,43 @@
 import { Controller } from '@hotwired/stimulus'
 
-// Connects to data-controller="sidebar"
 export default class extends Controller {
-  connect() {
-    document.addEventListener('keydown', this.handleShortcut.bind(this))
+  static targets = ['drawer', 'openButton', 'desktop', 'collapseButton']
+
+  openDrawer() {
+    this.drawerTarget.showModal()
+    this.openButtonTarget.setAttribute('aria-expanded', 'true')
   }
 
-  disconnect() {
-    document.removeEventListener('keydown', this.handleShortcut.bind(this))
+  closeDrawer() {
+    if (!this.drawerTarget.open) return
+
+    this.drawerTarget.close()
+    this.drawerClosed()
   }
 
-  handleShortcut(e) {
-    if (e.ctrlKey && e.key === 'd') {
-      e.preventDefault()
-      this.toggle(e)
-    }
+  drawerClosed() {
+    this.openButtonTarget.setAttribute('aria-expanded', this.drawerTarget.open)
   }
 
-  toggle(e) {
-    e.preventDefault()
+  dismissBackdrop(event) {
+    if (event.target === this.drawerTarget) this.closeDrawer()
+  }
 
-    let newState = this.element.dataset.expanded === 'true' ? 'false' : 'true'
-    this.element.dataset.expanded = newState
-    document.cookie = `sidebar_expanded=${newState}`
+  resize() {
+    if (!this.openButtonTarget.getClientRects().length) this.closeDrawer()
+  }
+
+  toggleDesktop() {
+    const collapsed = this.desktopTarget.dataset.collapsed !== 'true'
+    this.desktopTarget.dataset.collapsed = collapsed
+    this.collapseButtonTarget.setAttribute('aria-pressed', collapsed)
+    document.cookie = `sidebar_expanded=${collapsed}; path=/; SameSite=Lax`
+  }
+
+  toggleShortcut(event) {
+    if (!this.collapseButtonTarget.getClientRects().length) return
+
+    event.preventDefault()
+    this.toggleDesktop()
   }
 }

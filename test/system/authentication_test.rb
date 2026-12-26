@@ -5,9 +5,12 @@ class AuthenticationTest < ApplicationSystemTestCase
 
   test "expanding the sidebar persists across navigation and logout ends the session" do
     sign_in_as
-    find("[data-action='click->sidebar#toggle']").click
+    click_button "Collapse sidebar"
+    assert_selector "aside[data-collapsed='true']"
+    click_button "Collapse sidebar"
     click_link "Feeds"
     assert_current_path feeds_path
+    assert_selector "aside[data-collapsed='false']"
     click_button "Logout"
     assert_current_path new_session_path
     assert_signed_out

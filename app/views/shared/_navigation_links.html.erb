@@ -1,0 +1,36 @@
+<% destinations = [
+  ["Home", root_path, "home", "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"],
+  ["Feeds", feeds_path, "feeds", "M4 5a15 15 0 0115 15M4 11a9 9 0 019 9M4 19h.01"],
+  ["Folders", folders_path, "folders", "M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"],
+  ["Articles", articles_path, "articles", "M5 3h10l4 4v14H5V3zM9 11h6m-6 4h6"],
+  ["Profile & settings", profile_user_path(Current.user), "users",
+   "M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0"]
+] %>
+<nav aria-label="Main navigation" class="flex flex-1 flex-col">
+  <ul class="space-y-1">
+    <% destinations.each do |label, path, section, icon| %>
+      <% current = if current_page?(path) || (section == "home" && current_page?(home_index_path))
+        "page"
+      elsif section == controller_name
+        "location"
+      end %>
+      <li>
+        <%= link_to path, class: "navigation-control w-full [[data-collapsed=true]_&]:justify-center",
+          title: label, aria: { current: current } do %>
+          <svg aria-hidden="true" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= icon %>"/>
+          </svg>
+          <span class="[[data-collapsed=true]_&]:sr-only"><%= label %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <%= button_to session_path, method: :delete, form_class: "mt-auto pt-3", title: "Logout",
+    class: "navigation-control w-full border-t border-white/10 [[data-collapsed=true]_&]:justify-center" do %>
+    <svg aria-hidden="true" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 8V4H4v16h10v-4m3-8 4 4-4 4m4-4H9"/>
+    </svg>
+    <span class="[[data-collapsed=true]_&]:sr-only">Logout</span>
+  <% end %>
+</nav>
