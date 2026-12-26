@@ -13,6 +13,49 @@ class ProfileTest < ApplicationSystemTestCase
     visit profile_user_path(@user)
   end
 
+  test "jumps between settings by keyboard at mobile width" do
+    @browser.execute_cdp(
+      "Emulation.setDeviceMetricsOverride", width: 375, height: 800, deviceScaleFactor: 1, mobile: false
+    )
+
+    within "#settings-sections" do
+      assert_selector "a[aria-current='location']", text: "Account"
+      assert_equal %w[Account Preferences AI Integrations Data], all("a").map(&:text)
+      find_link("Preferences").send_keys(:enter)
+    end
+
+    assert_selector "#preferences:target:focus"
+    assert_selector "#settings-sections a[aria-current='location']", text: "Preferences"
+    within "#preferences" do
+      find_link("All sections").send_keys(:enter)
+    end
+    assert_selector "#settings-sections:target:focus"
+    assert_equal 0, page.evaluate_script("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+
+    page.go_back
+    assert_equal "#preferences", page.evaluate_script("window.location.hash")
+    assert_selector "#settings-sections a[aria-current='location']", text: "Preferences"
+    assert page.evaluate_script(<<~JS)
+      (() => {
+        const bounds = document.querySelector("#preferences-heading").getBoundingClientRect()
+        return bounds.top >= 0 && bounds.bottom <= window.innerHeight
+      })()
+    JS
+  ensure
+    @browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+  end
+
+  test "keeps the existing OPML deep link and marks the data section current" do
+    visit profile_user_path(@user, anchor: "import-opml")
+
+    assert_selector "#data #import-opml:target"
+    assert_selector "#settings-sections a[aria-current='location'][href='#data']", text: "Data"
+    within "#import-opml" do
+      assert_equal "OPML file", find_field("opml_file").native.accessible_name
+      assert_button "Import"
+    end
+  end
+
   test "tests an AI key, saves the configuration, and removes it" do
     completion = stub_openai_response(model: OPENAI_MODEL, api_key: OPENAI_KEY, content: "ok")
 
