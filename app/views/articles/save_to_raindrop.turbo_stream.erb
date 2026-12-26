@@ -8,10 +8,10 @@
   <%= @article.status.capitalize %>
 <% end %>
 
-<%= turbo_stream.update dom_id(@article, :toggle_button) do %>
-  <%= render partial: "articles/toggle_button", locals: { article: @article } %>
+<%= turbo_stream.replace dom_id(@article, :toggle_button) do %>
+  <%= render "articles/toggle_button", article: @article, reading: @reading %>
 <% end %>
 
-<%= turbo_stream.update dom_id(@article, :title_link) do %>
+<%= turbo_stream.replace dom_id(@article, :title_link) do %>
   <%= render partial: "articles/title_link", locals: { article: @article } %>
 <% end %>

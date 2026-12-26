@@ -3,11 +3,24 @@ class ArticlesController < ApplicationController
 
   # GET /articles or /articles.json
   def index
-    @articles = owned_articles.unread.recent_first
+    @reading = ArticleReading.new(Current.user, reading_options, list: "articles")
+
+    respond_to do |format|
+      format.html do
+        @article_page = @reading.page
+        @has_feeds = Current.user.feeds.exists?
+      end
+      format.json { @articles = ArticlePage.ordered(@reading.scope) }
+    end
   end
 
   # GET /articles/1 or /articles/1.json
   def show
+    return unless request.format.html?
+
+    @reading = reading_context || ArticleReading.new(Current.user, { view: "all" }, list: "articles")
+    @previous_article = @reading.neighbor(@article, direction: :newer)
+    @next_article = @reading.neighbor(@article, direction: :older)
   end
 
   # GET /articles/new
@@ -35,18 +48,34 @@ class ArticlesController < ApplicationController
   end
 
   def toggle_status
-    @article.toggle_status!
-    source = params[:source]
+    @reading = reading_context
+    status = params[:status]
+    raise ActionController::BadRequest, "Invalid article status" if status && !Article::STATUSES.value?(status)
+
+    @article.with_lock do
+      if status
+        @article.update!(status: status)
+      else
+        @article.toggle_status!
+      end
+    end
 
     respond_to do |format|
       format.turbo_stream do
-        if source == "list_view"
-          render turbo_stream: turbo_stream.remove("article_#{@article.id}")
+        if params[:source] == "list_view"
+          render "toggle_list_status"
         else
           render "toggle_status"
         end
       end
-      format.html { redirect_to @article, notice: "Article status updated." }
+      format.html do
+        detail = article_path(@article, **(@reading&.detail_options || {}))
+        if params[:source] == "list_view"
+          redirect_back fallback_location: detail, allow_other_host: false, status: :see_other
+        else
+          redirect_to detail, notice: "Article status updated.", status: :see_other
+        end
+      end
       format.json { render json: { status: @article.status }, status: :ok }
     end
   end
@@ -58,16 +87,17 @@ class ArticlesController < ApplicationController
   end
 
   def summary
+    detail = article_path(@article, **(reading_context&.detail_options || {}))
     begin
       SummarizeArticle.new(@article).call
 
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to article_path(@article) }
+        format.html { redirect_to detail }
       end
     rescue => e
       flash[:alert] = e.message
-      redirect_to article_path(@article)
+      redirect_to detail
     end
   end
 
@@ -95,6 +125,7 @@ class ArticlesController < ApplicationController
   end
 
   def save_to_raindrop
+    @reading = reading_context
     SaveArticleToRaindrop.new(article: @article, user: Current.user).call
 
     respond_to do |format|
@@ -114,27 +145,39 @@ class ArticlesController < ApplicationController
           turbo_stream.replace(
             "save_to_raindrop_#{helpers.dom_id(@article)}",
             partial: "articles/raindrop_button",
-            locals: { article: @article }
+            locals: { article: @article, reading: @reading }
           ),
           turbo_stream.update(
             helpers.dom_id(@article, :status_text),
             html: @article.status.capitalize
           ),
-          turbo_stream.update(
+          turbo_stream.replace(
             helpers.dom_id(@article, :toggle_button),
             partial: "articles/toggle_button",
-            locals: { article: @article }
+            locals: { article: @article, reading: @reading }
           )
         ]
       end
-      format.html { redirect_to article_path(@article), alert: "Failed to save article to Raindrop" }
+      format.html do
+        redirect_to article_path(@article, **(@reading&.detail_options || {})), alert: "Failed to save article to Raindrop"
+      end
     end
   end
 
   private
 
   def owned_articles
-    Current.user.articles.where(feed_id: Current.user.feeds.select(:id))
+    Article.owned_by(Current.user)
+  end
+
+  def reading_options
+    params.permit(:view, :q, :density, :before)
+  end
+
+  def reading_context
+    return unless ArticleReading::LISTS.include?(params[:list])
+
+    ArticleReading.new(Current.user, reading_options, list: params[:list])
   end
 
   def set_article

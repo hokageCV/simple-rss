@@ -172,4 +172,48 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_match "title_link_article_#{@article.id}", response.body
     assert_no_match(/target="_blank"/, response.body)
   end
+
+  test "explicit read actions can be retried without toggling back" do
+    2.times do
+      patch toggle_status_article_url(@article, format: :json), params: { status: "read" }
+      assert_response :success
+      assert_equal "read", response.parsed_body.fetch("status")
+    end
+
+    patch toggle_status_article_url(@article, format: :json), params: { status: "unread" }
+    assert_equal "unread", @article.reload.status
+  end
+
+  test "detail neighbors keep the search context and skip another account's articles" do
+    @article.update!(title: "Keyword middle", published_at: 3.days.ago, status: "read")
+    newer = @user.articles.create!(feed: @article.feed, title: "Keyword newer", url: "https://example.com/newer", published_at: 5.hours.ago)
+    older = @user.articles.create!(feed: @article.feed, title: "Keyword undated", url: "https://example.com/undated")
+    @user.articles.create!(feed: @article.feed, title: "Unrelated", url: "https://example.com/unrelated", published_at: 4.days.ago)
+    @other_article.update!(title: "Keyword other account", published_at: 3.hours.ago)
+
+    get article_url(@article, list: "articles", q: "keyword")
+
+    assert_response :success
+    assert_select "nav[aria-label='Adjacent articles'] a" do |links|
+      assert_equal [ newer, older ].map { |article| article_path(article, list: "articles", q: "keyword") },
+        links.map { |link| link["href"] }
+    end
+  end
+
+  test "article pagination includes undated articles at the end without duplicating them" do
+    rows = @article.feed.articles.insert_all!(52.times.map do |index|
+      { user_id: @user.id, title: "Undated #{index}", url: "https://example.com/undated/#{index}" }
+    end)
+
+    get articles_url
+    older_link = css_select("a[data-reading-more]").sole["href"]
+    get older_link
+
+    assert_response :success
+    rows.rows.flatten.sort.first(3).each do |id|
+      assert_select "#article_#{id}"
+    end
+    assert_select "[data-reading-item]", count: 3
+    assert_select "a[data-reading-more]", count: 0
+  end
 end

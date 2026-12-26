@@ -1,5 +1,6 @@
 <% is_youtube = @feed.generator == Feed::GENERATORS[:youtube] %>
-<div class="mx-auto <%= is_youtube ? 'w-full max-w-6xl' : 'md:w-2/3 w-full flex' %>">
+<div class="mx-auto w-full <%= is_youtube ? 'max-w-6xl' : 'max-w-4xl' %>"
+  data-controller="reading-navigation" data-action="keydown->reading-navigation#move">
   <div class="<%= is_youtube ? '' : 'mx-auto' %>">
     <% if notice.present? %>
       <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
@@ -70,7 +71,7 @@
 
     <div id="feed-refresh-status" role="status" class="text-sm text-text-3"></div>
     <div id="article-list">
-      <%= render "feeds/article_list", articles: @articles, is_youtube: is_youtube %>
+      <%= render "feeds/article_list", articles: @articles %>
     </div>
   </div>
 </div>

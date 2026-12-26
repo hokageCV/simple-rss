@@ -3,6 +3,6 @@
 <% end %>
 <% if @articles %>
   <%= turbo_stream.update "article-list" do %>
-    <%= render "feeds/article_list", articles: @articles, is_youtube: @feed.generator == Feed::GENERATORS[:youtube] %>
+    <%= render "feeds/article_list", articles: @articles, show_all: true %>
   <% end %>
 <% end %>

@@ -1,3 +1,3 @@
 <%= turbo_frame_tag "articles_after_#{@article_page.after_id}" do %>
-  <%= render "articles/article_page", page: @article_page %>
+  <%= render "articles/article_page", page: @article_page, reading: @reading %>
 <% end %>

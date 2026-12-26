@@ -13,9 +13,9 @@ class ArticlesTest < ApplicationSystemTestCase
     assert_selector "h1", exact_text: "Articles"
     assert_selector article_selector
     assert_no_selector article_selector(articles(:two))
-    click_link "Show this article", href: article_path(@article)
+    click_link @article.title, href: article_path(@article, list: "articles")
 
-    assert_current_path article_path(@article)
+    assert_current_path article_path(@article, list: "articles")
     assert_link @article.title, href: @article.url
     assert_link @article.feed.name, href: feed_path(@article.feed)
   end
@@ -78,6 +78,9 @@ class ArticlesTest < ApplicationSystemTestCase
     assert_selector "#{article_selector}[data-status='read']"
     assert_button "Mark as unread"
     assert_equal "read", @article.reload.status
+    click_button "Undo"
+    assert_article_status "Unread"
+    assert_equal "unread", @article.reload.status
   end
 
   test "home shows only recent unread articles from the signed-in user's active feeds" do
@@ -92,7 +95,7 @@ class ArticlesTest < ApplicationSystemTestCase
     visit root_path
 
     assert_text "Recent Articles"
-    assert_link recent.title, href: article_path(recent)
+    assert_link recent.title, href: article_path(recent, list: "home")
     [ older, read, paused, other_users ].each do |article|
       assert_no_selector article_selector(article)
     end
@@ -102,9 +105,8 @@ class ArticlesTest < ApplicationSystemTestCase
     recent = create_article("Unread article on home")
     visit root_path
 
-    find(article_selector(recent)).hover
     within article_selector(recent) do
-      click_button "✓"
+      click_button "Mark as read"
     end
 
     assert_no_selector article_selector(recent), visible: :all
@@ -115,21 +117,21 @@ class ArticlesTest < ApplicationSystemTestCase
     stale = create_article("Article marked read elsewhere")
     remaining = create_article("Still unread")
     visit root_path
-    assert_link stale.title, href: article_path(stale)
+    assert_link stale.title, href: article_path(stale, list: "home")
     wait_for_controller("stale-article-cleaner")
 
     stale.mark_as_read!
     page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
 
     assert_no_selector article_selector(stale), visible: :all
-    assert_link remaining.title, href: article_path(remaining)
+    assert_link remaining.title, href: article_path(remaining, list: "home")
   end
 
   test "summarizing without an API key shows a link to the profile" do
     @article.update!(content: "<p>Article to summarize</p>", status: "read")
     visit article_path(@article)
     wait_for_controller("handle-summary")
-    click_button "Summarize btn"
+    click_button "Summarize"
 
     assert_text "Please add an API key first!"
     assert_link "profile page", href: profile_user_path(@user)
@@ -147,10 +149,10 @@ class ArticlesTest < ApplicationSystemTestCase
 
     visit article_path(@article)
     wait_for_controller("handle-summary")
-    click_button "Summarize btn"
+    click_button "Summarize"
 
     assert_selector "#summary_article_#{@article.id}", exact_text: summary
-    assert_no_button "Summarize btn"
+    assert_no_button "Summarize"
     assert_button "Read Aloud"
     assert_requested request, times: 1
     assert_includes @article.reload.summary, summary
@@ -176,7 +178,7 @@ class ArticlesTest < ApplicationSystemTestCase
 
     visit article_path(@article)
     wait_for_controller("handle-summary")
-    click_button "Summarize btn"
+    click_button "Summarize"
 
     assert_selector "#alert", exact_text: "Invalid API Key."
     assert_empty @article.reload.summary

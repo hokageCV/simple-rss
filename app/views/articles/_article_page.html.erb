@@ -1,7 +1,17 @@
-<%= render "articles/mixed_articles", show_author: true, articles: page.articles if page.articles.any? %>
+<% reading = local_assigns[:reading] %>
+<%= render "articles/mixed_articles", show_author: true, articles: page.articles,
+  reading: reading, show_all: reading&.all? if page.articles.any? %>
 
-<% if page.next_cursor %>
+<% if page.next_cursor && (!reading || reading.auto_paginate?) %>
   <%= turbo_frame_tag "articles_after_#{page.articles.last.id}",
-      src: url_for(only_path: true, before: page.next_cursor),
-      class: "block" %>
+      src: url_for(only_path: true, **(reading&.filters || {}), before: page.next_cursor), class: "block" do %>
+    <%= link_to "Older articles", (reading ? reading_list_path(reading, before: page.next_cursor)
+      : url_for(only_path: true, before: page.next_cursor)), class: "reading-action", data: { turbo_frame: "_top" } %>
+  <% end %>
+<% elsif reading && (page.next_cursor || reading.before && page.articles.any?) %>
+  <nav aria-label="Article result pages" class="mt-4 flex flex-wrap gap-2">
+    <%= link_to "First page", reading_list_path(reading), class: "reading-action" if reading.before %>
+    <%= link_to "Older articles", reading_list_path(reading, before: page.next_cursor),
+      class: "reading-action", data: { reading_more: true } if page.next_cursor %>
+  </nav>
 <% end %>

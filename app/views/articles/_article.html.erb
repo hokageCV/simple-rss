@@ -1,48 +1,35 @@
-<div
-  id="<%= dom_id article %>"
-  data-controller="scroll-tracker"
-  data-status="<%= article.status %>"
->
-  <header class="article-header pb-5">
-    <% is_youtube = article.feed.generator == Feed::GENERATORS[:youtube] %>
+<article id="<%= dom_id(article) %>" data-controller="scroll-tracker" data-status="<%= article.status %>"
+  data-scroll-tracker-url-value="<%= toggle_status_article_path(article, **reading.detail_options) %>"
+  class="min-w-0">
+  <header class="mb-6 border-b border-white/10 pb-5">
+    <div class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-2 [overflow-wrap:anywhere]">
+      <% if article.feed.generator == Feed::GENERATORS[:youtube] %>
+        <span class="font-semibold text-red-300">YouTube</span>
+      <% end %>
+      <%= link_to article.feed.name, article.feed, class: "reading-title underline decoration-accent/50 underline-offset-4" %>
+      <% if article.published_at %>
+        <time datetime="<%= article.published_at.iso8601 %>"><%= format_date(article.published_at) %></time>
+      <% end %>
+      <span id="<%= dom_id(article, :status_text) %>" class="rounded border border-white/15 px-2 py-0.5 text-xs font-semibold">
+        <%= article.status.capitalize %>
+      </span>
+    </div>
 
-    <h1 class="text-4xl font-bold">
-      <%= render partial: "articles/title_link", locals: { article: article } %>
+    <h1 class="max-w-[26ch] text-3xl font-semibold leading-tight text-text-1 [overflow-wrap:anywhere] sm:text-5xl">
+      <%= render "articles/title_link", article: article %>
     </h1>
 
-    <div class="meta text-sm text-gray-500">
-      <% if is_youtube %>
-        <span class="inline-block px-2 py-0.5 text-xs font-semibold uppercase tracking-wider bg-red-600/20 text-red-400 rounded my-2">
-          YouTube
-        </span>
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <%= render "articles/toggle_button", article: article, reading: reading %>
+      <% if Current.user.raindrop_connected? %>
+        <div id="save_to_raindrop_<%= dom_id(article) %>">
+          <%= render "articles/raindrop_button", article: article, reading: reading %>
+        </div>
       <% end %>
-
-      <p>
-        By
-        <span class="font-semibold">
-          <%= link_to article.feed.name, article.feed %>
-        </span>
-      </p>
-      <p> Published on <time datetime="<%= article.published_at.iso8601 %>"><%= format_date(article.published_at) %></time> </p>
-      <p>
-        Status:
-        <span class=" text-green-600" id="<%= dom_id(article, :status_text) %>">
-          <%= article.status.capitalize %>
-        </span>
-      </p>
-
-      <div class="flex flex-wrap gap-2">
-        <%= render partial: "articles/toggle_button", locals: { article: article } %>
-
-        <% if Current.user.raindrop_connected? %>
-          <div id="save_to_raindrop_<%= dom_id(article) %>">
-            <%= render partial: "articles/raindrop_button", locals: { article: article } %>
-          </div>
-        <% end %>
-      </div>
+    </div>
+    <div id="<%= dom_id(article, :read_notice) %>" role="status"></div>
   </header>
 
-  <%= render_content(article) %>
-
-  <div class="h-1 mt-12" data-scroll-tracker-target="sentinel" ></div>
-</div>
+  <%= render_content(article, reading: reading) %>
+  <div class="mt-4 h-px" data-scroll-tracker-target="sentinel"></div>
+</article>

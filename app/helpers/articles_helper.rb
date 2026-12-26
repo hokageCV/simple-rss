@@ -1,4 +1,13 @@
 module ArticlesHelper
+  def reading_list_path(reading, **overrides)
+    options = reading.filters.merge(overrides).compact
+    reading.home? ? root_path(**options) : articles_path(**options)
+  end
+
+  def reading_item_options(reading, show_author:, show_all:)
+    (reading&.detail_options || {}).merge(source: "list_view", show_author: show_author, show_all: show_all)
+  end
+
   def open_article_in_new_tab?(article)
     has_content = article.content.present?
     is_youtube = article.feed.generator == Feed::GENERATORS[:youtube]
@@ -8,31 +17,31 @@ module ArticlesHelper
   end
 
   def render_summary(article)
-    content_tag(:div, class: "bg-baseBg-5 p-4 max-w-screen-md rounded rounded-lg my-5", data: { controller: "read" }) do
-      content_tag(:p, "Summary", class: "text-xl") +
-      content_tag(:button, "Read Aloud", class: "bg-sidebarBg-5 pr-3", data: { action: "click->read#getContent" }) +
-      content_tag(:button, "\u23F8", data: {  read_target: "playPauseBtn", action: "click->read#togglePlayPause" }, style: "display: none;"
+    content_tag(:div, class: "my-5 rounded-xl border border-accent/25 bg-baseBg-5/50 p-4 sm:p-5", data: { controller: "read" }) do
+      content_tag(:h2, "Summary", class: "mb-2 text-xl font-semibold") +
+      content_tag(:button, "Read Aloud", class: "reading-action", data: { action: "click->read#getContent" }) +
+      content_tag(:button, "\u23F8", class: "reading-action ml-2", aria: { label: "Pause or resume summary" },
+        data: { read_target: "playPauseBtn", action: "click->read#togglePlayPause" }, style: "display: none;"
       ) +
-      content_tag(:div, class: " prose-rss", id: dom_id(article, :summary), data: { read_target: "summary" }) do
+      content_tag(:div, class: "reading-prose prose-rss mt-3 scroll-mt-20", id: dom_id(article, :summary), data: { read_target: "summary" }) do
         raw(sanitize(article.summary))
       end
     end
   end
 
-  def render_content(article)
+  def render_content(article, reading: nil)
     return render_youtube_content(article) if article.feed.generator == Feed::GENERATORS[:youtube]
-    return if not article.content
-    return if not [ Feed::GENERATORS[:default], Feed::GENERATORS[:substack] ].include?(article.feed.generator)
 
+    full_text = [ Feed::GENERATORS[:default], Feed::GENERATORS[:substack] ].include?(article.feed.generator) && article.content.present?
     safe_join([
-      render("summary", article: article),
+      (render("articles/summary", article: article, reading: reading) if full_text),
       render_image(article),
       content_tag(
-        :article,
-        sanitize(article.content),
-        class: "prose-rss prose-inherit text-text-1 pb-3 max-w-screen-md"
+        :div,
+        sanitize(full_text ? article.content : article.description),
+        class: "reading-prose prose-rss"
       )
-    ])
+    ].compact)
   end
 
   def render_image(article)

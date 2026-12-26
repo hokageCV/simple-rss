@@ -13,7 +13,7 @@ class FeedsController < ApplicationController
 
   # GET /feeds/1 or /feeds/1.json
   def show
-    @articles = @feed.articles.unread.recent_first
+    @articles = @feed.articles.owned_by(Current.user).unread.recent_first
   end
 
   # GET /feeds/new
@@ -73,7 +73,9 @@ class FeedsController < ApplicationController
   def update_articles
     include_all_articles = params[:include_all_articles].present?
     result = RefreshFeedService.new(@feed, include_all_articles:).call
-    @articles = @feed.articles.recent_first if result == :updated || (include_all_articles && result != :failed)
+    if result == :updated || (include_all_articles && result != :failed)
+      @articles = @feed.articles.owned_by(Current.user).recent_first
+    end
     @refresh_message = {
       updated: "Feed refreshed.",
       unchanged: "No new articles.",

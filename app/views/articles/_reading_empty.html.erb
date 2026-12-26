@@ -1,0 +1,33 @@
+<div class="reading-empty rounded-xl border border-accent/25 bg-baseBg-5/30 px-4 py-7 sm:px-7">
+  <% if !has_feeds %>
+    <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-accent">First time here?</p>
+    <h2 class="text-2xl font-semibold">Build your reading list</h2>
+    <p class="mt-2 max-w-prose text-text-2">Add a feed you follow, or bring your subscriptions from another reader.</p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <%= link_to "Add Feed", new_feed_path, class: "reading-action bg-accent/20" %>
+      <%= link_to "Import OPML", profile_user_path(Current.user, anchor: "import-opml"), class: "reading-action" %>
+    </div>
+  <% elsif reading.before %>
+    <h2 class="text-2xl font-semibold">No more articles on this page</h2>
+    <%= link_to "First page", reading_list_path(reading), class: "reading-action mt-3" %>
+  <% elsif reading.query.present? %>
+    <h2 class="text-2xl font-semibold">No matching articles</h2>
+    <p class="mt-2 text-text-2 [overflow-wrap:anywhere]">There are no results for “<%= reading.query %>” in this view.</p>
+    <%= link_to "Clear search", reading_list_path(reading, q: nil), class: "reading-action mt-3" %>
+  <% elsif reading.all? %>
+    <h2 class="text-2xl font-semibold">No articles yet</h2>
+    <p class="mt-2 text-text-2">Articles will appear here when your feeds have something to share.</p>
+    <%= link_to "Manage feeds", feeds_path, class: "reading-action mt-3" %>
+  <% else %>
+    <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-accent">Inbox clear</p>
+    <h2 class="text-2xl font-semibold">You’re caught up</h2>
+    <p class="mt-2 text-text-2">
+      <% if reading.home? %>
+        No unread articles from active feeds since <%= format_date(2.weeks.ago.beginning_of_week) %>.
+      <% else %>
+        There are no unread articles in your feeds.
+      <% end %>
+    </p>
+    <%= link_to "View all articles", reading_list_path(reading, view: "all"), class: "reading-action mt-3" %>
+  <% end %>
+</div>

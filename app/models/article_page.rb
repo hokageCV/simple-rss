@@ -3,27 +3,48 @@ class ArticlePage
 
   attr_reader :articles, :after_id, :next_cursor
 
+  def self.ordered(scope, direction: :older)
+    columns = Article.arel_table
+    if direction == :older
+      scope.reorder(columns[:published_at].desc.nulls_last, columns[:id].desc)
+    else
+      scope.reorder(columns[:published_at].asc.nulls_first, columns[:id].asc)
+    end
+  end
+
+  def self.relative_to(scope, published_at:, id:, direction: :older)
+    columns = Article.arel_table
+    date = columns[:published_at]
+    if direction == :older
+      same_date = date.eq(published_at).and(columns[:id].lt(id))
+      relative = published_at ? date.lt(published_at).or(date.eq(nil)).or(same_date) : same_date
+    else
+      same_date = date.eq(published_at).and(columns[:id].gt(id))
+      relative = published_at ? date.gt(published_at).or(same_date) : date.not_eq(nil).or(same_date)
+    end
+
+    ordered(scope.where(relative), direction: direction)
+  end
+
   def initialize(scope, before: nil)
-    scope = before_cursor(scope, before) if before.present?
-    @articles = scope.order(published_at: :desc, id: :desc).limit(PER_PAGE + 1).to_a
+    scope = before.present? ? before_cursor(scope, before) : self.class.ordered(scope)
+    @articles = scope.limit(PER_PAGE + 1).to_a
     return unless @articles.size > PER_PAGE
 
     @articles.pop
     last_article = @articles.last
-    @next_cursor = "#{last_article.published_at.iso8601(6)},#{last_article.id}"
+    @next_cursor = "#{last_article.published_at&.iso8601(6)},#{last_article.id}"
   end
 
   private
 
   def before_cursor(scope, cursor)
-    timestamp, _, id = cursor.to_s.rpartition(",")
-    published_at = Time.iso8601(timestamp)
-    @after_id = Integer(id, 10)
-    articles = Article.arel_table
+    timestamp, delimiter, id = cursor.to_s.rpartition(",")
+    raise ArgumentError if delimiter.empty?
 
-    older = articles[:published_at].lt(published_at)
-    same_time_with_lower_id = articles[:published_at].eq(published_at).and(articles[:id].lt(@after_id))
-    scope.where(older.or(same_time_with_lower_id))
+    published_at = Time.iso8601(timestamp) if timestamp.present?
+    @after_id = Integer(id, 10)
+    self.class.relative_to(scope, published_at: published_at, id: @after_id)
   rescue ArgumentError
     raise ActionController::BadRequest, "Invalid article cursor"
   end

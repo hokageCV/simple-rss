@@ -14,6 +14,74 @@
   @apply bg-accent/15 font-semibold text-white ring-1 ring-inset ring-accent/40;
 }
 
+.reading-action {
+  @apply inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/10 px-3 py-1.5 text-sm text-text-1 hover:border-accent/50 hover:bg-accent/10;
+}
+
+.reading-action[aria-current] {
+  @apply border-accent/50 bg-accent/15 font-semibold text-white;
+}
+
+.reading-action:focus-visible,
+.reading-title:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-accent;
+}
+
+.reading-title:hover {
+  @apply text-accent;
+}
+
+.reading-status {
+  @apply rounded border border-accent/40 px-1.5 py-0.5 font-semibold text-accent;
+}
+
+.reading-entry[data-status="read"] {
+  @apply bg-transparent text-text-2;
+}
+
+.reading-entry[data-status="read"] .reading-status {
+  @apply border-white/15 font-normal text-text-2;
+}
+
+.reading-results:has([data-reading-item], [data-reading-more], turbo-frame[src]:not([complete])) .reading-empty {
+  display: none;
+}
+
+.reading-prose {
+  @apply max-w-[68ch] text-lg leading-relaxed text-text-1;
+  overflow-wrap: anywhere;
+}
+
+.reading-prose :where(p, ul, ol, blockquote, pre, table) {
+  margin-block: 0 1em;
+}
+
+.reading-prose :where(h1, h2, h3, h4) {
+  @apply mb-2 mt-5 text-xl font-semibold leading-snug;
+}
+
+.reading-prose :where(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.reading-prose ul { list-style: disc; }
+.reading-prose ol { list-style: decimal; }
+
+.reading-prose a {
+  @apply text-text-2 underline decoration-accent/70 underline-offset-4;
+}
+
+.reading-prose blockquote {
+  @apply border-l-2 border-accent/50 pl-4 text-text-2;
+}
+
+.reading-prose :where(pre, table) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.reading-prose table { display: block; }
+
 .custom-select,
 .custom-select::picker(select) {
   appearance: base-select;

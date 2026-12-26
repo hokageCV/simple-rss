@@ -6,7 +6,7 @@
   <%# render nothing %>
 <% else %>
   <div
-    id="<%= dom_id(article, :summary) %>"
+    id="<%= dom_id(article, :summary) %>" class="mb-5 scroll-mt-20"
     data-controller="handle-summary"
     data-handle-summary-has-api-key-value="<%= Current.user.ai_configured? %>"
   >
@@ -14,15 +14,16 @@
     <button
       id="summarize-btn"
       data-action="click->handle-summary#handleClick"
-      class="bg-baseBg-3 px-2 py-1 rounded-lg relative"
+      type="button" class="reading-action"
     >
-      Summarize btn
+      Summarize
     </button>
 
-    <%= form_with url: summary_article_path(article.id), method: :post, data: { turbo: true, turbo_stream: true }, html: { class: "hidden", "data-handle-summary-target": "form" } do |f| %>
+    <%= form_with url: summary_article_path(article, **(reading&.detail_options || {})), method: :post,
+      data: { turbo_stream: true, handle_summary_target: "form" }, class: "hidden" do %>
     <% end %>
 
-    <div popover class="bg-gray-200 p-2 rounded text-sm w-80 shadow">
+    <div popover class="max-w-[calc(100%-2rem)] w-80 rounded-lg border border-accent/25 bg-baseBg-5 p-3 text-sm text-text-1 shadow">
       <p>Please add an API key first!</p>
       <p>
         Go to

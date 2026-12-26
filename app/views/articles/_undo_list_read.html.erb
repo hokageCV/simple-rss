@@ -1,0 +1,9 @@
+<div id="<%= dom_id(article, :undo) %>"
+  class="flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-accent/25 bg-baseBg-5/30 px-3 py-2">
+  <p role="status" class="min-w-0 flex-1 text-sm text-text-2 [overflow-wrap:anywhere]">
+    Marked <strong><%= article.title %></strong> as read.
+  </p>
+  <%= button_to "Undo", toggle_status_article_path(article), method: :patch, autofocus: true,
+    params: reading_item_options(reading, show_author: show_author, show_all: false).merge(status: "unread", undo: "true"),
+    class: "reading-action" %>
+</div>

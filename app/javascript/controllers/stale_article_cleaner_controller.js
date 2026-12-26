@@ -16,7 +16,7 @@ export default class extends Controller {
   }
 
   #cleanStaleArticles() {
-    const articleEls = this.element.querySelectorAll("[id^='article_']")
+    const articleEls = this.element.querySelectorAll("[data-reading-item]")
     const ids = Array.from(articleEls).map(el => el.id.replace("article_", ""))
     if (ids.length === 0) return
 

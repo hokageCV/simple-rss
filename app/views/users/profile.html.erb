@@ -175,7 +175,7 @@
 
       <div class="hidden sm:block w-px bg-white/[0.04]"></div>
 
-      <div class="min-w-0 flex-1 space-y-2">
+      <div id="import-opml" class="min-w-0 flex-1 scroll-mt-20 space-y-2">
         <p class="text-sm font-medium text-text-2">Import OPML</p>
         <p class="text-xs text-text-4">Bring your subscriptions from another reader.</p>
         <%= form_with(url: import_via_opml_user_path, local: true, method: :post, enctype: "multipart/form-data") do |form| %>

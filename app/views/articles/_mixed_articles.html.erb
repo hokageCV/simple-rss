@@ -1,17 +1,15 @@
-<% show_author ||= false %>
+<% show_author = local_assigns.fetch(:show_author, false) %>
+<% reading = local_assigns[:reading] %>
+<% show_all = local_assigns[:show_all] %>
 
-<div data-controller="stale-article-cleaner">
+<div data-controller="<%= "stale-article-cleaner" unless show_all %>">
   <% articles.slice_when { |a, b| a.feed.generator != b.feed.generator }.each do |chunk| %>
-    <% if chunk.first.feed.generator == Feed::GENERATORS[:youtube] %>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-        <% chunk.each do |article| %>
-          <%= render 'articles/article_card', article: article %>
-        <% end %>
-      </div>
-    <% else %>
+    <% video = chunk.first.feed.generator == Feed::GENERATORS[:youtube] %>
+    <div class="mb-3 grid gap-2 <%= 'sm:grid-cols-2 lg:grid-cols-3' if video %>">
       <% chunk.each do |article| %>
-        <%= render 'articles/article_list_item', article: article, show_author: show_author %>
+        <%= render "articles/reading_item", article: article, reading: reading,
+          show_author: show_author, show_all: show_all %>
       <% end %>
-    <% end %>
+    </div>
   <% end %>
 </div>

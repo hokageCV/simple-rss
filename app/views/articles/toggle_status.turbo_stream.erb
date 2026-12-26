@@ -2,10 +2,21 @@
   <%= @article.status.capitalize %>
 <% end %>
 
-<%= turbo_stream.update(dom_id(@article, :toggle_button)) do %>
-  <%= render partial: "articles/toggle_button", locals: { article: @article } %>
+<%= turbo_stream.replace(dom_id(@article, :toggle_button)) do %>
+  <%= render "articles/toggle_button", article: @article, reading: @reading, focus: params[:automatic] != "true" %>
 <% end %>
 
-<%= turbo_stream.update(dom_id(@article, :title_link)) do %>
-  <%= render partial: "articles/title_link", locals: { article: @article } %>
+<%= turbo_stream.replace(dom_id(@article, :title_link)) do %>
+  <%= render "articles/title_link", article: @article %>
+<% end %>
+
+<%= turbo_stream.update(dom_id(@article, :read_notice)) do %>
+  <% if @article.is_read? %>
+    <div class="mt-3 flex flex-wrap items-center gap-2 text-sm text-text-2">
+      <p>Article marked as read.</p>
+      <%= button_to "Undo", toggle_status_article_path(@article, **(@reading&.detail_options || {})), method: :patch,
+        params: { status: "unread" }, class: "reading-action",
+        form: { data: { action: "turbo:submit-start->scroll-tracker#stopWatching" } } %>
+    </div>
+  <% end %>
 <% end %>

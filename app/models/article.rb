@@ -4,6 +4,7 @@ class Article < ApplicationRecord
 
   STATUSES = { unread: "unread", read: "read" }.freeze
 
+  scope :owned_by, ->(user) { where(user: user, feed_id: user.feeds.select(:id)) }
   scope :recent_first, -> { order(published_at: :desc) }
   scope :unread, -> { where(status: STATUSES[:unread]) }
   scope :read, -> { where(status: STATUSES[:read]) }
