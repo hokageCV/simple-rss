@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+  MINIMUM_PASSWORD_LENGTH = 8
+
   PROVIDERS = %w[
     openai
     anthropic
@@ -36,7 +38,7 @@ class User < ApplicationRecord
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
   validates :email_address, presence: true
-  validates :password, length: { minimum: 8 }, if: -> { new_record? || changes[:password_digest] }
+  validates :password, length: { minimum: MINIMUM_PASSWORD_LENGTH }, if: -> { new_record? || changes[:password_digest] }
   validates :password, confirmation: true, if: -> { new_record? || changes[:password_digest] }
   validates :password_confirmation, presence: true, if: -> { new_record? || changes[:password_digest] }
   validates :provider, presence: true, inclusion: { in: PROVIDERS }

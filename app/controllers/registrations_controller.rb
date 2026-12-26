@@ -1,7 +1,5 @@
 class RegistrationsController < ApplicationController
   allow_unauthenticated_access
-  include FormHelper
-
   rate_limit to: 10,
     within: 3.minutes,
     only: :create,
@@ -18,11 +16,12 @@ class RegistrationsController < ApplicationController
       start_new_session_for @user
       redirect_to after_authentication_url, notice: "Welcome!"
     else
-      flash.now[:alert] =  @user.errors.full_messages.to_sentence
+      flash.now[:alert] = "Check the highlighted fields and try again."
       render :new, status: :unprocessable_entity
     end
   rescue ActiveRecord::RecordNotUnique
-    flash.now[:alert] = "This email is already taken. Please use a different one."
+    @user.errors.add(:email_address, :taken)
+    flash.now[:alert] = "Check your email address and try again."
     render :new, status: :unprocessable_entity
   rescue ActiveRecord::NotNullViolation
     flash.now[:alert] = "A required field is missing. Please fill in all fields."

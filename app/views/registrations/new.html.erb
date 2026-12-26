@@ -1,5 +1,6 @@
-<div class="max-w-md mx-auto px-4 py-12">
-  <div class="w-11 h-11 rounded-xl bg-accent/15 flex items-center justify-center ring-1 ring-accent/25 mb-8">
+<% content_for :title, "Create account · Simple RSS" %>
+<div class="mx-auto max-w-md px-2 py-8 sm:px-4 sm:py-12">
+  <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-accent/15 flex items-center justify-center ring-1 ring-accent/25 mb-8">
     <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 5c7.18 0 13 5.82 13 13M6 11a7 7 0 017 7m-6 0a1 1 0 110-2 1 1 0 010 2z"/>
     </svg>
@@ -8,28 +9,22 @@
   <h1 class="text-3xl font-semibold text-text-1 mb-1">Create your account</h1>
   <p class="text-sm text-text-4 mb-8">Start tracking your feeds</p>
 
-  <% if flash[:alert] %>
-    <div class="flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium border border-red-500/30 bg-red-500/10 text-red-300 mb-6">
-      <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      <%= flash[:alert] %>
-    </div>
-  <% end %>
+  <%= render "authentication/feedback" %>
 
   <%= form_for @user, url: registrations_path, html: { class: 'space-y-5' } do |form| %>
-    <% { name: 'Name', email_address: 'Email', password: 'Password', password_confirmation: 'Confirm Password' }.each do |field, label| %>
-      <div class="space-y-1.5">
-        <%= form.label field, label, class: 'block text-xs font-medium text-text-4 uppercase tracking-wider mb-1.5' %>
-        <%= input_field(
-          form,
-          field,
-          required: true,
-          autofocus: field == :name,
-          class: 'w-full px-3 py-2.5 rounded-lg bg-baseBg-8 border border-white/[0.12] text-text-2 text-base placeholder:text-text-4/50 focus:outline-none focus:border-accent/60 transition-colors'
-        ) %>
-      </div>
-    <% end %>
+    <%= render "authentication/field", form: form, field: :name, label: "Name", autocomplete: "name",
+      options: { autofocus: @user.errors.empty? }, errors: @user.errors.full_messages_for(:name) %>
+    <%= render "authentication/field", form: form, field: :email_address, label: "Email address",
+      type: :email_field, autocomplete: "username", errors: @user.errors.full_messages_for(:email_address) %>
+    <%= render "authentication/field", form: form, field: :password, label: "Password",
+      type: :password_field, autocomplete: "new-password",
+      options: { minlength: User::MINIMUM_PASSWORD_LENGTH },
+      errors: @user.errors.full_messages_for(:password) %>
+    <%= render "authentication/field", form: form, field: :password_confirmation, label: "Confirm password",
+      type: :password_field, autocomplete: "new-password",
+      errors: @user.errors.full_messages_for(:password_confirmation) %>
 
-    <%= form.submit 'Register', class: 'w-full py-2.5 px-4 rounded-lg text-base font-medium bg-accent/90 text-white hover:bg-accent transition-colors cursor-pointer' %>
+    <%= form.submit "Register", class: "min-h-11 w-full rounded-lg bg-accent/90 px-4 py-2.5 text-base font-medium text-white hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer" %>
   <% end %>
 
   <div class="mt-6 text-center">

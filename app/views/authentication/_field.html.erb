@@ -1,0 +1,38 @@
+<%# locals: (form:, field:, label:, autocomplete:, type: :text_field, options: {}, errors: []) %>
+<% password = type == :password_field %>
+<% if password %>
+  <% options = { spellcheck: false, autocapitalize: "none", value: nil,
+    maxlength: ActiveModel::SecurePassword::MAX_PASSWORD_LENGTH_ALLOWED }.merge(options) %>
+<% end %>
+<% id = form.field_id(field) %>
+<% minimum = options[:minlength] %>
+<% described_by = [("#{id}_hint" if minimum), ("#{id}_error" if errors.any?)].compact.join(" ").presence %>
+<div class="min-w-0 space-y-1.5" <% if password %>data-controller="password-visibility"
+  data-action="turbo:before-cache@document->password-visibility#clear"<% end %>>
+  <%= form.label field, label, class: "block text-sm font-medium text-text-2" %>
+
+  <div class="flex gap-2">
+    <div class="min-w-0 flex-1">
+      <%= form.public_send(type, field, required: true, autocomplete: autocomplete, **options,
+        aria: { describedby: described_by, invalid: ("true" if errors.any?) },
+        data: ({ password_visibility_target: "input" } if password),
+        class: "w-full rounded-lg border border-white/[0.12] bg-baseBg-8 px-3 py-2.5 text-base text-text-2 placeholder:text-text-4/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent aria-[invalid=true]:border-red-400") %>
+    </div>
+    <% if password %>
+      <button type="button" hidden aria-controls="<%= id %>"
+        class="min-h-11 shrink-0 rounded-lg border border-white/15 px-3 text-sm font-medium text-text-2 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        data-password-visibility-target="button" data-action="password-visibility#toggle">
+        <span data-password-visibility-target="label">Show</span><span class="sr-only"> <%= label.downcase %></span>
+      </button>
+    <% end %>
+  </div>
+
+  <% if minimum %>
+    <p id="<%= id %>_hint" class="text-sm text-text-4">
+      Use at least <%= minimum %> characters. The maximum is <%= options[:maxlength] %> bytes.
+    </p>
+  <% end %>
+  <% if errors.any? %>
+    <p id="<%= id %>_error" class="text-sm text-red-300"><%= errors.uniq.to_sentence %></p>
+  <% end %>
+</div>
