@@ -25,9 +25,10 @@
     <div class="mt-4 flex flex-wrap items-start gap-2">
       <%= button_to "Refresh", update_articles_feed_path(@feed), method: :patch,
         class: "reading-action management-primary", data: { turbo_submits_with: "Refreshing…" } %>
-      <details class="min-w-0 max-w-full">
+      <details class="relative min-w-0 max-w-full" data-controller="feed-actions"
+        data-action="click@window->feed-actions#dismiss keydown.esc->feed-actions#close focusin@window->feed-actions#dismiss">
         <summary class="reading-action cursor-pointer">More actions <span aria-hidden="true">▾</span></summary>
-        <div class="mt-2 grid gap-1 rounded-lg border border-white/10 bg-baseBg-5 p-2">
+        <div class="absolute left-0 top-full z-10 mt-2 grid w-full gap-1 rounded-lg border border-white/10 bg-baseBg-5 p-2 shadow-xl">
           <%= button_to "Fetch All", update_articles_feed_path(@feed), method: :patch,
             params: { include_all_articles: true }, class: "reading-action w-full",
             data: { turbo_submits_with: "Fetching…" } %>

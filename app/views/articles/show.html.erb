@@ -1,8 +1,7 @@
 <% is_youtube = @article.feed.generator == Feed::GENERATORS[:youtube] %>
 <% content_for :title, @article.title %>
-<div class="mx-auto w-full <%= is_youtube ? 'max-w-4xl' : 'max-w-[76ch]' %>"
-  data-controller="reading-navigation" data-action="keydown->reading-navigation#move">
-    <%= link_to "← Back to #{@reading.home? ? 'reading desk' : 'articles'}",
+<div class="mx-auto w-full <%= is_youtube ? 'max-w-4xl' : 'max-w-[76ch]' %>">
+    <%= link_to "← Back to #{@reading.home? ? 'home' : 'articles'}",
       reading_list_path(@reading, before: @reading.before), class: "reading-action mb-4 inline-flex" %>
     <% if flash[:notice].present? %>
       <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice">
@@ -17,23 +16,4 @@
     <% end %>
 
     <%= render @article, reading: @reading %>
-
-    <% if @previous_article || @next_article %>
-      <nav aria-label="Adjacent articles" class="my-6 grid gap-2 border-t border-white/10 pt-4 sm:grid-cols-2">
-        <% if @previous_article %>
-          <%= link_to article_path(@previous_article, **@reading.detail_options),
-            class: "reading-action flex-col items-start [overflow-wrap:anywhere]", data: { reading_neighbor: true } do %>
-            <span class="text-xs font-semibold uppercase tracking-wider text-accent">← Previous article</span>
-            <span><%= @previous_article.title %></span>
-          <% end %>
-        <% end %>
-        <% if @next_article %>
-          <%= link_to article_path(@next_article, **@reading.detail_options),
-            class: "reading-action flex-col items-start [overflow-wrap:anywhere] sm:col-start-2", data: { reading_neighbor: true } do %>
-            <span class="text-xs font-semibold uppercase tracking-wider text-accent">Next article →</span>
-            <span><%= @next_article.title %></span>
-          <% end %>
-        <% end %>
-      </nav>
-    <% end %>
 </div>

@@ -28,7 +28,7 @@
   <nav id="settings-sections" aria-labelledby="settings-sections-label" tabindex="-1"
     class="scroll-mt-20 self-start rounded-xl border border-white/10 bg-white/[0.02] p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent lg:sticky lg:top-6 lg:row-span-5 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto"
     data-controller="profile-navigation" data-action="hashchange@window->profile-navigation#syncCurrent">
-    <p id="settings-sections-label" class="px-2.5 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-wider text-text-4">Settings sections</p>
+    <p id="settings-sections-label" class="px-2.5 pb-1 pt-1.5 text-sm font-semibold text-text-2">Settings sections</p>
     <ul class="flex flex-wrap gap-1 lg:flex-col">
       <% { account: "Account", preferences: "Preferences", ai: "AI", integrations: "Integrations", data: "Data" }.each do |id, label| %>
         <li>

@@ -28,10 +28,6 @@ class ArticleReading
     ArticlePage.new(scope.includes(:feed), before: before)
   end
 
-  def neighbor(article, direction:)
-    ArticlePage.relative_to(scope, published_at: article.published_at, id: article.id, direction: direction).first
-  end
-
   def home? = list == "home"
   def all? = @all
   def compact? = @compact

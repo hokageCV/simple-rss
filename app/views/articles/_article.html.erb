@@ -10,7 +10,7 @@
       <% if article.published_at %>
         <time datetime="<%= article.published_at.iso8601 %>"><%= format_date(article.published_at) %></time>
       <% end %>
-      <span id="<%= dom_id(article, :status_text) %>" class="rounded border border-white/15 px-2 py-0.5 text-xs font-semibold">
+      <span id="<%= dom_id(article, :status_text) %>" role="status" class="w-16 rounded border border-white/15 px-2 py-0.5 text-center text-xs font-semibold">
         <%= article.status.capitalize %>
       </span>
     </div>
@@ -27,7 +27,6 @@
         </div>
       <% end %>
     </div>
-    <div id="<%= dom_id(article, :read_notice) %>" role="status"></div>
   </header>
 
   <%= render_content(article, reading: reading) %>

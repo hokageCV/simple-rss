@@ -1,6 +1,6 @@
 <div id="<%= dom_id(article, :toggle_button) %>">
   <% status = article.is_read? ? "unread" : "read" %>
   <%= button_to "Mark as #{status}", toggle_status_article_path(article, **(local_assigns[:reading]&.detail_options || {})),
-    method: :patch, params: { status: status }, class: "reading-action", autofocus: local_assigns[:focus] || nil,
+    method: :patch, params: { status: status }, class: "reading-action w-36 justify-center", autofocus: local_assigns[:focus] || nil,
     form: { data: { action: "turbo:submit-start->scroll-tracker#stopWatching" } } %>
 </div>

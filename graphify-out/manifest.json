@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "app/controllers/articles_controller.rb": {
-    "mtime": 1798269134.0354252,
-    "ast_hash": "6e7a395664ba1f44b51bfd5661ad3dec",
+    "mtime": 1798271556.0899506,
+    "ast_hash": "36fff3ab2443074e08c6b1b113aa62ff",
     "semantic_hash": ""
   },
   "app/controllers/concerns/authentication.rb": {
@@ -495,8 +495,8 @@
     "semantic_hash": ""
   },
   "test/controllers/articles_controller_test.rb": {
-    "mtime": 1798268828.765717,
-    "ast_hash": "3e8ab3071f3fd44d4ba35774e59f139f",
+    "mtime": 1798271622.7556617,
+    "ast_hash": "7f62ced067dbf83938e914621a081486",
     "semantic_hash": ""
   },
   "test/controllers/feeds_controller_test.rb": {
@@ -530,13 +530,13 @@
     "semantic_hash": "bc3314279e28bfeff7b287179d000b5a"
   },
   "test/system/articles_test.rb": {
-    "mtime": 1798268828.764717,
-    "ast_hash": "20934bcb9580a96b55c52614de52c6c8",
+    "mtime": 1798271661.176495,
+    "ast_hash": "432fe2af39a30a758207a15beb430eaa",
     "semantic_hash": ""
   },
   "test/system/feeds_test.rb": {
-    "mtime": 1798269853.8923295,
-    "ast_hash": "e1add61027699a8a1973f108e6563b77",
+    "mtime": 1798271720.5902376,
+    "ast_hash": "644e898ee148274ca2c7a3a260d9fbde",
     "semantic_hash": ""
   },
   "test/test_helper.rb": {
@@ -720,23 +720,23 @@
     "semantic_hash": ""
   },
   "test/system/responsive_layout_test.rb": {
-    "mtime": 1798269730.9008627,
-    "ast_hash": "341009d2b1120ce9f2b83cad13a0a000",
+    "mtime": 1798271720.5892375,
+    "ast_hash": "a1d0b0dfdf7d8adf9b241da7cdbbaa16",
     "semantic_hash": ""
   },
   "app/javascript/controllers/reading_navigation_controller.js": {
-    "mtime": 1798268645.5914922,
-    "ast_hash": "fb43f8eda4f997f759b1117c67a103e2",
+    "mtime": 1798271556.0909505,
+    "ast_hash": "80bc79c932409dfe78c7483868acd739",
     "semantic_hash": ""
   },
   "app/models/article_reading.rb": {
-    "mtime": 1798268487.72616,
-    "ast_hash": "c475368b45e9b6fb662b987ea5961df4",
+    "mtime": 1798271556.0909505,
+    "ast_hash": "10bc6110f4a4ed31e31b91ad78ff4a60",
     "semantic_hash": ""
   },
   "test/system/reading_test.rb": {
-    "mtime": 1798269026.7818792,
-    "ast_hash": "335ea24aece90be66f6413d4ea7b1518",
+    "mtime": 1798271622.7566617,
+    "ast_hash": "c89f503e718ea95db60965e8a3be42b1",
     "semantic_hash": ""
   },
   "app/javascript/controllers/filter_list_controller.js": {
@@ -762,6 +762,11 @@
   "config/initializers/development_postgres.rb": {
     "mtime": 1798270769.7183595,
     "ast_hash": "1efbb296361280fdcff3f2eb4d0bc770",
+    "semantic_hash": ""
+  },
+  "app/javascript/controllers/feed_actions_controller.js": {
+    "mtime": 1798271556.0929506,
+    "ast_hash": "0cc4dadcb7a4fb31b7cf884f2dc3bd99",
     "semantic_hash": ""
   }
 }

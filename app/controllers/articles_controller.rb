@@ -19,8 +19,6 @@ class ArticlesController < ApplicationController
     return unless request.format.html?
 
     @reading = reading_context || ArticleReading.new(Current.user, { view: "all" }, list: "articles")
-    @previous_article = @reading.neighbor(@article, direction: :newer)
-    @next_article = @reading.neighbor(@article, direction: :older)
   end
 
   # GET /articles/new

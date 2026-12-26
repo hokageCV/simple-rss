@@ -184,20 +184,12 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_equal "unread", @article.reload.status
   end
 
-  test "detail neighbors keep the search context and skip another account's articles" do
-    @article.update!(title: "Keyword middle", published_at: 3.days.ago, status: "read")
-    newer = @user.articles.create!(feed: @article.feed, title: "Keyword newer", url: "https://example.com/newer", published_at: 5.hours.ago)
-    older = @user.articles.create!(feed: @article.feed, title: "Keyword undated", url: "https://example.com/undated")
-    @user.articles.create!(feed: @article.feed, title: "Unrelated", url: "https://example.com/unrelated", published_at: 4.days.ago)
-    @other_article.update!(title: "Keyword other account", published_at: 3.hours.ago)
-
-    get article_url(@article, list: "articles", q: "keyword")
+  test "detail links back to home without adjacent article controls" do
+    get article_url(@article, list: "home")
 
     assert_response :success
-    assert_select "nav[aria-label='Adjacent articles'] a" do |links|
-      assert_equal [ newer, older ].map { |article| article_path(article, list: "articles", q: "keyword") },
-        links.map { |link| link["href"] }
-    end
+    assert_select "a", text: "← Back to home"
+    assert_select "nav[aria-label='Adjacent articles']", count: 0
   end
 
   test "article pagination includes undated articles at the end without duplicating them" do

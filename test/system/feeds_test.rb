@@ -302,6 +302,7 @@ class FeedsTest < ApplicationSystemTestCase
     assert_current_path feed_path(@feed)
     assert_link articles(:one).title
 
+    find("summary", text: "More actions").click
     click_button "Delete"
     within "dialog#turbo-confirm-dialog[open]" do
       click_button "Confirm"

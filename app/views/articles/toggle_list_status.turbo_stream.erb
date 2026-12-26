@@ -1,14 +1,10 @@
 <% show_author = params[:show_author] == "true" %>
 <% show_all = @reading&.all? || (!@reading && params[:show_all] == "true") %>
-<% undo = params[:undo] == "true" %>
 <% if @article.is_read? && !show_all %>
-  <%= turbo_stream.replace dom_id(@article) do %>
-    <%= render "undo_list_read", article: @article, reading: @reading, show_author: show_author %>
-  <% end %>
+  <%= turbo_stream.remove dom_id(@article) %>
 <% else %>
-  <% target = undo && !show_all ? dom_id(@article, :undo) : dom_id(@article) %>
-  <%= turbo_stream.replace target do %>
+  <%= turbo_stream.replace dom_id(@article) do %>
     <%= render "reading_item", article: @article, reading: @reading, show_author: show_author,
-      show_all: show_all, undo: @article.is_read?, focus_title: !@article.is_read? %>
+      show_all: show_all, focus_title: !@article.is_read? %>
   <% end %>
 <% end %>

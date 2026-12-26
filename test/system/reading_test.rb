@@ -10,7 +10,7 @@ class ReadingTest < ApplicationSystemTestCase
     page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
   end
 
-  test "mobile onboarding hands off to OPML import and the last unread item can be restored" do
+  test "mobile onboarding hands off to OPML import and reading the last item clears the list" do
     set_viewport(375)
     @user.feeds.destroy_all
     visit root_path
@@ -33,23 +33,21 @@ class ReadingTest < ApplicationSystemTestCase
 
     click_button "Mark as read"
     assert_text "You’re caught up"
-    assert_selector "button:focus", text: "Undo"
+    assert_no_button "Undo"
+    assert_no_text "Reading desk"
+    assert_no_field "Search articles"
     assert_no_link "Imported story"
     assert_no_horizontal_overflow
 
-    click_button "Undo"
-    assert_link "Imported story"
-    assert_no_text "You’re caught up"
-    assert_equal "unread", @user.articles.find_by!(title: "Imported story").status
-    assert_no_horizontal_overflow
+    assert_equal "read", @user.articles.find_by!(title: "Imported story").status
   end
 
-  test "desktop filters, search, pagination and compact mode keep read articles and video visible" do
+  test "desktop list paginates articles and video without a toolbar" do
     set_viewport(1280)
     feed = feeds(:one)
     feed.articles.insert_all!(51.times.map do |index|
       { user_id: @user.id, title: "Guide #{index}", url: "https://example.com/guide/#{index}",
-        description: "Detailed notes", status: "read", published_at: 2.hours.ago }
+        description: "Detailed notes", status: "unread", published_at: 2.hours.ago }
     end)
     video_feed = @user.feeds.create!(name: "Channel", url: "https://example.com/channel", generator: "youtube")
     video = video_feed.articles.create!(
@@ -58,60 +56,33 @@ class ReadingTest < ApplicationSystemTestCase
 
     visit articles_path
     assert_link video.title
-    assert_no_link "Guide 0"
-    click_link "All", exact: true
-    assert_current_path articles_path(view: "all")
-    compact_path = articles_path(density: "compact", view: "all")
-    click_link "Compact", href: compact_path
-    assert_current_path compact_path
-    assert_selector "nav[aria-label='Article density'] a[aria-current='page']", text: "Compact"
-    fill_in "Search articles", with: "GUIDE"
-    click_button "Search"
-
-    assert_selector "#article_#{video.id}[data-density='compact']", text: "YouTube"
-    assert_selector "[data-reading-item][data-status='read']", text: "Read"
-    assert_no_text "Detailed notes"
-    click_link "Older articles"
-    assert_selector "[data-reading-item]", count: 2
-    assert_field "Search articles", with: "GUIDE"
-    assert_selector "nav[aria-label='Article density'] a[aria-current='page']", text: "Compact"
-    assert_selector "nav[aria-label='Article status filter'] a[aria-current='page']", text: "All"
-    click_link "Comfortable"
+    assert_no_field "Search articles"
+    assert_no_selector "nav[aria-label='Article density'], nav[aria-label='Article status filter']"
+    assert_selector "#article_#{video.id}", text: "YouTube"
     assert_text "Detailed notes"
+    click_link "Older articles"
+    assert_link "Guide 0"
     assert_no_horizontal_overflow
-
-    fill_in "Search articles", with: "No matches at all"
-    click_button "Search"
-    assert_text "No matching articles"
-    assert_no_text "You’re caught up"
   end
 
-  test "keyboard navigation opens a result and detail keeps the matching next and previous articles" do
+  test "keyboard navigation opens an article and back returns to the list" do
     set_viewport(1280)
     feed = feeds(:one)
     newest = create_story(feed, "Report newest", 1.hour.ago)
     middle = create_story(feed, "Report middle", 2.hours.ago)
-    oldest = create_story(feed, "Report oldest", 4.hours.ago)
-    create_story(feed, "Unrelated story", 3.hours.ago)
+    create_story(feed, "Report oldest", 4.hours.ago)
 
-    visit articles_path(view: "all", q: "report")
+    visit articles_path(view: "all")
     find_link(newest.title).send_keys(:arrow_down)
     assert_selector "[data-reading-link]:focus", text: middle.title
     page.driver.browser.action.send_keys(:enter).perform
 
-    assert_current_path article_path(middle, list: "articles", q: "report", view: "all")
+    assert_current_path article_path(middle, list: "articles", view: "all")
     assert_selector "h1", text: middle.title
-    within "nav[aria-label='Adjacent articles']" do
-      find("a", text: /Previous article/i).send_keys(:arrow_right)
-      assert_selector "a:focus", text: oldest.title
-    end
-    page.driver.browser.action.send_keys(:enter).perform
-    assert_selector "h1", text: oldest.title
-    assert_no_selector "nav[aria-label='Adjacent articles'] a", text: /Next article/i
+    assert_no_selector "nav[aria-label='Adjacent articles']"
     click_link "Back to articles"
-    assert_field "Search articles", with: "report"
+    assert_current_path articles_path(view: "all")
     assert_link middle.title
-    assert_no_link "Unrelated story"
   end
 
   private

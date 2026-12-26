@@ -56,15 +56,19 @@ class ArticlesTest < ApplicationSystemTestCase
 
     assert_article_status "Unread"
     assert_selector "#{article_selector} h1 a[target='_blank']"
+    header_height = find("#{article_selector} header").native.rect.height
     click_button "Mark as read"
 
     assert_article_status "Read"
     assert_no_selector "#{article_selector} h1 a[target]"
+    assert_no_button "Undo"
+    assert_equal header_height, find("#{article_selector} header").native.rect.height
     assert_equal "read", @article.reload.status
     click_button "Mark as unread"
 
     assert_article_status "Unread"
     assert_selector "#{article_selector} h1 a[target='_blank']"
+    assert_equal header_height, find("#{article_selector} header").native.rect.height
     assert_equal "unread", @article.reload.status
   end
 
@@ -78,7 +82,8 @@ class ArticlesTest < ApplicationSystemTestCase
     assert_selector "#{article_selector}[data-status='read']"
     assert_button "Mark as unread"
     assert_equal "read", @article.reload.status
-    click_button "Undo"
+    assert_no_button "Undo"
+    click_button "Mark as unread"
     assert_article_status "Unread"
     assert_equal "unread", @article.reload.status
   end

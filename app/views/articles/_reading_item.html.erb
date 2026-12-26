@@ -42,15 +42,9 @@
         </p>
       <% end %>
       <div class="mt-1 flex flex-wrap gap-1">
-        <% if local_assigns[:undo] %>
-          <p role="status" class="self-center pr-1 text-xs text-text-2">Marked as read.</p>
-          <%= button_to "Undo", toggle_status_article_path(article), method: :patch,
-            params: item_options.merge(status: "unread", undo: "true"), class: "reading-action", autofocus: true %>
-        <% else %>
-          <% status = article.is_read? ? "unread" : "read" %>
-          <%= button_to "Mark as #{status}", toggle_status_article_path(article), method: :patch,
-            params: item_options.merge(status: status), class: "reading-action" %>
-        <% end %>
+        <% status = article.is_read? ? "unread" : "read" %>
+        <%= button_to "Mark as #{status}", toggle_status_article_path(article), method: :patch,
+          params: item_options.merge(status: status), class: "reading-action w-36 justify-center" %>
         <% if article.content.present? && Current.user.summarize_articles? &&
             [ Feed::GENERATORS[:default], Feed::GENERATORS[:substack] ].include?(article.feed.generator) &&
             (!article.feed.skip_summarization || article.summary.present?) %>

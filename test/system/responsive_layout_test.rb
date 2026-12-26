@@ -35,8 +35,17 @@ class ResponsiveLayoutTest < ApplicationSystemTestCase
         assert_selector "main h1"
         assert_checked_field "folder_feed_#{feed.id}" if path == edit_folder_path(folder)
         if path == feed_path(feed)
-          find("summary", text: "More actions").send_keys(:enter)
+          position = find("#article-list").native.rect.y
+          find("summary", text: "More actions").click
           assert_button "Fetch All"
+          assert_equal position, find("#article-list").native.rect.y
+          find("summary", text: "More actions").send_keys(:escape)
+          assert_no_button "Fetch All"
+          find("summary", text: "More actions").click
+          assert_button "Fetch All"
+          find("#feed-details-status").click
+          assert_no_button "Fetch All"
+          assert_equal position, find("#article-list").native.rect.y
         end
         if path == edit_feed_path(feed)
           find("summary", text: "Advanced settings").send_keys(:space)
